@@ -1,0 +1,40 @@
+procedure mergeK(A[p..r], q, K, n) do
+
+    L ← A[p..q]
+    M ← A[q+1..r]
+
+    int ptr_L = 1      // apuntador del elemento actual en L
+    int ptr_M = 1      // apuntador del elemento actual en M
+    int ptr_act = p    // apuntador del elemento actual en arreglo entrada
+
+
+    while (ptr_L < |L| y ptr_M < |M|) do
+        if (L[ptr_L] < M[ptr_M]) do
+            A[ptr_act] = L[ptr_L]
+            ptr_L = ptr_L + 1
+        end else do
+            A[ptr_act] = M[ptr_M]
+            ptr_M = ptr_M + 1
+        end
+
+        if (ptr_act = K y r = n) do       // si estamos en la última ejecución de merge:
+            return A[ptr_act]
+        end
+
+        ptr_act = ptr_act + 1
+    end
+
+    while (ptr_L < |L|) do
+        A[ptr_act] = L[ptr_L]
+        ptr_L = ptr_L + 1
+        ptr_act = ptr_act + 1
+    end
+
+    while (ptr_M < |M|) do
+        A[ptr_act] = M[ptr_M]
+        ptr_M = ptr_M + 1
+        ptr_act = ptr_act + 1
+    end
+
+end
+

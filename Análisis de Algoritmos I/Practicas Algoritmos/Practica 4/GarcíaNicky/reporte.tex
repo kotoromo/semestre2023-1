@@ -1,0 +1,112 @@
+\documentclass{article}
+
+\usepackage{babel}[spanish]
+\usepackage{tikz-cd}
+\usepackage{clrscode3e}
+\usepackage{tcolorbox}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumerate}
+\usepackage{calrsfs}
+\usepackage{mathrsfs}
+
+\title{Reporte de la práctica 4}
+
+\author{Nicky García Fierros}
+
+\begin{document}
+
+\maketitle
+
+\section{Pasos para ejecutar el programa}
+Los únicos requsitos para ejecutar el programa son Python 3.10.
+Los pasos para ejecutar el programa son los siguientes, suponiendo que Python está en el PATH:
+
+\begin{enumerate}
+    \item Abrir la terminal.
+    \item Hacer un \textsc{cd} a la carpeta \textsc{GarciaNicky/src/}
+    \item En caso de querer modificar el ejemplar, editar directamente el archivo \textsc{input.txt} siguiendo el formato de ejemplar que se encuentra en la descripción de la práctica en Classroom.
+    \item Seguir las instrucciones que imprime el programa en la terminal.
+\end{enumerate}
+
+\section{Representación de la solución}
+
+El algoritmo de Kruskal empleado fue extraído del libro \textsc{Cormen, Lei; Introduction to Algorithms; 4th Edition MIT Press} y se presenta a continuación:
+
+\begin{tcolorbox}[colback=green!5!white, colframe=green!75!black]
+    \begin{codebox}
+        \Procname{$\proc{MST-Kruskal}(G, W)$}
+        \li $A = \varnothing$
+        \li \For $v \in V(G)$:
+        \li \Do \textsc{Make-Set}$(v)$
+        \End
+        \li Crea una lista $L$ de las aristas en $E(G)-\{a\}$.
+        \li Ordena por peso la lista de aristas $L$ de forma monótona creciente.
+        \li Inserta $a$ al inicio de $L$.
+        \li \For $(u,v) \in L$ tomada en orden:
+            \li \Do \If \textsc{Find-Set}$(u) \neq$ \textsc{Find-Set}$(v)$:
+                \li \Do $A = A \cup \{(u,v)\}$
+                    \li \textsc{Union}$(u,v)$
+            \End
+        \End
+        \li \Return $A$
+
+    \end{codebox}
+    \end{tcolorbox}
+
+    Para la práctica, se implementó la estructura de datos \textsc{DisjointSet} en el archivo \textsf{DisjointSet.py}
+    agregando la heurística de unión por tamaño:\newline
+
+    \noindent\fbox{\parbox{\textwidth}{Si $S_x$ y $S_y$ son conjuntos disjuntos con representantes $x$ y $y$, y resulta que el tamaño de $S_x$ es menor que el tamaño de $S_y$, entonces cada hijo de $x$ será ahora hijo de $y$ (pensando al conjunto de clases como una familia de árboles donde la raíz es el representante de clase), el representante de clase será el de menor tamaño, en este caso $x$, y recalculamos apropiadamente el tamaño de $S_x \cup S_y$}}\newline
+
+    El algoritmo de Kruskal fue implementado en el archivo \textsf{Graph.py} bajo el método \textsc{kruskalMST}. El ejemplar que se ejecuta por defecto está representado en la siguiente gráfica y en su forma de entrada en el recuadro subsecuente:
+\[\begin{tikzcd}
+	& e \\
+	\\
+	d && a && b \\
+	\\
+	& c
+	\arrow["4", no head, from=3-3, to=3-5]
+	\arrow["4"', no head, from=3-3, to=5-2]
+	\arrow["6"', no head, from=3-3, to=3-1]
+	\arrow["6"', no head, from=3-3, to=1-2]
+	\arrow["2", no head, from=3-5, to=5-2]
+	\arrow["8", no head, from=5-2, to=3-1]
+	\arrow["9", no head, from=3-1, to=1-2]
+\end{tikzcd}\]
+
+\begin{center}
+    \noindent\fbox{\parbox{0.5\textwidth}{
+    \textsf{a,b,c,d,e\newline
+    a,b,4\newline
+    a,c,4\newline
+    a,d,6\newline
+    a,e,6\newline
+    b,c,2\newline
+    c,d,8\newline
+    d,e,9\newline}
+}}
+\end{center}
+
+Y el resultado de esta ejecución es el siguiente:
+
+\begin{center}
+    \noindent\fbox{\parbox{0.6\textwidth}{
+    \textsf{[('b', 'c', 2), ('a', 'b', 4), ('a', 'd', 6), ('a', 'e', 6)]}
+}}
+\end{center}
+
+las cuales son las aristas del árbol generador de peso mínimo. En forma gráfica es el siguiente árbol:
+\[\begin{tikzcd}
+	&& b \\
+	& a && c \\
+	e && d
+	\arrow["2", no head, from=1-3, to=2-4]
+	\arrow["4", no head, from=2-2, to=1-3]
+	\arrow["6", no head, from=2-2, to=3-3]
+	\arrow["6"', no head, from=2-2, to=3-1]
+\end{tikzcd}\]
+
+\end{document}

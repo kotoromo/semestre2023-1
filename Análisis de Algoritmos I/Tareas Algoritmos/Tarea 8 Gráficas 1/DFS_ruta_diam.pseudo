@@ -1,0 +1,50 @@
+function DFS_mod(raiz, G) do
+    pila ← Pila()
+    visitados ← Conjunto()
+    
+    max ← -∞
+
+    nodo_max ← NULL
+    nodo_actual ← (raiz, 0)                                             // tupla en V × ℕ
+    pila.push(nodo_actual)
+
+    while (pila no esté vacía) do
+        nodo_actual ← pila.pop()
+        
+        vertice_actual ← Proy(nodo_actual, 1)                            // Proyección de la tupla a su primera coordenada
+        costo_actual ← Proy(nodo_actual, 2)                              // Proyección de la tupla a su segunda coordenada
+
+        if (vertice_actual ∉ visitados) do
+            visitados ← visitados ∪ {vertice_actual}
+
+            if (max ≤ costo_actual) do
+                max ← costo_actual
+                nodo_max ← nodo_actual
+
+            end
+
+            foreach (hijo ∈ Vecinos(G, vertice_actual)) do
+                pila.push(
+                    (hijo, costo_actual + 1)
+                )
+            end
+        end
+    end
+
+    return nodo_max
+end
+
+procedure diametro(G) do
+    v ← Un vértice arbitrario de G
+
+    nodo_1 = DFS_mod(v, G)
+
+    v ← Proy(nodo_max_1, 1)                                             // Proyección de la tupla a su primera coordenada
+
+    nodo_2 = DFS_mod(v, G)
+
+    w ← Proy(nodo_2, 1)                                                 // Proyección de la tupla a su primera coordenada
+    diam ← Proy(nodo_2, 2)                                              // Proyección de la tupla a su segunda coordenada
+
+    return ((v,w), diam)                                                // Tupla en (V × V) × ℕ
+end

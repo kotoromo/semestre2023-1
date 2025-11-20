@@ -1,0 +1,158 @@
+beneficios objetivo=A FUNCTION OF(beneficios objetivo) ~~|
+beneficios objetivo=
+	~	
+	~		|
+
+cambio en el precio=A FUNCTION OF(cambio en el precio,precio,precio objetivo,tiempo para bajar precio\
+		,tiempo para aumentar precio) ~~|
+cambio en el precio=
+	~	
+	~		|
+
+demanda=A FUNCTION OF(demanda,efecto del precio en la demanda,demanda referencia) ~~|
+demanda=
+	~	
+	~		|
+
+demanda esperada=A FUNCTION OF(demanda esperada,demanda,tiempo de formación de espectativas\
+		) ~~|
+demanda esperada= INTEG (
+	,
+		)
+	~	
+	~		|
+
+demanda referencia=A FUNCTION OF(demanda referencia) ~~|
+demanda referencia=
+	~	
+	~		|
+
+efecto del precio en la demanda=A FUNCTION OF(efecto del precio en la demanda,elasticidad de la demanda\
+		,precio,precio referencia) ~~|
+efecto del precio en la demanda=
+	~	
+	~		|
+
+elasticidad de la demanda=A FUNCTION OF(elasticidad de la demanda) ~~|
+elasticidad de la demanda=
+	~	
+	~		|
+
+precio=A FUNCTION OF(precio,cambio en el precio) ~~|
+precio= INTEG (
+	cambio en el precio,
+		)
+	~	
+	~		|
+
+precio inicial=A FUNCTION OF(precio inicial) ~~|
+precio inicial=
+	~	
+	~		|
+
+precio objetivo=A FUNCTION OF(precio objetivo,beneficios objetivo,demanda esperada) ~~|
+precio objetivo=
+	~	
+	~		|
+
+precio referencia=A FUNCTION OF(precio referencia) ~~|
+precio referencia=
+	~	
+	~		|
+
+tiempo de formación de espectativas=A FUNCTION OF(tiempo de formación de espectativas\
+		) ~~|
+tiempo de formación de espectativas=
+	~	
+	~		|
+
+tiempo para aumentar precio=A FUNCTION OF(tiempo para aumentar precio) ~~|
+tiempo para aumentar precio=
+	~	
+	~		|
+
+tiempo para bajar precio=A FUNCTION OF(tiempo para bajar precio) ~~|
+tiempo para bajar precio=
+	~	
+	~		|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+FINAL TIME  = 100
+	~	Month
+	~	The final time for the simulation.
+	|
+
+INITIAL TIME  = 0
+	~	Month
+	~	The initial time for the simulation.
+	|
+
+SAVEPER  = 
+        TIME STEP
+	~	Month [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP  = 1
+	~	Month [0,?]
+	~	The time step for the simulation.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*View 1
+$192-192-192,0,Times New Roman|12||0-0-0|0-0-0|0-0-255|-1--1--1|-1--1--1|120,120,100
+10,1,demanda referencia,596,47,72,18,8,3,0,0,0,0,0,0
+10,2,efecto del precio en la demanda,588,92,74,20,8,3,0,8,0,0,0,0,0-0-0,0-0-0,|11||0-0-0
+10,3,precio,484,165,50,25,3,3,0,0,0,0,0,0
+10,4,demanda,427,85,42,13,8,3,0,0,0,0,0,0
+10,5,precio objetivo,193,151,50,26,8,3,0,0,0,0,0,0
+10,6,tiempo para aumentar precio,141,228,59,28,8,3,0,0,0,0,0,0
+10,7,beneficios objetivo,70,138,45,21,8,3,0,0,0,0,0,0
+1,8,1,4,1,0,0,0,0,64,0,-1--1--1,,1|(498,46)|
+1,9,2,4,1,0,0,0,0,64,0,-1--1--1,,1|(525,93)|
+1,10,3,2,1,0,0,0,0,64,0,-1--1--1,,1|(513,116)|
+10,11,elasticidad de la demanda,602,180,53,30,8,3,0,0,0,0,0,0
+1,12,11,2,1,0,0,0,0,64,0,-1--1--1,,1|(601,145)|
+1,13,6,22,1,0,0,0,0,64,0,-1--1--1,,1|(279,222)|
+1,14,17,5,1,0,0,0,0,64,0,-1--1--1,,1|(245,103)|
+1,15,7,5,1,0,0,0,0,64,0,-1--1--1,,1|(142,109)|
+10,16,precio inicial,498,228,42,24,8,3,0,0,0,0,0,0
+10,17,demanda esperada,306,89,50,25,3,3,0,0,0,0,0,0
+12,18,48,264,179,10,8,0,3,0,0,-1,0,0,0
+1,19,21,3,4,0,0,22,0,0,0,-1--1--1,,1|(399,174)|
+1,20,21,18,68,0,0,22,2,0,0,-1--1--1,|12||0-0-0,1|(311,174)|
+11,21,48,357,174,8,10,34,3,0,0,1,0,0,0
+10,22,cambio en el precio,357,204,62,20,40,3,0,0,-1,0,0,0
+1,23,4,17,1,0,0,0,0,0,0,-1--1--1,,1|(368,83)|
+10,24,tiempo de formación de espectativas,121,54,79,20,8,3,0,8,-1,0,0,0,0-0-0,0-0-0,|11||0-0-0
+1,25,24,17,1,0,0,0,0,0,0,-1--1--1,,1|(193,54)|
+1,26,3,22,1,0,0,0,0,0,0,-1--1--1,,1|(428,217)|
+1,27,5,22,1,0,0,0,0,0,0,-1--1--1,,1|(240,204)|
+10,28,precio referencia,696,264,43,22,8,3,0,0,-1,0,0,0
+1,29,28,2,1,0,0,0,0,0,0,-1--1--1,,1|(699,156)|
+10,30,tiempo para bajar precio,86,313,54,24,8,3,0,0,0,0,0,0
+1,31,30,22,1,0,0,0,0,64,0,-1--1--1,,1|(276,274)|
+///---\\\
+:L<%^E!@
+9:Current
+22:$,Dollar,Dollars,$s
+22:Hour,Hours
+22:Month,Months
+22:Person,People,Persons
+22:Unit,Units
+22:Week,Weeks
+22:Year,Years
+22:Day,Days
+15:0,0,0,0,0,0
+19:100,0
+27:2,
+5:precio
+24:0
+25:0
+26:0

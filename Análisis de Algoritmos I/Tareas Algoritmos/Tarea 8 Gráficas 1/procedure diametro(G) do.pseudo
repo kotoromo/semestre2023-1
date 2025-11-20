@@ -1,0 +1,15 @@
+procedure diametro(G) do
+    v ← Un vértice arbitrario de G
+
+    nodo_1 = DFS_mod(v, G)
+
+    v ← Proy(nodo_max_1, 1)                                             // Proyección de la tupla a su primera coordenada
+
+    nodo_2 = DFS_mod(v, G)
+
+    w ← Proy(nodo_2, 1)                                                 // Proyección de la tupla a su primera coordenada
+    diam ← Proy(nodo_2, 2)                                              // Proyección de la tupla a su segunda coordenada
+
+    return ((v,w), diam)                                                // Tupla en (V × V) × ℕ
+end
+

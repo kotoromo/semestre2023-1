@@ -1,0 +1,164 @@
+{UTF-8}
+duración del Daily Scrum=
+	15
+	~	Minuto/Dia [0,15]
+	~		|
+
+duración del Sprint=
+	31
+	~	Dia [1,365,1]
+	~		|
+
+duración del Sprint Planning=
+	8
+	~	Hora/Mes [0,8,0.01]
+	~		|
+
+duración del Sprint Retrospective=
+	3
+	~	Hora/Mes [0,3,0.01]
+	~		|
+
+duración del Sprint Review=
+	4
+	~	Hora/Mes [0,4,0.01]
+	~		|
+
+Increments= INTEG (
+	Sprint,
+		0)
+	~	Increment/Dia
+	~		|
+
+Product Backlog= INTEG (
+	-Sprint Planning,
+		tamaño del Product Backlog)
+	~	Tareas
+	~		|
+
+Sprint=
+	(duración del Daily Scrum+duración del Sprint Retrospective+duración del Sprint Review\
+		)
+	~	Increment/Dia
+	~		|
+
+Sprint Backlog= INTEG (
+	Sprint Planning-Sprint,
+		0)
+	~	Tarea
+	~		|
+
+Sprint Planning=
+	tareas por Sprint^(1-duración del Sprint Planning)
+	~	
+	~		|
+
+tamaño del Product Backlog=
+	100
+	~	 [0,?,1]
+	~		|
+
+tareas por Sprint=
+	INTEGER(tamaño del Product Backlog/duración del Sprint)+1
+	~	Tareas/Sprint
+	~		|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+FINAL TIME  = 100
+	~	Month
+	~	The final time for the simulation.
+	|
+
+INITIAL TIME  = 0
+	~	Month
+	~	The initial time for the simulation.
+	|
+
+SAVEPER  = 
+        TIME STEP 
+	~	Month [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP  = 1
+	~	Month [0,?]
+	~	The time step for the simulation.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*View 1
+$192-192-192,0,Courier|12||0-0-0|0-0-0|0-0-255|-1--1--1|255-255-255|96,96,100,0
+10,1,Product Backlog,81,381,40,20,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,2,Sprint Backlog,369,382,40,20,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,3,Increments,772,381,54,23,3,131,0,0,0,0,0,0,0,0,0,0,0,0
+1,5,7,2,4,0,0,22,0,0,0,-1--1--1,,1|(283,385)|
+1,6,7,1,100,0,0,22,0,0,0,-1--1--1,,1|(173,385)|
+11,7,0,231,385,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,8,Sprint Planning,231,409,39,16,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,10,12,3,4,0,0,22,0,0,0,-1--1--1,,1|(635,383)|
+1,11,12,2,100,0,0,22,0,0,0,-1--1--1,,1|(475,383)|
+11,12,0,547,383,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,13,Sprint,547,400,29,9,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,14,tamaño del Product Backlog,118,164,71,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,15,duración del Sprint Planning,182,313,71,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,17,duración del Sprint Review,568,556,62,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,18,duración del Daily Scrum,391,577,57,16,8,131,0,0,0,0,0,0,0,0,0,0,0,0
+10,19,duración del Sprint Retrospective,759,562,62,24,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+1,20,19,13,1,0,0,0,0,64,0,-1--1--1,,1|(689,466)|
+1,21,17,13,1,0,0,0,0,64,0,-1--1--1,,1|(525,471)|
+1,22,18,13,1,0,0,0,0,64,0,-1--1--1,,1|(442,475)|
+1,23,15,7,1,0,0,0,0,64,0,-1--1--1,,1|(213,336)|
+1,24,14,1,1,0,0,0,0,64,1,-1--1--1,,1|(69,255)|
+10,25,tareas por Sprint,372,224,62,24,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+1,26,25,7,1,0,0,0,0,64,0,-1--1--1,,1|(292,300)|
+10,27,duración del Sprint,541,169,57,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+1,28,27,25,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,29,14,25,1,0,0,0,0,64,0,-1--1--1,,1|(258,151)|
+///---\\\
+:L<%^E!@
+1:current.vdfx
+4:Time
+5:tareas por Sprint
+9:current
+19:100,0
+24:0
+25:100
+26:100
+22:Month,mes
+23:0
+15:0,0,0,0,0,0
+27:0,
+34:0,
+42:1
+72:0
+73:0
+35:Date
+36:YYYY-MM-DD
+37:2000
+38:1
+39:1
+40:2
+41:0
+95:0
+96:0
+97:0
+77:0
+78:0
+102:1
+93:0
+94:0
+92:0
+91:0
+90:0
+87:0
+75:
+43:
+103:8,8,8,3,8
+105:0,0,0,0,0,0,0,0,0,0
+104:Courier|12||0-0-0|0-0-0|-1--1--1|0-0-255|192-192-192|-1--1--1

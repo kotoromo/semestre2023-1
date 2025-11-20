@@ -1,0 +1,14 @@
+function estaEn(x, S, n) {
+    if (n = 0) {
+        return 0
+    }
+    else{
+        if (x = S[n-1]) {
+            return 1
+        }
+        else{
+            return estaEn(x, S[0 .. n-2], n-1)
+        }
+    }
+}
+

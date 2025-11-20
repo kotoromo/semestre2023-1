@@ -1,0 +1,864 @@
+\documentclass{article}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumerate}
+\usepackage{calrsfs}
+\usepackage{mathrsfs}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tikz-cd}
+\usepackage{mathtools}
+\usepackage{todonotes}
+\usepackage{clrscode3e}
+\usepackage{tcolorbox}
+\usepackage{varwidth}
+\usepackage{tikzit}
+\input{style1.tikzstyles}
+\usepackage{geometry}
+\geometry{a4paper, total={170mm,257mm},
+left=20mm,
+top=20mm,}
+
+
+\newcommand {\cat}{%
+\mathbf%
+}
+
+\newcommand{\overbar}[1]{\mkern 1.5mu\overline{\mkern-1.5mu#1\mkern-1.5mu}\mkern 1.5mu}
+
+\makeatletter
+\providecommand*{\twoheadrightarrowfill@}{%
+  \arrowfill@\relbar\relbar\twoheadrightarrow
+}
+\providecommand*{\twoheadleftarrowfill@}{%
+  \arrowfill@\twoheadleftarrow\relbar\relbar
+}
+\providecommand*{\xtwoheadrightarrow}[2][]{%
+  \ext@arrow 0579\twoheadrightarrowfill@{#1}{#2}%
+}
+\providecommand*{\xtwoheadleftarrow}[2][]{%
+  \ext@arrow 5097\twoheadleftarrowfill@{#1}{#2}%
+}
+\makeatother
+
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\cod}{cod}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\im}{ran}
+\DeclareMathOperator{\cam}{cam}
+\DeclareMathOperator{\supp}{supp}
+%\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\men}{men}
+\DeclareMathOperator{\may}{may}
+\DeclareMathOperator{\mcm}{mcm}
+\DeclareMathOperator{\zoc}{zoc}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\coker}{coker}
+
+\graphicspath{ {./img/} }
+
+
+\begin{document}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definición}[section]
+\newtheorem{theorem}{Teorema}[section]
+\newtheorem{proposition}{Proposición}[section]
+\newtheorem{corollary}{Corolario}[theorem]
+\newtheorem{lemma}[theorem]{Lema}
+\newtheorem{remark}{Observación}[section]
+\newtheorem*{notation}{Notación}
+\newtheorem{example}{Ejemplo}[section]
+\newtheorem{exercise}{Juego}[section]
+\newtheorem{axiom}{Axioma}
+
+%%%%%%% DEFINITIONS %%%%%%%%%
+\newcommand{\bb}[1]{\mathbb{#1}}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\seq}[1]{\{#1\}_{n\in\bb{N}}}
+\newcommand{\picopar}[1]{\langle #1 \rangle}
+\newcommand{\card}[1]{\vert #1 \vert}
+\newcommand{\RestrictTo}[1]{\restriction_{#1}}
+\newcommand{\norm}[1]{\left\lVert{#1}\right\rVert}
+
+
+\title{Tarea Gráficas II: Análisis de Algoritmos I}
+\author{Nicky García Fierros}
+
+\maketitle
+\tableofcontents
+
+\section{Ejercicio 1.}
+
+Consideramos la siguiente gráfica $G = (V, E)$ y una función de pesos $W: E \to \{1,\dots, 7\}$ especificada por el diagrama
+
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/g1}}
+\end{center}
+
+Donde cada vértice de la gráfica tiene las propiedades en el orden de aparición:
+\begin{itemize}
+    \item Identificador
+    \item Peso mínimo a cualquier arista que conecta al vértice a otro en el árbol. Se escribe $\infty$ si no existe tal arista. (Indicado en el pseudocódigo por $u.$key)
+    \item El padre del vértice en el árbol. (Indicado en el pseudocódigo por $u.\pi$)
+\end{itemize}
+Y cada arista viene acompañada de su imagen bajo $W$.
+
+\subsection{Algoritmo de Prim con un min-heap binario.}
+Representamos el min-heap binario como un árbol binario con la propiedad de min-heap. 
+Obviamos el proceso de \textsc{Heapify} y \textsc{Update}. 
+Se marcarán las aristas en el árbol con color rojo en el dibujo de la gŕafica.
+
+El pseudocódigo fue obtenido del libro de \textsc{Cormen, Lei; Introduction to Algorithms; 4th Edition MIT Press} y se presenta a continuación:
+
+\begin{tcolorbox}[colback=green!5!white, colframe=green!75!black]
+\begin{codebox}
+    \Procname{$\proc{MST-Prim}(G, W, r)$}
+    \li  \For $u \in V(G)$:
+        \li \Do $u$.key $= \infty$
+        \li $u.\pi = \ $null
+    \End
+    \li $r$.key = 0
+    \li Q = \textsc{MinHeap}()
+    \li \For $u \in V(G)$:
+        \li \Do Q.\textsc{insert}($u, u.$key)
+    \End
+    \li \While Q $\ \neq \varnothing$:
+        \li \Do $u = \ $Q.\textsc{pop}()
+        \li \For $v \in N_{G}(u)$:
+            \li \Do \If $v \in\ $Q y $W(u,v) < v.$key:
+                \li \Do $v.\pi = u$
+                \li $v.$key = $W(u,v)$
+                \li Q.\textsc{Update}$(v, W(u,v))$
+            \End
+        \End
+    \End
+\end{codebox}
+\end{tcolorbox}
+
+\subsubsection*{1ra iteración}
+Elegimos como raíz al vértice $(1, \infty,$ null), 
+actualizamos su atributo key a que sea 0, e 
+insertamos cada vértice de la gráfica en el heap.
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Prim/iter0}}
+\end{center}
+
+Se extrae el vértice $(1, 0,$ null) del heap por ser el de menor prioridad. Para cada vecino del vértice en el heap se actualiza su prioirdad, y su padre:
+\begin{itemize}
+    \item $(2, \infty$, null) $\rightarrow (2, 1, 1)$
+    \item $(8, \infty$, null) $\rightarrow (8, 1, 1)$
+    \item $(7, \infty$, null) $\rightarrow (7, 1, 1)$
+\end{itemize}
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Prim/iter1}}
+\end{center}
+
+\subsubsection*{2da iteración}
+
+Se extrae el vértice $(2, 1, 1)$ del heap por ser el de menor prioridad. Para cada vecino del vértice en el heap se actualiza su prioirdad, y su padre:
+\begin{itemize}
+    \item $(3, \infty$, null) $\rightarrow (3, 3, 2)$
+    \item $(9, \infty$, null) $\rightarrow (9, 3, 2)$
+    \item $(8, 1, 1) \rightarrow (8, 1, 1)$ (No se actualiza pues no es cierto que $W(2,8) = 3 < 8.$key $= 1$)
+\end{itemize}
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Prim/iter2}}
+\end{center}
+
+\subsubsection*{3ra iteración}
+
+Se extrae el vértice $(8, 1, 1)$ del heap por ser el de menor prioridad. Para cada vecino del vértice en el heap se actualiza su prioirdad, y su padre:
+\begin{itemize}
+    \item $(15 ,\infty, $null) $\rightarrow (15, 1, 8)$
+    \item $(14 ,\infty, $null) $\rightarrow (14, 2, 8)$
+\end{itemize}
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Prim/iter3}}
+\end{center}
+
+\subsubsection*{4ta iteración}
+
+Se extrae el vértice $(7, 1, 1)$ del heap por ser el de menor prioridad. Para cada vecino del vértice en el heap se actualiza su prioirdad, y su padre:
+\begin{itemize}
+    \item $(13 ,\infty, $null) $\rightarrow (13, 2, 7)$
+\end{itemize}
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Prim/iter4}}
+\end{center}
+
+\subsubsection*{5ta iteración}
+
+Se extrae el vértice $(15, 1, 8)$ del heap por ser el de menor prioridad. Para cada vecino del vértice en el heap se actualiza su prioirdad, y su padre:
+\begin{itemize}
+    \item $(16 ,\infty, $null) $\rightarrow (16, 5, 15)$
+\end{itemize}
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Prim/iter5}}
+\end{center}
+
+\subsubsection*{6ta iteración}
+
+Se extrae el vértice $(14, 2, 8)$ del heap por ser el de menor prioridad. Para cada vecino del vértice en el heap no se actualiza alguno pues no se cumplen las condiciones del \textbf{if}.
+
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Prim/iter6}}
+\end{center}
+
+\subsubsection*{7ma iteración}
+
+Se extrae el vértice $(13, 2, 7)$ del heap por ser el de menor prioridad. Para cada vecino del vértice en el heap no se actualiza alguno pues no se cumplen las condiciones del \textbf{if}.
+
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Prim/iter7}}
+\end{center}
+
+\subsubsection*{8va iteración}
+
+Se extrae el vértice $(3, 3, 2)$ del heap por ser el de menor prioridad. Para cada vecino del vértice en el heap se actualiza su prioirdad, y su padre:
+\begin{itemize}
+    \item $(4 ,\infty, $null) $\rightarrow (4, 4, 3)$
+    \item $(10 ,\infty, $null) $\rightarrow (10, 4, 3)$
+\end{itemize}
+
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Prim/iter8}}
+\end{center}
+
+\subsubsection*{9na iteración}
+
+Se extrae el vértice $(9, 3, 2)$ del heap por ser el de menor prioridad. Para cada vecino del vértice en el heap no se actualiza alguno pues no se cumplen las condiciones del \textbf{if}.
+
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Prim/iter9}}
+\end{center}
+
+\subsubsection*{10ma iteración}
+
+Se extrae el vértice $(4, 4, 3)$ del heap por ser el de menor prioridad. Para cada vecino del vértice en el heap se actualiza su prioirdad, y su padre:
+\begin{itemize}
+    \item $(5 ,\infty, $null) $\rightarrow (5, 7, 4)$
+    \item $(11 ,\infty, $null) $\rightarrow (11, 7, 4)$
+\end{itemize}
+
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Prim/iter10ma}}
+\end{center}
+
+\subsubsection*{11va iteración}
+
+Se extrae el vértice $(10, 4, 3)$ del heap por ser el de menor prioridad. Para cada vecino del vértice en el heap se actualiza su prioirdad, y su padre:
+\begin{itemize}
+    \item $(11, 7, 4) \rightarrow (11, 6, 10)$
+    \item $(17, \infty, \text{null}) \rightarrow (17, 6, 10)$
+\end{itemize}
+
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Prim/iter11}}
+\end{center}
+
+\subsubsection*{12va iteración}
+
+Se extrae el vértice $(16, 5, 15)$ del heap por ser el de menor prioridad. Para cada vecino del vértice en el heap no se actualiza alguno pues no se cumplen las condiciones del \textbf{if}.
+
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Prim/iter12}}
+\end{center}
+
+\subsubsection*{13va iteración}
+
+Se extrae el vértice $(11, 6, 10)$ del heap por ser el de menor prioridad. Para cada vecino del vértice en el heap se actualiza su prioirdad, y su padre:
+\begin{itemize}
+    \item $(12, \infty, \text{null}) \to (12, 6, 11)$
+\end{itemize}
+
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Prim/iter13}}
+\end{center}
+
+\subsubsection*{14va iteración}
+
+Se extrae el vértice $(17, 6, 10)$ del heap por ser el de menor prioridad. Para cada vecino del vértice en el heap se actualiza su prioirdad, y su padre:
+\begin{itemize}
+    \item $(18, \infty, \text{null}) \to (18, 5, 17)$
+\end{itemize}
+
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Prim/iter14}}
+\end{center}
+
+\subsubsection*{15va iteración}
+
+Se extrae el vértice $(18, 5, 17)$ del heap por ser el de menor prioridad. Para cada vecino del vértice en el heap se actualiza su prioirdad, y su padre:
+\begin{itemize}
+    \item $(12, 6, 11) \to (12, 4, 18)$
+\end{itemize}
+
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Prim/iter15}}
+\end{center}
+
+\subsubsection*{16va iteración}
+
+Se extrae el vértice $(12, 4, 18)$ del heap por ser el de menor prioridad. Para cada vecino del vértice en el heap se actualiza su prioirdad, y su padre:
+\begin{itemize}
+    \item $(5, 7, 4) \to (5, 1, 12)$
+    \item $(6, \infty, \text{null}) \to (6, 3, 12)$
+\end{itemize}
+
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Prim/iter16}}
+\end{center}
+
+\subsubsection*{17va iteración}
+
+Se extrae el vértice $(5, 1, 12)$ del heap por ser el de menor prioridad. Para cada vecino del vértice en el heap se actualiza su prioirdad, y su padre:
+\begin{itemize}
+    \item $(6, 3, 12) \to (6, 2, 5)$
+\end{itemize}
+
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Prim/iter17}}
+\end{center}
+
+\subsubsection*{18va iteración}
+
+Se extrae el vértice $(6, 3, 12)$ del heap por ser el de menor prioridad. Para cada vecino del vértice en el heap no se actualiza alguno pues no se cumplen las condiciones del \textbf{if}.
+
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Prim/iter18}}
+\end{center}
+
+Como el heap es vacío, termina el algoritmo.
+
+\newpage
+
+\subsection{Algoritmo de Kruskal usando Conjuntos Ajenos con unión por tamaño}
+
+\subsection{Algoritmo de Dijkstra usando MinHeap Binario}
+Representamos el min-heap binario como un árbol binario con la propiedad de min-heap. 
+Obviamos el proceso de \textsc{Heapify} y \textsc{Update}. 
+Se marcarán las aristas en el árbol con color rojo en el dibujo de la gŕafica.
+
+El pseudocódigo fue obtenido del libro de \textsc{Cormen, Lei; Introduction to Algorithms; 4th Edition MIT Press} y se presenta a continuación:
+
+\begin{tcolorbox}[colback=green!5!white, colframe=green!75!black]
+\begin{codebox}
+    \Procname{$\proc{Dijkstra}(G, W, s)$}
+    \li \textsc{Initialize-Single-Source(G,s)}
+    \li $S = \varnothing$
+    \li $Q = \textsc{MinHeap}()$
+    \li \For $u \in V(G)$:
+        \li \Do Q.\textsc{Insert}($u$)
+    \End
+    \li \While $Q \neq \varnothing$:
+        \li \Do $u = $Q.\textsc{pop}()
+        \li $S = S \cup \{u\}$
+        \li \For $v \in N(u)$:
+            \li \Do \textsc{Relax}$(u, v, W)$
+            \li \If \textsc{Relax} decrementó $v.key$:
+                \li \Do Q.\textsc{Update}$(v, v.key)$
+\end{codebox}
+\end{tcolorbox}
+
+La parte de relajamiento, de acuerdo con el libro, puede ser pensada como un relajamiento de la restricción $v.key \leq u.key + W(u, v)$. El pseudocódigo del procedimiento \textsc{Relax}$(u, v, W)$ es el siguiente:
+
+\begin{tcolorbox}[colback=green!5!white, colframe=green!75!black]
+    \begin{codebox}
+        \Procname{$\proc{Relax}(u, v, W)$}
+        \li \If $v.$key $> u.$key $+ W(u,v)$:
+        \li \Do $v.$key = $u.$key $+ W(u,v)$
+        \li $v.\pi = u$
+    \end{codebox}
+    \end{tcolorbox}
+
+El procedimiento $\textsc{Initialize-Single-Source}(G, s)$ simplemente inicializa los valores de cada vértice en un valor muy alto $(\infty)$ y los padres de cada vértice en \textbf{null}, y finalmente inicializa el valor del vértice $s$ en 0.
+\newpage
+
+Partimos de la siguiente gráfica y su MinHeap después de hacer las lineas 4 y 5 del pseudocódigo:
+
+\begin{center}
+    \scalebox{0.5}{
+        \tikzfig{./Tikz/Dijkstra/iter0d}
+    }
+\end{center}
+
+Indicamos con rojo la ruta seleccionada por Dijkstra.
+
+\subsubsection*{1ra iteración}
+
+Se extrae el vértice $(1, 0, \text{null})$ del heap por ser el de menor prioridad. Para cada vecino del vértice, en el heap se actualiza su prioirdad, y su padre de acuerdo con \textsc{Relax}:
+\begin{itemize}
+    \item $(15, \infty, \text{null}) \to (15, 2, 8)$
+    \item $(14, \infty, \text{null}) \to (14, 3, 8)$
+\end{itemize}
+
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Dijkstra/iter1}}
+\end{center}
+
+\subsubsection*{2da iteración}
+
+Se extrae el vértice $(2,1,1)$ del heap por ser el de menor prioridad. Para cada vecino del vértice, en el heap se actualiza su prioirdad, y su padre de acuerdo con \textsc{Relax}:
+\begin{itemize}
+    \item $(3, \infty, \text{null}) \to (3, 4, 2)$
+    \item $(9, \infty, \text{null}) \to (9, 4, 2)$
+\end{itemize}
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Dijkstra/iter2}}
+\end{center}
+
+\subsubsection*{3ra iteración}
+
+Se extrae el vértice $(8,1,1)$ del heap por ser el de menor prioridad. Para cada vecino del vértice, en el heap se actualiza su prioirdad, y su padre de acuerdo con \textsc{Relax}:
+\begin{itemize}
+    \item $(15, \infty, \text{null}) \to (15, 2, 8)$
+    \item $(14, \infty, \text{null}) \to (14, 3, 8)$
+\end{itemize}
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Dijkstra/iter3}}
+\end{center}
+
+\subsubsection*{4ta iteración}
+
+Se extrae el vértice $(7,1,1)$ del heap por ser el de menor prioridad. Para cada vecino del vértice, en el heap se actualiza su prioirdad, y su padre de acuerdo con \textsc{Relax}:
+\begin{itemize}
+    \item $(13, \infty, \text{null}) \to (13, 3, 7)$
+\end{itemize}
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Dijkstra/iter4}}
+\end{center}
+
+\subsubsection*{5ta iteración}
+
+Se extrae el vértice $(15, 2, 8)$ del heap por ser el de menor prioridad. Para cada vecino del vértice, en el heap se actualiza su prioirdad, y su padre de acuerdo con \textsc{Relax}:
+\begin{itemize}
+    \item $(16, \infty, \text{null}) \to (16, 7, 15)$
+\end{itemize}
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Dijkstra/iter5}}
+\end{center}
+
+\subsubsection*{6ta iteración}
+
+Se extrae el vértice $(14, 3, 8)$ del heap por ser el de menor prioridad. Para cada vecino del vértice, en el heap se actualiza su prioirdad, y su padre de acuerdo con \textsc{Relax}:
+\begin{itemize}
+    \item $(16, \infty, \text{null}) \to (16, 7, 15)$
+\end{itemize}
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Dijkstra/iter6}}
+\end{center}
+
+\subsubsection*{7ma iteración}
+
+Se extrae el vértice $(13, 3, 7)$ del heap por ser el de menor prioridad. Para cada vecino del vértice, en el heap no se actualiza su prioirdad, y su padre de acuerdo con \textsc{Relax}
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Dijkstra/iter7}}
+\end{center}
+
+\subsubsection*{8va iteración}
+
+Se extrae el vértice $(9, 4, 2)$ del heap por ser el de menor prioridad. Para cada vecino del vértice, en el heap se actualiza su prioirdad, y su padre de acuerdo con \textsc{Relax}
+
+\begin{itemize}
+    \item $(10, \infty, \text{null}) \to (10, 8, 9)$
+\end{itemize}
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Dijkstra/iter8}}
+\end{center}
+
+\subsubsection*{9na iteración}
+
+Se extrae el vértice $(3, 4, 2)$ del heap por ser el de menor prioridad. Para cada vecino del vértice, en el heap se actualiza su prioirdad, y su padre de acuerdo con \textsc{Relax}
+
+\begin{itemize}
+    \item $(4, \infty, \text{null}) \to (4, 8, 3)$
+\end{itemize}
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Dijkstra/iter9}}
+\end{center}
+
+\subsubsection*{10ma iteración}
+
+Se extrae el vértice $(16, 7, 15)$ del heap por ser el de menor prioridad. Para cada vecino del vértice, en el heap se actualiza su prioirdad, y su padre de acuerdo con \textsc{Relax}
+
+\begin{itemize}
+    \item $(17, \infty, \text{null}) \to (17, 13, 16)$
+\end{itemize}
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Dijkstra/iter10}}
+\end{center}
+
+\subsubsection*{11va iteración}
+
+Se extrae el vértice $(4, 8, 3)$ del heap por ser el de menor prioridad. Para cada vecino del vértice, en el heap se actualiza su prioirdad, y su padre de acuerdo con \textsc{Relax}
+
+\begin{itemize}
+    \item $(5, \infty, \text{null}) \to (5, 15, 4)$
+\end{itemize}
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Dijkstra/iter11}}
+\end{center}
+
+\subsubsection*{12va iteración}
+
+Se extrae el vértice $(10, 8, 9)$ del heap por ser el de menor prioridad. Para cada vecino del vértice, en el heap se actualiza su prioirdad, y su padre de acuerdo con \textsc{Relax}
+
+\begin{itemize}
+    \item $(11, \infty, \text{null}) \to (11, 14, 10)$
+\end{itemize}
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Dijkstra/iter12}}
+\end{center}
+
+\subsubsection*{13va iteración}
+
+Se extrae el vértice $(17, 13, 16)$ del heap por ser el de menor prioridad. Para cada vecino del vértice, en el heap se actualiza su prioirdad, y su padre de acuerdo con \textsc{Relax}
+
+\begin{itemize}
+    \item $(18, \infty, \text{null}) \to (18, 18, 17)$
+\end{itemize}
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Dijkstra/iter13}}
+\end{center}
+
+\subsubsection*{14va iteración}
+
+Se extrae el vértice $(11, 14, 10)$ del heap por ser el de menor prioridad. Para cada vecino del vértice, en el heap se actualiza su prioirdad, y su padre de acuerdo con \textsc{Relax}
+
+\begin{itemize}
+    \item $(18, \infty, \text{null}) \to (18, 18, 17)$
+\end{itemize}
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Dijkstra/iter14}}
+\end{center}
+
+\subsubsection*{15va iteración}
+
+Se extrae el vértice $(5, 15, 4)$ del heap por ser el de menor prioridad. Para cada vecino del vértice, en el heap se actualiza su prioirdad, y su padre de acuerdo con \textsc{Relax}
+
+\begin{itemize}
+    \item $(18, \infty, \text{null}) \to (18, 18, 17)$
+\end{itemize}
+
+De tal forma que la representación gráfica es:
+\begin{center}
+    \scalebox{0.5}{\tikzfig{./Tikz/Dijkstra/iter15}}
+\end{center}
+
+\section{Ejercicio 2.}
+
+\subsection{Inciso a)}
+Queremos calcular el árbol de peso máximo sabiendo que la
+forma en que se evalúa el costo de un árbol de peso máximo es 
+mediante el producto del peso en sus aristas.
+De esta forma, la heurística a utilizar para la elección de los
+vértices en el árbol generador es una función que
+busca maximizar la función
+\begin{align*}
+    \mathrm{Eval}: \mathcal{P}(E) &\to \mathbb{R}^{+}\\
+    \{e_1, \dots, e_k\} &\mapsto \prod\limits_{i = 1}^{k} W(e_i)
+\end{align*}
+
+Partimos de la siguiente información en principio:
+\begin{itemize}
+    \item $W: E \to \mathbb{R}^{+}$ la función de pesos,
+    \item $G = (V,E)$ la gráfica conexa y,
+    \item  $r$ la raíz deseada para el árbol.
+\end{itemize}
+
+Prim es un algoritmo que calcula el mínimo 
+árbol generador (MST). Por lo tanto 
+consideramos una modificación al algoritmo de 
+Prim que selecciona los vértices de tal froma 
+que las aristas seleccionadas para formar el 
+árbol generador satisfagan que para la raíz 
+$r$ elegida la función $\mathrm{Eval}$ es 
+máxima.
+
+Suponemos que cada vértice $v \in V$ posee los siguientes atributos:
+\begin{itemize}
+    \item $v.$key es el peso máximo a cualquier arista que conecta al vértice a otro en el árbol. Se escribe $-1$ si no existe tal arista.
+    \item $v.\pi$ es el padre del vértice en el árbol.
+\end{itemize}
+
+La estructura de datos a utilizar es un MaxHeap binario.
+
+La elección de los vértices a priorizar para
+obtener el árbol generador de peso máximo
+se hará de la siguiente forma:
+\begin{itemize}
+    \item Supongamos que estamos considerando a los vecinos de $v$. 
+    \item Si $u \in N(v)$, $u$ todavía no es 
+    un vértice ya seleccionado ($u \in Q$), 
+    y además $W(u,v) > v$.key entonces es porque la
+    arista $(u,v)$ es mejor que la arista que se consideró
+    previamente para calcular $v$.key, por lo que la arista $(u,v)$ es la mejor opción encontrada hasta el momento.
+    \item En virtud de que queremos maximizar $\mathrm{Eval}$, la prioridad asignada a cada vértice estará dada por el producto $v.$key$\cdot W(u,v)$, garantizando así que las aristas de mayor prioridad sean aquellas que maximizan $\mathrm{Eval}$.
+\end{itemize}
+
+El algoritmo propuesto que implementa la estrategia 
+anterior es el siguiente:
+
+\begin{tcolorbox}[colback=orange!5!white, colframe=orange!75!black]
+    \begin{codebox}
+        \Procname{$\proc{MST-Prim*}(G, W, r)$}
+        \li  \For $u \in V(G)$:
+            \li \Do $u$.key $= -1$
+            \li $u.\pi = \ $null
+        \End
+        \li $r$.key = 1
+        \li Q = \textsc{MaxHeap}()
+        \li Q.\textsc{insert}($r, r.$key)
+        \li \For $u \in V(G)-\{r\}$:
+            \li \Do Q.\textsc{insert}($u$, $u.$key)
+        \End
+        \li \While Q $\ \neq \varnothing$:
+            \li \Do $u = \ $Q.\textsc{pop}()
+            \li \For $v \in N_{G}(u)$:
+                \li \Do \If $v \in\ $Q y $W(u,v) > v.$key:
+                    \li \Do $v.\pi = u$
+                    \li $v.$key = $W(u,v)$
+                    \li Q.\textsc{Update}$(v, v.$key$\cdot W(u,v))$
+                \End
+            \End
+        \End
+    \end{codebox}
+    \end{tcolorbox}
+
+\subsection{Inciso b)}
+Las operaciones utilizadas de la estructura de datos MinHeap tienen un costo indicado a continuación como se vio en clase:
+\begin{itemize}
+    \item Q.\textsc{insert}() la operación que inserta un elemento en el heap tiene costo $\mathcal{O}(\log n)$
+    \item Q.\textsc{update}() la operación que actualiza la prioirdad de un elemento en el heap tiene costo $\mathcal{O}(\log n)$
+    \item Q.\textsc{pop}() la operación que saca del heap el elemento de mayor prioridad tiene costo $\mathcal{O}(\log n)$
+\end{itemize}
+
+Luego, el primer bucle \textbf{for} itera sobre todos los
+vértices de la gráfica. Por lo tanto hasta el momento la cota inferior es $\mathcal{O}(n)$. La inserción de la línea 6 se realiza en $\mathcal{O}(1)$.
+
+También, el \textbf{for} de la línea 7 itera de nuevo 
+sobre todos los vértices y los inserta en el Heap. Cada 
+inserción tiene un costo a lo más $\mathcal{O}(\log n)$, 
+pero este costo es en realidad $\mathcal{O}(1)$ por 
+vértice en tanto que todos los vértices a insertar tienen 
+la misma prioridad por lo que no se requiere hacer el 
+proceso de \textsc{heapify}.
+
+Antes de atender la complejidad del bucle \textbf{while} de la 
+linea 9 calculamos la complejidad del bucle \textbf{for} 
+de la línea 11. En el peor de los casos, si la gráfica es 
+completa el proceso dentro del for se hace $\vert E \vert$ veces la primera vez en tanto que todos los vértices 
+están en el heap Q y por consiguiente debemos considerar 
+todas las aristas de $G$. Admás, como al inicio del 
+algoritmo se tiene que $\forall v \in V: v.$key $= -1$ 
+entonces se satisface la condición del \textbf{if} y se 
+realiza la operación \textsc{update}, la cual tiene un 
+costo $\mathcal{O}(\log \vert Q \vert)$, pero $\vert Q 
+\vert = \vert V \vert - 1$ pues al principio del algoritmo todos los 
+vértices están dentro del heap.
+
+Finalmente, atendiendo el costo computacional del bucle \textbf{while}, tenemos que se lleva a cabo $|V|$ veces, pues de nuevo, al principio del algoritmo todos los vértices se encuentran dentro del heap.
+
+De esta forma, se concluye que el costo computacional del algoritmo propuesto es de \[\mathcal{O}(\vert E \vert \log \vert V \vert + \vert V \vert \log \vert V \vert) = \mathcal{O}(\vert E \vert \log \vert V \vert)\]
+
+\begin{remark}
+    En tanto que la implementación fue una modificación de Prim, se puede mejorar el desempeño computacional del algoritmo propuesto utilizando heaps binomiales como vimos en clase.
+\end{remark}
+
+\newpage
+\section{Ejercicio 3.}
+
+Para este ejercicio utilizaré los algoritmos de Kruskal y Prim como están
+dados en el libro \textsc{Cormen, Lei; Introduction to Algorithms; 4th Edition MIT Press} y cuyos pseudocódigos están anexados en la sección de título \textbf{Anexo}.
+Si $a$ es una arista de peso mínimo dada desde el principio, entonces:
+
+\subsubsection{Para Prim}
+
+Supongamos que $a = (a_1,a_2)$. Sin pérdida de generalidad, hacemos lo siguiente antes del \textbf{while}:
+\begin{enumerate}
+    \item $a_1.$key $=0$; $a_1.\pi =$ null.
+    \item $a_2.$key $=0$; $a_2.\pi = a_1$.
+    \item Q.\textsc{insert}$(a_2, 0)$ y no insertamos $a_1$ pues este ya es fijo.
+\end{enumerate}
+
+De esta forma, forzamos a que la arista siempre esté en el árbol generador dado por Prim en tanto que estamos forzando a que así sea. En tanto que $a_2$ juega el papel de una raíz "local", será el primero en cuyos vecinos sean explorados de esta forma garantizando a que la arista siempre esté (pues ya definimos que $a_1$ será el padre de $a_2$ y $a_1$ será la raíz del árbol final).
+
+El pseudocódigo resultante es:
+
+\begin{tcolorbox}[colback=green!5!white, colframe=green!75!black]
+    \begin{codebox}
+        \Procname{$\proc{MST-Prim**}(G, W)$}
+        \li  \For $u \in V(G)$:
+            \li \Do $u$.key $= \infty$
+            \li $u.\pi = \ $null
+        \End
+        \li $a_1$.key = 0
+        \li $a_2$.key = 0
+        \li $a_2.\pi = a_1$
+        \li Q = \textsc{MinHeap}()
+        \li \For $u \in V(G) - \{a_1\}$:
+            \li \Do Q.\textsc{insert}($u, u.$key)
+        \End
+        \li \While Q $\ \neq \varnothing$:
+            \li \Do $u = \ $Q.\textsc{pop}()
+            \li \For $v \in N_{G}(u)$:
+                \li \Do \If $v \in\ $Q y $W(u,v) < v.$key:
+                    \li \Do $v.\pi = u$
+                    \li $v.$key = $W(u,v)$
+                    \li Q.\textsc{Update}$(v, W(u,v))$
+                \End
+            \End
+        \End
+    \end{codebox}
+    \end{tcolorbox}
+
+
+\subsubsection{Para Kruskal}
+
+Basta insertar al inicio en $L$ la lista de aristas ordenada por pesos de forma ascendiente. Esto no causa interferencia en el algoritmo pues por hipótesis $a$ es de peso mínimo.
+El pseudocódigo resultante es:
+
+\begin{tcolorbox}[colback=green!5!white, colframe=green!75!black]
+    \begin{codebox}
+        \Procname{$\proc{MST-Kruskal}(G, W)$}
+        \li $A = \varnothing$
+        \li \For $v \in V(G)$:
+        \li \Do \textsc{Make-Set}$(v)$
+        \End
+        \li Crea una lista $L$ de las aristas en $E(G)-\{a\}$.
+        \li Ordena por peso la lista de aristas $L$ de forma monótona creciente.
+        \li Inserta $a$ al inicio de $L$.
+        \li \For $(u,v) \in L$ tomada en orden:
+            \li \Do \If \textsc{Find-Set}$(u) \neq$ \textsc{Find-Set}$(v)$:
+                \li \Do $A = A \cup \{(u,v)\}$
+                    \li \textsc{Union}$(u,v)$
+            \End
+        \End
+        \li \Return $A$
+
+    \end{codebox}
+    \end{tcolorbox}
+\newpage
+\section{Anexo}
+
+\subsection{Algoritmo de Prim según la 4ta edición del Cormen}
+\begin{tcolorbox}[colback=green!5!white, colframe=green!75!black]
+    \begin{codebox}
+        \Procname{$\proc{MST-Prim}(G, W, r)$}
+        \li  \For $u \in V(G)$:
+            \li \Do $u$.key $= \infty$
+            \li $u.\pi = \ $null
+        \End
+        \li $r$.key = 0
+        \li Q = \textsc{MinHeap}()
+        \li \For $u \in V(G)$:
+            \li \Do Q.\textsc{insert}($u, u.$key)
+        \End
+        \li \While Q $\ \neq \varnothing$:
+            \li \Do $u = \ $Q.\textsc{pop}()
+            \li \For $v \in N_{G}(u)$:
+                \li \Do \If $v \in\ $Q y $W(u,v) < v.$key:
+                    \li \Do $v.\pi = u$
+                    \li $v.$key = $W(u,v)$
+                    \li Q.\textsc{Update}$(v, W(u,v))$
+                \End
+            \End
+        \End
+    \end{codebox}
+    \end{tcolorbox}
+
+\subsection{Algoritmo de Kruskal según la 4ta edición del Cormen}
+
+\begin{tcolorbox}[colback=green!5!white, colframe=green!75!black]
+    \begin{codebox}
+        \Procname{$\proc{MST-Kruskal}(G, W)$}
+        \li $A = \varnothing$
+        \li \For $v \in V(G)$:
+        \li \Do \textsc{Make-Set}$(v)$
+        \End
+        \li Crea una lista $L$ de las aristas en $E(G)$.
+        \li Ordena por peso la lista de aristas $L$ de forma monótona creciente.
+        \li \For $(u,v) \in L$ tomada en orden:
+            \li \Do \If \textsc{Find-Set}$(u) \neq$ \textsc{Find-Set}$(v)$:
+                \li \Do $A = A \cup \{(u,v)\}$
+                    \li \textsc{Union}$(u,v)$
+            \End
+        \End
+        \li \Return $A$
+
+    \end{codebox}
+    \end{tcolorbox}
+\end{document}

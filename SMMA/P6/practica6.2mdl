@@ -1,0 +1,135 @@
+{UTF-8}
+capacidad de carga=
+	1000
+	~	conejo
+	~		|
+
+efecto sobre las muertes  = A FUNCTION OF( capacidad de carga,población de conejos)
+	~	
+	~		|
+
+esperanza de vida=
+	8
+	~	año
+	~		|
+
+muertes=
+	(población de conejos / esperanza de vida) * efecto sobre las muertes
+	~	conejo/año
+	~		|
+
+nacimientos=
+	población de conejos*tasa de nacimientos
+	~	conejo/año
+	~		|
+
+población de conejos= INTEG (
+	nacimientos-muertes,
+		población inicial)
+	~	conejo
+	~		|
+
+población inicial=
+	1000
+	~	conejo
+	~		|
+
+tasa de nacimientos=
+	0.23
+	~	1/año
+	~		|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+FINAL TIME  = 30
+	~	Year
+	~	The final time for the simulation.
+	|
+
+INITIAL TIME  = 0
+	~	Year
+	~	The initial time for the simulation.
+	|
+
+SAVEPER  = 
+        TIME STEP 
+	~	Year [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP  = 0.125
+	~	Year [0,?]
+	~	The time step for the simulation.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*View 1
+$192-192-192,0,Courier|12||0-0-0|0-0-0|0-0-255|-1--1--1|255-255-255|96,96,100,0
+10,1,población de conejos,507,252,76,33,3,131,0,0,0,0,0,0,0,0,0,0,0,0
+10,2,tasa de nacimientos,249,171,53,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,3,población inicial,506,93,43,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,4,esperanza de vida,840,169,43,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,5,efecto sobre las muertes,617,397,57,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,6,capacidad de carga,307,409,43,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+12,7,48,155,254,0,0,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,9,11,1,4,0,0,22,0,0,0,-1--1--1,,1|(365,254)|
+1,10,11,7,100,0,0,22,0,0,0,-1--1--1,,1|(155,254)|
+11,11,0,293,254,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,12,nacimientos,293,271,52,9,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,13,48,842,251,0,0,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,15,17,13,4,0,0,22,0,0,0,-1--1--1,,1|(712,251)|
+1,16,17,1,100,0,0,22,0,0,0,-1--1--1,,1|(644,251)|
+11,17,0,712,251,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,18,muertes,712,268,34,9,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,20,2,11,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,21,1,11,1,0,0,0,0,64,0,-1--1--1,,1|(425,175)|
+1,22,1,17,1,0,0,0,0,64,0,-1--1--1,,1|(666,165)|
+1,23,4,17,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,25,1,5,1,0,0,0,0,64,0,-1--1--1,,1|(497,345)|
+1,26,6,5,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,27,5,18,1,0,0,0,0,64,0,-1--1--1,,1|(725,347)|
+1,28,3,1,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+///---\\\
+:L<%^E!@
+5:capacidad de carga
+19:100,0
+24:0
+25:0
+26:0
+22:Month,mes
+23:0
+15:0,0,0,0,0,0
+27:0,
+34:0,
+42:1
+72:0
+73:0
+35:Date
+36:YYYY-MM-DD
+37:2000
+38:1
+39:1
+40:0
+41:0
+95:0
+96:0
+97:0
+77:0
+78:0
+102:1
+93:0
+94:0
+92:0
+91:0
+90:0
+87:0
+75:
+43:
+103:8,8,8,3,8
+105:0,0,0,0,0,0,0,0,0,0
+104:Courier|12||0-0-0|0-0-0|-1--1--1|0-0-255|192-192-192|-1--1--1

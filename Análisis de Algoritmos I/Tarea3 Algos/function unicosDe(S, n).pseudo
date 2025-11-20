@@ -1,0 +1,18 @@
+function unicosDe(S, n) {
+    if (n = 0) {
+        return []
+    }
+    else{
+        x <- S[n-1]
+        Sp <- S[0 .. n-2]
+        n_p <- n - 1
+
+        if (estaEn(x, Sp, n_p)) {
+            return [S[n-1]] + unicosDe(Sp, n_p)
+        }
+        else{
+            return unicosDe(Sp, n_p)
+        }
+    }
+}
+

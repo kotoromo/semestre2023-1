@@ -1,0 +1,88 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{\numberline {1}Resultados útiles}{4}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Serie de potencias de la exponencial}{4}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Teorema del binomio}{4}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Suma de los primeros $n$ naturales}{4}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}Suma de los primeros $n$ cuadrados}{4}{subsection.1.4}%
+\contentsline {subsection}{\numberline {1.5}Serie geométrica}{4}{subsection.1.5}%
+\contentsline {subsubsection}{\numberline {1.5.1}Suma parcial}{4}{subsubsection.1.5.1}%
+\contentsline {subsubsection}{\numberline {1.5.2}Serie}{4}{subsubsection.1.5.2}%
+\contentsline {subsection}{\numberline {1.6}Propiedades de combinaciones}{4}{subsection.1.6}%
+\contentsline {subsubsection}{\numberline {1.6.1}Extensión al coeficiente binomial}{5}{subsubsection.1.6.1}%
+\contentsline {section}{\numberline {2}Distribuciones discretas}{6}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Distribución Uniforme}{6}{subsection.2.1}%
+\contentsline {subsubsection}{\numberline {2.1.1}Función de densidad}{6}{subsubsection.2.1.1}%
+\contentsline {subsubsection}{\numberline {2.1.2}Función de distribución}{6}{subsubsection.2.1.2}%
+\contentsline {subsubsection}{\numberline {2.1.3}Esperanza}{6}{subsubsection.2.1.3}%
+\contentsline {subsubsection}{\numberline {2.1.4}Varianza}{6}{subsubsection.2.1.4}%
+\contentsline {subsubsection}{\numberline {2.1.5}Función generadora de momentos}{7}{subsubsection.2.1.5}%
+\contentsline {subsubsection}{\numberline {2.1.6}Función generadora de probabilidades}{7}{subsubsection.2.1.6}%
+\contentsline {subsection}{\numberline {2.2}Distribución Bernoulli}{8}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}Función de distribución}{8}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}Esperanza}{8}{subsubsection.2.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.3}Varianza}{8}{subsubsection.2.2.3}%
+\contentsline {subsubsection}{\numberline {2.2.4}Función generadora de momentos}{8}{subsubsection.2.2.4}%
+\contentsline {subsubsection}{\numberline {2.2.5}Función generadora de probabilidad}{8}{subsubsection.2.2.5}%
+\contentsline {subsection}{\numberline {2.3}Distribución binomial}{9}{subsection.2.3}%
+\contentsline {subsubsection}{\numberline {2.3.1}Función de densidad}{9}{subsubsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.4}Función de distribución}{9}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Esperanza}{9}{subsection.2.5}%
+\contentsline {subsubsection}{\numberline {2.5.1}Varianza}{10}{subsubsection.2.5.1}%
+\contentsline {subsubsection}{\numberline {2.5.2}Función generadora de momentos}{11}{subsubsection.2.5.2}%
+\contentsline {subsubsection}{\numberline {2.5.3}Función generadora de probabilidades}{12}{subsubsection.2.5.3}%
+\contentsline {subsubsection}{\numberline {2.5.4}Moda}{12}{subsubsection.2.5.4}%
+\contentsline {subsection}{\numberline {2.6}Distribución Geométrica}{13}{subsection.2.6}%
+\contentsline {subsubsection}{\numberline {2.6.1}Función de densidad}{13}{subsubsection.2.6.1}%
+\contentsline {subsubsection}{\numberline {2.6.2}Función de distribución}{13}{subsubsection.2.6.2}%
+\contentsline {subsubsection}{\numberline {2.6.3}Esperanza}{13}{subsubsection.2.6.3}%
+\contentsline {subsubsection}{\numberline {2.6.4}Función generadora de momentos}{14}{subsubsection.2.6.4}%
+\contentsline {subsubsection}{\numberline {2.6.5}Función generadora de probabilidades}{15}{subsubsection.2.6.5}%
+\contentsline {subsubsection}{\numberline {2.6.6}Varianza}{15}{subsubsection.2.6.6}%
+\contentsline {subsection}{\numberline {2.7}Distribución Poisson}{16}{subsection.2.7}%
+\contentsline {subsubsection}{\numberline {2.7.1}Esperanza}{16}{subsubsection.2.7.1}%
+\contentsline {subsubsection}{\numberline {2.7.2}Varianza}{17}{subsubsection.2.7.2}%
+\contentsline {subsubsection}{\numberline {2.7.3}Función generadora de momentos}{17}{subsubsection.2.7.3}%
+\contentsline {subsubsection}{\numberline {2.7.4}Función generadora de probabilidad}{17}{subsubsection.2.7.4}%
+\contentsline {subsubsection}{\numberline {2.7.5}Moda}{17}{subsubsection.2.7.5}%
+\contentsline {subsection}{\numberline {2.8}Distribución binomial negativa}{18}{subsection.2.8}%
+\contentsline {subsubsection}{\numberline {2.8.1}Función de densidad}{18}{subsubsection.2.8.1}%
+\contentsline {subsubsection}{\numberline {2.8.2}Función generadora de momentos}{18}{subsubsection.2.8.2}%
+\contentsline {subsubsection}{\numberline {2.8.3}Función generadora de probabilidad}{18}{subsubsection.2.8.3}%
+\contentsline {subsubsection}{\numberline {2.8.4}Esperanza}{18}{subsubsection.2.8.4}%
+\contentsline {subsubsection}{\numberline {2.8.5}Varianza}{18}{subsubsection.2.8.5}%
+\contentsline {subsection}{\numberline {2.9}Distribución hipergeométrica}{19}{subsection.2.9}%
+\contentsline {subsubsection}{\numberline {2.9.1}Función de densidad}{19}{subsubsection.2.9.1}%
+\contentsline {subsubsection}{\numberline {2.9.2}Momentos}{19}{subsubsection.2.9.2}%
+\contentsline {subsubsection}{\numberline {2.9.3}Esperanza}{20}{subsubsection.2.9.3}%
+\contentsline {subsubsection}{\numberline {2.9.4}Varianza}{20}{subsubsection.2.9.4}%
+\contentsline {section}{\numberline {3}Distribuciones continuas}{20}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Uniforme continua}{20}{subsection.3.1}%
+\contentsline {subsubsection}{\numberline {3.1.1}Función de densidad}{20}{subsubsection.3.1.1}%
+\contentsline {subsubsection}{\numberline {3.1.2}Momentos}{20}{subsubsection.3.1.2}%
+\contentsline {subsubsection}{\numberline {3.1.3}Esperanza}{20}{subsubsection.3.1.3}%
+\contentsline {subsubsection}{\numberline {3.1.4}Varianza}{20}{subsubsection.3.1.4}%
+\contentsline {subsubsection}{\numberline {3.1.5}Generadora de momentos}{21}{subsubsection.3.1.5}%
+\contentsline {subsection}{\numberline {3.2}Distribución exponencial}{21}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Función de distribución}{21}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}Esperanza}{21}{subsubsection.3.2.2}%
+\contentsline {subsubsection}{\numberline {3.2.3}Varianza}{21}{subsubsection.3.2.3}%
+\contentsline {subsubsection}{\numberline {3.2.4}Función generadora de momentos}{21}{subsubsection.3.2.4}%
+\contentsline {subsubsection}{\numberline {3.2.5}Propiedad de pérdida de memoria}{22}{subsubsection.3.2.5}%
+\contentsline {subsection}{\numberline {3.3}Distribución gamma}{22}{subsection.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.1}Función de distribución}{22}{subsubsection.3.3.1}%
+\contentsline {subsubsection}{\numberline {3.3.2}Momentos}{23}{subsubsection.3.3.2}%
+\contentsline {subsubsection}{\numberline {3.3.3}Esperanza}{24}{subsubsection.3.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.4}Varianza}{24}{subsubsection.3.3.4}%
+\contentsline {subsubsection}{\numberline {3.3.5}Función generadora de momentos}{24}{subsubsection.3.3.5}%
+\contentsline {subsection}{\numberline {3.4}Casos particulares}{25}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Distribución beta}{25}{subsection.3.5}%
+\contentsline {subsection}{\numberline {3.6}Distribución normal}{25}{subsection.3.6}%
+\contentsline {subsubsection}{\numberline {3.6.1}Propiedades}{26}{subsubsection.3.6.1}%
+\contentsline {subsubsection}{\numberline {3.6.2}Función generadora de momentos}{26}{subsubsection.3.6.2}%
+\contentsline {subsubsection}{\numberline {3.6.3}Esperanza}{27}{subsubsection.3.6.3}%
+\contentsline {subsubsection}{\numberline {3.6.4}Varianza}{27}{subsubsection.3.6.4}%
+\contentsline {subsubsection}{\numberline {3.6.5}Estandarización}{27}{subsubsection.3.6.5}%
+\contentsline {subsection}{\numberline {3.7}Distribución log-normal}{27}{subsection.3.7}%
+\contentsline {subsubsection}{\numberline {3.7.1}Función de densidad}{28}{subsubsection.3.7.1}%
+\contentsline {subsubsection}{\numberline {3.7.2}Esperanza}{28}{subsubsection.3.7.2}%
+\contentsline {subsubsection}{\numberline {3.7.3}Varianza}{28}{subsubsection.3.7.3}%

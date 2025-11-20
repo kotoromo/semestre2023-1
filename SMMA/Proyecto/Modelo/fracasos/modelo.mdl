@@ -1,0 +1,131 @@
+{UTF-8}
+Definición de Terminado=
+	0
+	~	
+	~		|
+
+Increments= INTEG (
+	Sprint,
+		0)
+	~	
+	~		|
+
+Objetivo del Producto=
+	0
+	~	
+	~		|
+
+Objetivo del Sprint=
+	0
+	~	
+	~		|
+
+Product Backlog= INTEG (
+	-Sprint Planning,
+		1000)
+	~	Tarea
+	~		|
+
+Sprint=
+	1
+	~	
+	~		|
+
+Sprint Backlog= INTEG (
+	Sprint Planning-Sprint,
+		0)
+	~	Tarea
+	~		|
+
+Sprint Planning=
+	100
+	~	Tarea/día
+	~		|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+FINAL TIME  = 100
+	~	día
+	~	The final time for the simulation.
+	|
+
+INITIAL TIME  = 0
+	~	día
+	~	The initial time for the simulation.
+	|
+
+SAVEPER  = 
+        TIME STEP 
+	~	día [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP  = 1
+	~	día [0,?]
+	~	The time step for the simulation.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*View 1
+$192-192-192,0,Courier|12||0-0-0|0-0-0|0-0-255|-1--1--1|255-255-255|96,96,100,0
+10,1,Product Backlog,148,294,63,46,3,131,0,0,0,0,0,0,0,0,0,0,0,0
+10,2,Sprint Backlog,487,293,62,41,3,131,0,0,0,0,0,0,0,0,0,0,0,0
+10,3,Increments,760,293,60,29,3,131,0,0,0,0,0,0,0,0,0,0,0,0
+1,5,7,2,4,0,0,22,0,0,0,-1--1--1,,1|(374,293)|
+1,6,7,1,100,0,0,22,0,0,0,-1--1--1,,1|(261,293)|
+11,7,0,318,293,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,8,Sprint Planning,318,317,39,16,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,14,Objetivo del Producto,193,159,57,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,16,Objetivo del Sprint,575,444,57,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+1,19,21,3,4,0,0,22,0,0,0,-1--1--1,,1|(665,293)|
+1,20,21,2,100,0,0,22,0,0,0,-1--1--1,,1|(583,293)|
+11,21,0,624,293,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,22,Sprint,624,310,29,9,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,23,Definición de Terminado,805,438,62,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+///---\\\
+:L<%^E!@
+1:current.vdfx
+4:Time
+5:Increments
+9:sim1
+19:100,0
+24:0
+25:100
+26:100
+22:Month,mes
+23:0
+15:0,0,0,0,0,0
+27:0,
+34:0,
+42:1
+72:0
+73:0
+35:Date
+36:YYYY-MM-DD
+37:2000
+38:1
+39:1
+40:2
+41:0
+95:0
+96:0
+97:0
+77:0
+78:0
+102:1
+93:0
+94:0
+92:0
+91:0
+90:0
+87:0
+75:
+43:
+103:8,8,8,3,8
+105:0,0,0,0,0,0,0,0,0,0
+104:Courier|12||0-0-0|0-0-0|-1--1--1|0-0-255|192-192-192|-1--1--1

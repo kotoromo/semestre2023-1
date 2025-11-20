@@ -1,0 +1,12 @@
+function FrecRec_rec(S, n_s, U, n_u, F) {
+    if (n_u = 0) {
+        return []
+    }
+    else {
+        x <- U[n-1]
+        Up <- U[0 .. n-2]
+        n_up <- n-1
+        return FrecRec_rec(S, n_s, Up, n_up, F) + [Freq(x, S, n_s)]
+    }
+}
+

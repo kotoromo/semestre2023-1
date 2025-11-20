@@ -1,0 +1,732 @@
+\documentclass{article}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{amsfonts}
+\usepackage{enumerate}
+\usepackage{calrsfs}
+\usepackage{mathrsfs}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tikz-cd}
+\usepackage{mathtools}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{BOONDOX-calo}
+\let\B\mathcal
+\usepackage{amsmath, amssymb, tikz-cd, bbold, xcolor}
+\usepackage{quiver}
+
+\title{Tarea 01}
+\author{Teoría de Categorías}
+
+\newenvironment{exercise}[1]{\medskip\noindent\itshape\textbf{Ejercicio} $\mathbf{#1}$}{\par\medskip}
+
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\1}{\mathbb{1}}
+
+\begin{document}
+
+\maketitle
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%                              EJERCICIO 2
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}{2}
+Sean $A$ un conjunto, $\set{A_k}_{k \in \Gamma} \cup \set{C}$ una familia de subconjuntos de $A$ con $\set{i_k \colon A_k \hookrightarrow A}_{k \in \Gamma} \cup \set{i_C \colon C \hookrightarrow A}$ su respectiva familia de inclusiones. Son equivalentes para $C$:
+    \begin{enumerate}
+        \item $C = \bigcup_{k \in \Gamma} A_k$.
+        \item Para cada $k \in \Gamma$ existe una inclusión $\sigma_k \colon A_k \hookrightarrow C$ tal que
+            \begin{center}
+            \begin{tikzcd}
+                A_k \ar[hook, swap]{dd}{\sigma_k} \ar[hook]{dr}{i_k} & \\
+                & A\\
+                C \ar[hook, swap]{ur}{i_C} &
+            \end{tikzcd}
+            \end{center}
+        conmuta y, si $f \colon A \to B$ es una función y cada $i_k$ es llevado a algún $i_D \colon D \hookrightarrow B$ por $f$, entonces $i_C$ también es llevado a $i_D$ por $f$.
+    \end{enumerate}
+\end{exercise}
+
+\noindent\textsc{Prueba}.\hfill
+    \begin{enumerate}
+        \item Supongamos $(1)$ así, para cada $k \in \Gamma$, se tiene $A_k \subseteq C$ y por tanto la función inclusión $\sigma_k \colon A_k \hookrightarrow C$ está bien definida. Como $A_k \subseteq C \subseteq A$ implican $A_k \subseteq C$ para cada $k \in \Gamma$, el diagrama de $(2)$ debe conmutar.
+
+        Ahora, sea $f \colon A \to B$ tal que cada $i_k$ es llevado a $i_D \colon D \hookrightarrow B$ a través de $f$. Sabemos que para cada $k \in \Gamma$ debe existir $\alpha_k \colon A_k \to D$ tal que
+            \begin{center}
+            \begin{tikzcd}
+                A_k \ar[hook]{d}{i_k} \ar{r}{\alpha_k} & D \ar[hook]{d}{i_D}\\
+                A \ar{r}{f} & B
+            \end{tikzcd}
+            \end{center}
+        conmuta. Esto último asegura las igualdades
+        \begin{align*}
+            f[A_k] & = f[i_k[A_k]]\\
+            & = (f \circ i_k)[A_k]\\
+            & = (i_D \circ \alpha_k)[A_k]\\
+            & = i_D[\alpha_k[A_k]]\\
+            & = D \cap \alpha_k[A_k]\\
+            & = \alpha_k[A_k].
+        \end{align*}
+        Consideremos $V = \bigcup_{k \in \Gamma} f[A_k]$ y notemos que $f[C] = V$. Como para cada $k \in \Gamma$ se tiene $f[A_k] = \alpha_k[A_k] \subseteq D$, entonces $f[C] = V \subseteq D$. En virtud de lo anterior, la asignación
+            \begin{align*}
+            \begin{array}{cccc}
+                 \delta \colon & C & \to & D\\
+                 & x & \mapsto & f(x)
+            \end{array}
+            \end{align*}
+        está bien definida y además
+            \begin{center}
+            \begin{tikzcd}
+                C \ar[hook]{d}{i_C} \ar{r}{\delta} & D \ar[hook]{d}{i_D}\\
+                A \ar{r}{f} & B
+            \end{tikzcd}
+            \end{center}
+        conmuta. En efecto, si $x \in C$, $f(i_C(x)) = f(x) = \delta (x) = i_D(\delta(x))$. La existencia de $\delta$ y la conmutatividad del cuadrado anterior garantizan que $i_C$ es llevado a $i_D$ por $f$, como queríamos.
+
+        \item Supongamos $(2)$ y denotemos como $ U$ a $\bigcup_{k \in \Gamma} A_k$. Como las inclusiones $\sigma_k \colon A_k \hookrightarrow C$ están bien definidas, debe ocurrir $A_k \subseteq C$ para cada $k \in \Gamma$, de ahí que $U \subseteq C$. Notemos que cada inclusión $i_k \colon A_k \hookrightarrow A$ es llevada a la inclusión $i_U \colon U \hookrightarrow A$ por medio de la función identidad $1_A \colon A \to A$, ya que existen inclusiones $\alpha_k \colon A_k \hookrightarrow U$ tales que
+            \begin{center}
+            \begin{tikzcd}
+                A_k \ar[hook]{d}{i_k} \ar[hook]{r}{\alpha_k} & U \ar[hook]{d}{i_U}\\
+                A \ar{r}{1_A} & A
+            \end{tikzcd}
+            \end{center}
+        conmuta. Por tanto, $i_C$ debe ser llevado a $i_U$ por medio de $1_A$, esto es, existe $\delta \colon C \to U$ tal que
+            \begin{center}
+            \begin{tikzcd}
+                C \ar[hook]{d}{i_C} \ar{r}{\delta} & U \ar[hook]{d}{i_U}\\
+                A \ar{r}{1_A} & A
+            \end{tikzcd}
+            \end{center}
+        conmuta. Lo anterior nos permite observar que:
+            \begin{align*}
+                C & = i_C[C]\\
+                & = 1_A[i_C[C]]\\
+                & = (1_A \circ i_C)[C]\\
+                & = (i_U \circ \delta)[C]\\
+                & = i_U[\delta[C]]\\
+                & \subseteq i_U[U]\\
+                & = U,
+            \end{align*}
+        y por tanto $C = U$, como se buscaba.\hfill$\blacksquare$
+    \end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%                              EJERCICIO 3
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\begin{exercise}{3}
+Sea $\{G_i\}_{i \in I}$ una familia de subgrupos de un grupo abeliano $G$. Describe la unión categórica $\bigcup\limits_{i\in I} G_i$ en la
+categoría \textbf{Ab}.
+\end{exercise}
+\noindent\textsc{Prueba}. Afirmamos que la unión categórica en \textbf{Ab} es el grupo generado por la unión de los $G_i$.
+
+Denotemos por $\cup G_i$ a $\langle \bigcup\limits_{i\in I} G_i \rangle$ el
+subgrupo generado por $\bigcup\limits_{i\in I} G_i$. Notemos que $\bigcup G_i$ es un subgrupo de $G$. Así, existe $\iota_U: \bigcup G_i \hookrightarrow G$ el morfismo inclusión. Luego, como $G_i \leqslant G\ \forall i \in I$ entonces existe una familia $\{\iota_i:G_i \hookrightarrow G\}_{i\in I}$ de monomorfismos que son inclusiones. Además, nótese que $G_i \subseteq \bigcup G_i$, y $G_i$ es cerrada bajo la operación en $G$ por ser subgrupo, la cual es la misma operación que en $\bigcup G_i$, pues $\bigcup G_i \leqslant G$. Así, $G_i \leqslant \bigcup G_i\ \forall i \in I$.
+Por lo tanto, existe $\{\iota_{U_i}:G_i \hookrightarrow \bigcup G_i\}_{i \in I}$ familia de monomorfismos que son inclusiones.
+De esta forma, se tiene que para toda $i \in I$ el siguiente diagrama conmuta:
+
+\begin{equation}
+    \label{diag:union1}
+    \begin{tikzcd}
+	{G_i} && G \\
+	\\
+	{\bigcup G_i}
+	\arrow["{\iota_U}"', hook, from=3-1, to=1-3]
+	\arrow["{\exists!\iota_{U_i}}"', dashed, hook, from=1-1, to=3-1]
+	\arrow["{\forall\iota_i}", hook, from=1-1, to=1-3]
+\end{tikzcd}
+\end{equation}
+
+Luego, el morfismo inclusión es único pues si existe $\mu_i:G_i \hookrightarrow UG_i$ tal que hace conmutar al mismo diagrama entonces $\iota_U \mu_i = \iota_U\iota_i$ y por ser $\iota_U$ monomorfismo entonces se tiene que $\mu_i = \iota_{U_i}$.
+
+Por consiguiente $U_i \leq u$ para toda $i \in I$.
+
+Ahora, supongamos que existe $f:G \to H$ y cada $u_i: G_i \to G$ es llevado a algún sub-objeto $\mu : H' \to H$ por $f$; es decir, el siguiente
+diagrama conmuta:
+
+\[\begin{tikzcd}
+	G && H \\
+	\\
+	{G_i} && {H'}
+	\arrow["{\forall\iota_i}", hook', from=3-1, to=1-1]
+	\arrow["{\exists!\hat{f}_i}"', dashed, from=3-1, to=3-3]
+	\arrow["f", from=1-1, to=1-3]
+	\arrow["\mu"', hook', from=3-3, to=1-3]
+\end{tikzcd}\]
+
+Veamos que también $\iota_U:\cup G_i \to G$ es llevado a $\mu:H' \to H$. 
+
+En virtud del diagrama (\ref{diag:union1}) tenemos el siguiente diagrama conmutativo:
+
+\[\begin{tikzcd}
+	G && H \\
+	& {\bigcup G_i} \\
+	{G_i} && {H'}
+	\arrow["{\forall\iota_i}", hook', from=3-1, to=1-1]
+	\arrow["{\iota_{U_i}}"', hook', from=3-1, to=2-2]
+	\arrow["{\exists!\hat{f}_i}"', dashed, from=3-1, to=3-3]
+	\arrow["f", from=1-1, to=1-3]
+	\arrow["\mu"', hook', from=3-3, to=1-3]
+	\arrow["{\iota_U}"', from=2-2, to=1-1]
+\end{tikzcd}\]
+
+Obsérvese que para toda $x \in \bigcup G$, existe $\Gamma \subseteq I$ finito tal que $x = g_1 \cdots g_k$ con $g_i \in G_i\ \forall i \in \Gamma$.
+
+Definimos la función
+\begin{align*}
+    \hat{f}:\bigcup G &\to H'\\
+    x = g_1\cdots g_k &\mapsto \hat{f}_{1}(g_1)\cdots\hat{f}_{k}(g_k)
+\end{align*}
+
+Nótese que por definición $\hat{f}$ es morfismo.
+
+Además:
+
+\begin{center}
+    \begin{tikzpicture}[baseline= (a).base]
+    \node[scale=0.75] (a) at (0,0){
+        \begin{tikzcd}
+            G &&& H \\
+            & {\iota_U(g_1\cdots g_k) = g_1\cdots g_k} &&& {f(g_{1}\cdots g_{k})=f(g_1)\cdots f(g_{k})} \\
+            &&&& {\mu(\hat{f}_1(g_1)\cdots\hat{f}_k(g_k))} \\
+            \\
+            {\bigcup G_i} &&& {H'} \\
+            & {g_1\cdots g_k} &&& {\hat{f}_1(g_1)\cdots\hat{f}_k(g_k)}
+            \arrow["f", from=1-1, to=1-4]
+            \arrow["\mu"', hook', from=5-4, to=1-4]
+            \arrow["{\iota_U}", hook', from=5-1, to=1-1]
+            \arrow["{\hat{f}}"', dashed, from=5-1, to=5-4]
+            \arrow[maps to, from=6-2, to=6-5]
+            \arrow[maps to, from=6-5, to=3-5]
+            \arrow[maps to, from=2-2, to=2-5]
+            \arrow[maps to, from=6-2, to=2-2]
+        \end{tikzcd}
+    };
+\end{tikzpicture}
+\end{center}
+
+Como $\mu\hat{f}_i = f\iota_i = f\iota_U\iota_{U_i}$ y por ser $\iota_{U_i}$ inclusión entonces para toda $g_i \in G_i$ se tiene que $\iota_{U_i}(g_i) = g_i$ entonces $\mu\hat{f}_i(g_i) = f\iota_U(g_i)$ para toda $g_i \in G_i$. Por consiguiente $f\iota_U(g_1\cdots g_k) = \mu\hat{f}(g_1\cdots g_k)$.
+
+Por lo tanto, el siguiente diagrama conmuta
+\[\begin{tikzcd}
+	G && H \\
+	\\
+	{\bigcup G_i} && {H'}
+	\arrow["{\iota_U}", hook, from=3-1, to=1-1]
+	\arrow["{\hat{f}}"', from=3-1, to=3-3]
+	\arrow["\mu"', hook, from=3-3, to=1-3]
+	\arrow["f", from=1-1, to=1-3]
+\end{tikzcd}\]
+
+Luego, supongamos que existe otra $\tilde{f}:\bigcup G_i \to H'$ tal que hace conmutar al diagrama. Entonces $\mu \hat{f} = \mu \tilde{f}$, pero como $\mu$ es mono por ser subobjeto de $H$ entonces $\hat{f} = \tilde{f}$.
+
+Por lo tanto, $\iota_U$ es llevado a $\mu$ por $f$ y de esta forma hemos probado que el generado por la unión de los $G_i$ es la unión categórica en $\mathbf{Ab}. \hfill \blacksquare$
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%                              EJERCICIO 5
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\begin{exercise}{5}
+    Dadas una categoría $\B C$, una flecha $f \colon A \to B$ y una familia de subobjetos $\set{b_i \colon B_i \to B \,|\, i \in I}$, si tanto $\bigcap_{i \in I} B_i$ como $\bigcap_{i \in I} f^{-1}[B_i]$ existen, entonces $f^{-1}[\bigcap_{i \in I} B_i]$ debe existir y además $f^{-1}[\bigcap_{i \in I} B_i] \cong \bigcap_{i \in I} f^{-1}[B_i]$.
+\end{exercise}
+
+\noindent\textsc{Prueba}. Supongamos que $\bigcap_{i \in I} B_i$ y $\bigcap_{i \in I} f^{-1}[B_i]$ existen. Sabemos que hay una familia de morfismos $\set{\iota_j \colon \bigcap_{i \in I} f^{-1}[B_i] \to f^{-1}[B_j] \,|\, j \in I}$ que hacen conmutar a
+    \begin{center}
+        \begin{tikzcd}
+            \bigcap_{i \in I} f^{-1}[B_i] \ar[tail]{dr}{\varphi} \ar[tail]{dd}{\iota_j} &\\
+            & A\\
+            f^{-1}[B_j]. \ar[tail]{ur}{\varphi_j}
+        \end{tikzcd}
+    \end{center}
+Además, tenemos otra familia de morfismos $\set{ \hat{f}_j \colon f^{-1}[B_j] \to B_j \,|\, j \in I}$ que hacen de
+    \begin{center}
+        \begin{tikzcd}
+            f^{-1}[B_j] \ar[tail]{d}{\varphi_j} \ar{r}{\hat{f}_j} & B_j \ar[tail]{d}{b_j}\\
+            A \ar{r}{f} & B
+        \end{tikzcd}
+    \end{center}
+un producto fibrado. Como consecuencia, el diagrama
+    \begin{center}
+        \begin{tikzcd}
+            \bigcap_{i \in I} f^{-1}[B_i] \ar{dd}{\hat{f}_j \iota_j} \ar{dr}{f \varphi} &\\
+            & B\\
+            B_j \ar[tail, swap]{ur}{b_j} &
+        \end{tikzcd}
+    \end{center}
+conmuta para cada $j \in I$, pues cada parte interna de
+    \begin{center}
+        \begin{tikzcd}
+            \bigcap_{i \in I} f^{-1}[B_i] \ar[tail]{d}{\iota_j} \ar[tail]{r}{\varphi} & A \ar{dd}{f}\\
+            f^{-1}[B_j] \ar{d}{\hat{f_j}} \ar[swap, tail]{ur}{\varphi_j} & \\
+            B_j \ar[tail, swap]{r}{b_j} & B
+        \end{tikzcd}
+    \end{center}
+conmuta por construcción. Luego, la propiedad universal que define a la intersección asegura que hay una única $\hat{f} \colon \bigcap_{i \in I} f^{-1}[B_i] \to \bigcap_{i \in I} B_i$ tal que
+    \begin{center}
+        \begin{tikzcd}
+            \bigcap_{i \in I} f^{-1}[B_i] \ar[dashed]{r}{\hat{f}} \ar[tail]{d}{\varphi} & \bigcap_{i \in I} B_i \ar[tail]{d}{\beta}\\
+            A \ar[swap]{r}{f} & B
+        \end{tikzcd}
+    \end{center}
+conmuta. Para que $\bigcap_{i \in I} f^{-1}[B_i]$ sea la imagen inversa de $\bigcap_{i \in I} B_i$ basta ver que el diagrama anterior es un producto fibrado. Supongamos que
+    \begin{center}
+        \begin{tikzcd}
+            X \ar{d}{x} \ar{r}{y} & \bigcap_{i \in I} B_i \ar[tail]{d}{\beta}\\
+            A \ar[]{r}{f} & B
+        \end{tikzcd}
+    \end{center}
+conmuta, así
+    \begin{center}
+        \begin{tikzcd}
+            X \ar[bend right, swap]{ddr}{x} \ar{rr}{y} & & \bigcap_{i \in I} B_i \ar[tail, teal]{d}{} \ar[teal, tail, bend left]{dd}{\beta}\\
+            & f^{-1}[B_j] \ar[tail]{d}{\varphi_j} \ar{r}{\hat{f}_j} & B_j \ar[tail, teal, swap]{d}{b_j}\\
+            & A \ar{r}{f} & B
+        \end{tikzcd}
+    \end{center}
+también conmuta para cada $j \in I$, donde las flechas azules no específicadas son las que testifican que $\bigcap_{i \in I} B_i$ es una intersección. Como la imagen inversa forma un producto fibrado, para cada $j \in I$ debe existir una única $g_j \colon X \to f^{-1}[B_j]$ de forma que
+    \begin{center}
+        \begin{tikzcd}
+            X \ar[bend right, swap]{ddr}{x} \ar{rr}{y} \ar[dashed]{dr}[description]{g_j} & & \bigcap_{i \in I} B_i \ar[tail]{d}{}\\
+            & f^{-1}[B_j] \ar[tail]{d}{\varphi_j} \ar{r}{\hat{f}_j} & B_j \ar[tail]{d}{b_j}\\
+            & A \ar{r}{f} & B
+        \end{tikzcd}
+    \end{center}
+conmuta. Luego, como $\bigcap_{i \in I} f^{-1}[B_j]$ es una intersección, la propiedad universal que le define asegura la existencia de un único morfismo $u \colon X \to \bigcap_{i \in I} f^{-1}[B_j]$ de forma que
+    \begin{center}
+        \begin{tikzcd}
+            X \ar[bend right, swap]{ddr}{x} \ar[dashed]{dr}[description]{u}& &\\
+            & \bigcap_{i \in I} f^{-1}[B_i] \ar{r}{\hat{f}} \ar[tail]{d}{\varphi} & \bigcap_{i \in I} B_i \ar[tail]{d}{\beta}\\
+            & A \ar[swap]{r}{f} & B
+        \end{tikzcd}
+    \end{center}
+conmuta. Para ver que
+    \begin{center}
+        \begin{tikzcd}
+            X \ar[bend right, swap]{ddr}{x} \ar[dashed]{dr}[description]{u} \ar[bend left]{rrd}{y}& &\\
+            & \bigcap_{i \in I} f^{-1}[B_i] \ar{r}{\hat{f}} \ar[tail]{d}{\varphi} & \bigcap_{i \in I} B_i \ar[tail]{d}{\beta}\\
+            & A \ar[swap]{r}{f} & B
+        \end{tikzcd}
+    \end{center}
+conmuta, basta ver que
+    \begin{center}
+        \begin{tikzcd}
+            X \ar{r}{y} \ar[swap]{d}{u} & \bigcap_{i \in I} B_i \ar[tail]{r}{\beta} & B\\
+            \bigcap_{i \in I} f^{-1}[B_i] \ar[swap]{ur}{\hat{f}} & &
+        \end{tikzcd}
+    \end{center} 
+conmuta y, en efecto, como
+    \begin{center}
+        \begin{tikzcd}
+            X \ar[bend right, swap]{ddr}{x} \ar[bend left]{rrd}{y}& &\\
+            & & \bigcap_{i \in I} B_i \ar[tail]{d}{\beta}\\
+            & A \ar[swap]{r}{f} & B
+        \end{tikzcd}
+    \end{center}
+y
+    \begin{center}
+        \begin{tikzcd}
+            X \ar[bend right, swap]{ddr}{x} \ar[dashed]{dr}[description]{u}& &\\
+            & \bigcap_{i \in I} f^{-1}[B_i] \ar{r}{\hat{f}} & \bigcap_{i \in I} B_i \ar[tail]{d}{\beta}\\
+            & A \ar[swap]{r}{f} & B
+        \end{tikzcd}
+    \end{center}
+conmutan, deducimos lo que queremos. Resumiendo, hemos visto que la existencia de $\bigcap_{i \in I} B_i$ y $\bigcap_{i \in I} f^{-1}[B_i]$ garantizan que $\bigcap_{i \in I} B_i$ tiene imagen inversa, a saber, $\bigcap_{i \in I} f^{-1}[B_i]$.\hfill$\blacksquare$
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%                              EJERCICIO 6
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\begin{exercise}{6}
+    Sea $u_i : A_i \to A$ tal que $u_i = \ker(p_i)$ donde $p_i : A \to B_i$. Sea $p : A \to \prod_{i\in I}B_i$ el morfismo inducido por los $p_i$. Demuestra que $u:K \to A$ es la intersección de la familia $\{u_i\}_{i\in I}$ si y sólo si $u = \ker(p)$.    
+\end{exercise}
+\noindent\textsc{Prueba}.\newline
+
+\fbox{$\implies)$} Supongamos que $K \xrightarrow{u} A$ es la intersección de los $\{u_i\}_{i\in I}$. Entonces por definición se tienen los siguientes diagramas conmutativos para toda $i \in I$:
+
+\begin{equation}
+    \begin{tikzpicture}[baseline= (a).base]
+    \node[scale=0.85] (a) at (0,0){
+    \begin{tikzcd}
+	{a)} & K & A & {b)} & B & A & \implies & B & A \\
+	& {A_i} &&& {A_i} &&& K
+	\arrow["{u_i}"', from=2-2, to=1-3]
+	\arrow["u", from=1-2, to=1-3]
+	\arrow["{\exists v_i}"', dashed, from=1-2, to=2-2]
+	\arrow["{\forall \theta}", from=1-5, to=1-6]
+	\arrow["{\exists \eta_i}"', dashed, from=1-5, to=2-5]
+	\arrow["{u_i}"', from=2-5, to=1-6]
+	\arrow["\theta", from=1-8, to=1-9]
+	\arrow["{\exists !\eta}"', dashed, from=1-8, to=2-8]
+	\arrow["u"', from=2-8, to=1-9]
+\end{tikzcd}
+    };
+\end{tikzpicture}
+\end{equation}
+
+Veamos que $\ker(p) = u$. Primero notemos que $u_i = \ker(p_i)$ implica que $p_i u_i = 0$. Dado que $u$ es intersección de $\{u_i\}_{i\in I}$ entonces para toda $i \in I$ existe $\mu_i: K \to A_i$ tal que $u = u_i\mu_i$.
+
+De esta forma, tenemos el siguiente diagrama conmutativo:
+
+\begin{equation}
+    \label{diag:1ej6}
+    \begin{tikzcd}
+	{A_i} && A && {B_i} \\
+	& K && {\prod B_i}
+	\arrow["{u_i}", from=1-1, to=1-3]
+	\arrow["{p_i}", from=1-3, to=1-5]
+	\arrow["{\exists\mu_i}", dashed, from=2-2, to=1-1]
+	\arrow["u"', from=2-2, to=1-3]
+	\arrow["p"', from=1-3, to=2-4]
+	\arrow["{\pi_i}"', from=2-4, to=1-5]
+	\arrow["0", curve={height=-24pt}, from=1-1, to=1-5]
+\end{tikzcd}
+\end{equation}
+
+Notamos que para $i \in I$ arbitraria se tiene la siguiente cadena de implicaciones en virtud de la conmutatividad del diagrama (\ref{diag:1ej6}):
+\begin{align*}
+    p_iu_i = 0 &\implies (p_iu_i)v_i = 0v_i \\&\implies p_i(u_iv_i) = 0 \\ &\implies p_i u = 0
+\end{align*}
+Por lo tanto $\forall i \in I$ se tiene que $p_iu = 0$.
+Luego, en virtud de la propiedad universal del producto, tenemos que el siguiente diagrama conmuta.
+
+\[\begin{tikzcd}
+	& {\prod B_i} && {B_i} \\
+	{A_i} \\
+	& K
+	\arrow["{pu_i}", from=2-1, to=1-2]
+	\arrow["{\exists\mu_i}", dashed, from=3-2, to=2-1]
+	\arrow["pu"', from=3-2, to=1-2]
+	\arrow["{p_i u}"', from=3-2, to=1-4]
+	\arrow["{\pi_i}", from=1-2, to=1-4]
+\end{tikzcd}\]
+
+Además, $K \xlongrightarrow{0} \prod B_i$ hace conmutar el diagrama anterior en virtud de que $\pi 0 = 0$, por lo que entonces por la unicidad del morfismo inducido por la propiedad universal del producto se tiene que 
+\[pu = pu_i\mu_i = 0\mu_i = 0.\]
+
+De esta forma, se verifica que $u$ satisface la primer propiedad de ser $\ker(p)$. Veamos que $u$ también satisface la universalidad de la propiedad. Supongamos que \[\theta:K' \to A\] es otro morfismo tal que \[p\theta = 0.\] Entonces \[\pi p\theta = 0 = p_i \theta.\] Como por hipótesis \[\forall i \in I\ u_i = \ker(p_i)\] entonces para cada $i \in I$ existe $\alpha_i:K' \to A_i$ tal que el siguiente diagrama conmuta:
+
+\[\begin{tikzcd}
+	{K'} & A & {B_i} \\
+	{A_i}
+	\arrow["{p_i}", from=1-2, to=1-3]
+	\arrow["\theta", from=1-1, to=1-2]
+	\arrow["{u_i}"', from=2-1, to=1-2]
+	\arrow["{\alpha_i}"', dashed, from=1-1, to=2-1]
+\end{tikzcd}\]
+
+Luego, como para $\theta$ existen $\alpha_i$ tales que el diagrama anterior
+conmuta, y $u:K \to A$ es la intersección de los $u_i$, entonces por la
+propiedad universal de la intersección se tiene que existe $K' \xrightarrow{\alpha} K$ tal que el siguiente diagrama conmuta:
+
+\[\begin{tikzcd}
+	{K'} & A \\
+	K
+	\arrow["\theta", from=1-1, to=1-2]
+	\arrow["\exists!\alpha"', dashed, from=1-1, to=2-1]
+	\arrow["u"', from=2-1, to=1-2]
+\end{tikzcd}\]
+
+Así, el siguiente diagrama conmuta:
+
+\[\begin{tikzcd}
+	K && A && {\prod B_i} \\
+	\\
+	{K'} &&&& {B_i}
+	\arrow["p", from=1-3, to=1-5]
+	\arrow["{\pi_i}", from=1-5, to=3-5]
+	\arrow["{p_i}"', from=1-3, to=3-5]
+	\arrow["u", from=1-1, to=1-3]
+	\arrow["\theta"', from=3-1, to=1-3]
+	\arrow["{\exists!\alpha}", dashed, from=3-1, to=1-1]
+\end{tikzcd}\]
+
+Por lo tanto, $u$ satisface la propiedad universal del Kernel y por lo tanto
+$u = \ker(p)$ como se quería ver.
+\newline
+
+\fbox{$\impliedby)$} Ahora supongamos que $u = \ker(p)$ y veamos que entonces $u$ es intersección de los $\{u_i\}$. \newline
+
+Por hipótesis entonces se tiene el siguiente diagrama conmutativo:
+\[\begin{tikzcd}
+	K && A && {\prod B_i} \\
+	& {A_i} && {B_i}
+	\arrow["{u_i}"', from=2-2, to=1-3]
+	\arrow["{p_i}"', from=1-3, to=2-4]
+	\arrow["u", from=1-1, to=1-3]
+	\arrow["p", from=1-3, to=1-5]
+	\arrow["{\pi_i}", from=1-5, to=2-4]
+	\arrow["0", curve={height=-24pt}, from=1-1, to=1-5]
+\end{tikzcd}\]
+
+del cual se destacan las siguientes implicaciones:
+\begin{align*}
+    pu = 0 &\implies \pi(pu) = \pi 0 = 0\ \forall i \in I\\
+    &\implies p_i u = 0\ \forall i \in I
+\end{align*}
+
+Luego, como $u_i = \ker(p_i)$ para toda $i \in I$ entonces ocurre que
+existen $\mu_i: K \to A_i$ para toda $i \in I$ tales que el siguiente diagrama conmuta:
+
+\[\begin{tikzcd}
+	K & A & {B_i} \\
+	{A_i}
+	\arrow["{u_i}"', from=2-1, to=1-2]
+	\arrow["{\exists\mu_i}"', dashed, from=1-1, to=2-1]
+	\arrow["u", from=1-1, to=1-2]
+	\arrow["{p_i}", from=1-2, to=1-3]
+\end{tikzcd}\]
+
+Por lo tanto $u$ satisface la primer propiedad de la intersección. Queda ver que es universal con esta propiedad.
+
+Sea $\theta:K' \to A$ tal que existen para toda $i \in I$ morfismos $\eta_i:K' \to A$ tales que hacen conmutar el siguiente diagrama:
+\[\begin{tikzcd}
+	{K'} & A \\
+	A_i
+	\arrow["\theta", from=1-1, to=1-2]
+	\arrow["\eta_i"', dashed, from=1-1, to=2-1]
+	\arrow["u_i"', from=2-1, to=1-2]
+\end{tikzcd}\]
+
+Luego, por lo anterior se tiene que el siguiente diagrama es conmutativo:
+\[\begin{tikzcd}
+	K \\
+	\\
+	{A_i} && A && {B_i} \\
+	\\
+	{K'} &&&& {\prod B_i}
+	\arrow["{p_i}", from=3-3, to=3-5]
+	\arrow["p"', from=3-3, to=5-5]
+	\arrow["{\pi_i}"', from=5-5, to=3-5]
+	\arrow["{u_i}", from=3-1, to=3-3]
+	\arrow["\theta"', from=5-1, to=3-3]
+	\arrow["{\eta_i}"', from=3-1, to=5-1]
+	\arrow["{\mu_i}"', from=1-1, to=3-1]
+	\arrow["u", from=1-1, to=3-3]
+\end{tikzcd}\]
+
+Veamos que existe $\eta: K' \to K$ tal que $\theta = u\eta$.
+De la conmutatividad del diagrama anterior tenemos:
+\begin{align*}
+    p\theta = p(u_i\eta_i) \implies \pi_i p\theta &= \pi_i p (u_i\eta_i)\\
+    & = p_i u_i \eta_i \\
+    & = 0\eta_i \quad \dots \text{porque }u_i = \ker(p_i)\\
+    & = 0
+\end{align*}
+
+\noindent Por lo tanto $\pi_i p \theta = 0$ de esto entonces se tiene que $p_i \theta = 0$. Notemos que \[0: K' \to \prod B_i\] hace conmutar el siguiente diagrama al igual que $p\theta$:
+
+\[\begin{tikzcd}
+	{\prod B_i} & {B_i} \\
+	{K'}
+	\arrow["0"', shift right=1, from=2-1, to=1-1]
+	\arrow["{p_i\theta = 0}"', from=2-1, to=1-2]
+	\arrow["{\pi_i}", from=1-1, to=1-2]
+	\arrow["p\theta", shift left=2, dashed, from=2-1, to=1-1]
+\end{tikzcd}\]
+
+Así, por la unicidad en la propiedad universal del producto se tiene entonces que $p\theta = 0$. De esta forma, por la propiedad universal del kernel existe un único $\gamma:K' \to K$ tal que el siguiente diagrama conmuta:
+
+\[\begin{tikzcd}
+	K & A & {\prod B_i} \\
+	{K'}
+	\arrow["p", from=1-2, to=1-3]
+	\arrow["u", from=1-1, to=1-2]
+	\arrow["\theta"', from=2-1, to=1-2]
+	\arrow["{\exists!\gamma}", dashed, from=2-1, to=1-1]
+\end{tikzcd}\]
+
+Por consiguiente $u:K\to A$ satisface la propiedad universal de la intersección y por lo tanto $u$ es la intersección de los $\{u_i\}_{i\in I}$. \hfill $\blacksquare$
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%                              EJERCICIO 8
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\begin{exercise}{8}
+Un morfismo $f \colon X \to Y$ en \textbf{Haus} es epi si y sólo si $f[X]$ es denso.
+\end{exercise}
+
+\noindent\textsc{Prueba}. Sea $f \colon X \to Y$ una función continua entre dos espacios Hausdorff.
+    \begin{enumerate}
+        \item[$\Rightarrow)$] Supongamos que $f \colon X \to Y$ es epi en \textbf{Haus}.
+
+        \item[$\Leftarrow)$] Supongamos que $f[X]$ es denso y sean $x,y \colon Y \to Z$ morfismos en \textbf{Haus} tales que $x \circ f = y \circ f$. Como $Z$ es Hausdorff, sabemos que el conjunto $E = \set{b \in Y \;|\; x(b) = y(b)}$ es cerrado. Además, $f[X] \subseteq E$, pues si $a \in X$, $x(f(a)) = y(f(a))$, i.e. $f(a) \in E$. Por tanto $Y = \overline{f[X]} \subseteq \overline{E} = E$, y así $x=y$, lo que nos dice que $f$ es epi.\hfill$\blacksquare$
+    \end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%                              EJERCICIO 9
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\begin{exercise}{9}
+    $\mathtt{Set}_0$ y $\mathtt{Top}_0$ tienen igualadores, co-igualadores, productos finitos, coproductos finitos pullbacks, pushouts, intersecciones, uniones, imágenes, kerneles y cokerneles.
+\end{exercise}
+
+\noindent\textsc{Prueba}.
+    \begin{enumerate}
+        \item Veamos que $\mathtt{Set_0}$ tiene igualadores y coigualadores. Sean $(X,x), (Y,y)$ objetos y $f,g : (X,x) \to (Y,y)$ morfismos. Sea $\1$ un conjunto con un único elemento y, abusando de la notación, denotemos como $x$ a la función $\1 \to X$ que elige al elemento $x$, y lo mismo para $y \in Y$. Con esta notación notemos que
+            \begin{center}
+                \begin{tikzcd}
+                    X \ar[shift left]{r}{f} \ar[shift right, swap]{r}{g} & Y\\
+                    \1 \ar{u}{x} \ar[swap]{ur}{y}
+                \end{tikzcd}
+            \end{center}
+        conmuta. Como $\mathtt{Set}$ tiene igualadores y coigualadores, existen $e \colon E \to X$ y $q \colon Y \to Q$ igualador y coigualador de del par $f,g$ respectivamente. Como $E$ es igualador, hay una única $e_0 \colon \1 \to E$ tal que
+            \begin{center}
+                \begin{tikzcd}
+                    E \ar{r}{e} & X \ar[shift left]{r}{f} \ar[shift right, swap]{r}{g} & Y\\
+                    \1 \ar[dashed]{u}{e_0} \ar[swap]{ur}{x} & &
+                \end{tikzcd}
+            \end{center}
+        conmuta. Es decir, $e \colon (E,e_0) \to (X,x)$ es un morfismo en $\mathtt{Set_0}$ que hace conmutar a
+            \begin{center}
+                \begin{tikzcd}
+                    (E,e_0) \ar{r}{e} & (X,x) \ar[shift left]{r}{f} \ar[shift right, swap]{r}{g} & (Y,y)\\
+                    (\1,*). \ar[dashed]{u}{e_0} \ar[swap]{ur}{x} & &
+                \end{tikzcd}
+            \end{center}
+        Por otro lado, tomando a $q_0 \colon \1 \to Q$ como la composición $qfx$, obtenemos que el diagrama
+            \begin{center}
+                \begin{tikzcd}
+                    (X,x) \ar[shift left]{r}{f} \ar[shift right, swap]{r}{g} & (Y,y) \ar{r}{q} & (Q,q_0)
+                \end{tikzcd}
+            \end{center}
+        conmuta en $\mathtt{Set_0}$. Ahora sean $h \colon (Z,z) \to (X,x)$ y $k \colon (Y,y) \to (B,b)$ morfismos en $\mathtt{Set_0}$ tales que
+            \begin{center}
+                \begin{tikzcd}
+                    (E,e_0) \ar{r}{e} & (X,x) \ar[shift left]{r}{f} \ar[shift right, swap]{r}{g} & (Y,y)\\
+                    (Z,z) \ar[swap]{ur}{h} & &
+                \end{tikzcd}
+            \end{center}
+        y
+            \begin{center}
+                \begin{tikzcd}
+                    (X,x) \ar[shift left]{r}{f} \ar[shift right, swap]{r}{g} & (Y,y) \ar{r}{q} \ar[swap]{d}{k} & (Q,q_0)\\
+                    & (B,b) &
+                \end{tikzcd}
+            \end{center}
+        conmutan. Como $E$ es igualador y $Q$ coigualador, hay únicas $u \colon Z \to E$ y $v \colon Q \to B$ que hacen conmutar a
+            \begin{center}
+                \begin{tikzcd}
+                    E \ar{r}{e} & X \ar[shift left]{r}{f} \ar[shift right, swap]{r}{g} & Y\\
+                    Z \ar[swap]{ur}{h} \ar[dashed]{u}{u} & &
+                \end{tikzcd}
+                \begin{tikzcd}
+                    X \ar[shift left]{r}{f} \ar[shift right, swap]{r}{g} & Y \ar{r}{q} \ar[swap]{d}{k} & Q \ar[dashed]{dl}{v}\\
+                    & B &
+                \end{tikzcd}
+            \end{center}
+        en $\mathtt{Set}$. Estos morfismos $u,v$ de hecho son morfismos en $\mathtt{Set_0}$ en virtud de que $e$ es mono y de la elección de $q_0$. En efecto, como $e$ es mono y el diagrama
+            \begin{center}
+                \begin{tikzcd}
+                    & E \ar[tail]{rdd}{e} &\\
+                    & \ar{u}[description]{e_0} \ar{dl}{z} \1 \ar[swap]{dr}{x}&\\
+                    Z \ar[dashed]{uur}{u} \ar[swap]{rr}{h} & & X
+                \end{tikzcd}
+            \end{center}
+        conmuta, deducimos $u(z) = e_0$. Por otro lado, como
+            \begin{center}
+                \begin{tikzcd}
+                    \1 \ar{r}{x} \ar[swap]{drr}{b} & X \ar[shift left]{r}{f} \ar[shift right, swap]{r}{g} & Y \ar{r}{q} \ar[swap]{d}{k} & Q \ar[dashed]{dl}{v}\\
+                    & & B &
+                \end{tikzcd}
+            \end{center}
+        conmuta, deducimos $v(q_0) = b$, lo que termina de probar que $(E,e_0)$ y $(Q,q_0)$ son igualador y coigualador del par $f,g$ respectivamente, pues la unicidad se deduce de que $u$ y $v$ son mono y epi respectivamente. Por el ejercicio 14, sabemos que $\mathtt{Set_0}$ tiene objeto $0$, así que en conjunción con lo anterior, deducimos que tiene kerneles y cokerneles
+
+        
+    \end{enumerate}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%                              EJERCICIO 11
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+
+\begin{exercise}{11}
+    Sea \textbf{Ring} la categoría de anillos conmutativos con 1 y morfismos unitarios entre ellos. Sea $R$ un dominio entero y $Q = \mathrm{Frac}(R)$ su campo de fracciones. Sea $\varphi:R \to Q$ el morfismo canónico. Demuestra que $\varphi$ es un monomorfismo y un epimorfismo en la categoría \textbf{Ring} pero no es un isomorfismo.
+\end{exercise}
+\noindent\textsc{Prueba}. Por definición, el morfismo 
+\begin{align*}
+    \varphi:R &\to \mathrm{Frac}(R)\\
+    a &\mapsto [a, 1]
+\end{align*}
+
+\noindent con $[a,b]$ la clase de los $(c,d) \in (R\times R)$ tales que $ad = bc$. Denotaremos por $\frac{a}{b} := [a,b]$.\newline
+
+\noindent\fbox{Es monomorfismo} Sean $\alpha,\beta:X \to R$ morfismos en \textbf{Ring} tales que $\varphi\alpha = \varphi\beta$. Entonces para toda $x \in X$ se tiene que
+
+\begin{align*}
+    \varphi\alpha = \varphi\beta &\implies \varphi\alpha(x) = \varphi\beta(x)\\
+    &\implies \frac{\alpha(x)}{1} = \frac{\beta(x)}{1}\\
+    &\implies \alpha(x)\cdot 1 = \beta(x)\cdot 1\\
+    &\implies \alpha(x) = \beta(x)
+\end{align*}
+
+\noindent Por lo tanto, $\alpha = \beta$. Así, $\varphi$ es monomorfismo.\newline
+
+\noindent\fbox{Es epimorfismo} Sean $f,g: \mathrm{Frac}(R) \to A$ tales que $f\varphi = g\varphi$. Entonces para todo $\frac{a}{b} \in \mathrm{Frac}(R)$:
+\begin{align*}
+    f\left(\frac{a}{b}\right) & = f\left(\frac{1}{b}\right)f\left(\varphi\left(a\right)\right) = f\left(\frac{1}{b}\right)g\left(\varphi\left(a\right)\right)\\ 
+    &= f\left(\frac{1}{b}\right)g\left(\frac{ac}{c}\right) = f\left(\frac{1}{b}\right)g\left(\frac{abc}{bc}\right)\\
+    &= f\left(\frac{1}{b}\right)g\left(\frac{bc}{c}\right)g\left(\frac{a}{b}\right) = f\left(\frac{1}{b}\right)g\left(\varphi\left(b\right)\right)g\left(\frac{a}{b}\right)\\
+    &= f\left(\frac{1}{b}\right)f\left(\varphi\left(b\right)\right)g\left(\frac{a}{b}\right) = f\left(\frac{1}{b}\right)f\left(\frac{bc}{c}\right)g\left(\frac{a}{b}\right)\\
+    &= f\left(\frac{bc}{bc}\right)g\left(\frac{a}{b}\right)\\
+    &= f\left(\varphi\left(1\right)\right)g\left(\frac{a}{b}\right) \dots f, \varphi\ \text{morfismos unitarios} \implies f\left(\varphi\left(1\right)\right) = 1_A\\
+    &= 1_A \cdot g\left(\frac{a}{b}\right) = g\left(\frac{a}{b}\right)
+\end{align*}
+
+\noindent Por lo tanto, $f\varphi = g\varphi \implies f = g$. Así, $\varphi$ es epimorfismo.\newline
+
+\noindent\fbox{No es isomorfismo} Afirmamos que $\varphi$ no es isomorfismo.
+
+De Álgebra Moderna 2 sabemos que $\mathrm{Frac}(\mathbb{Z}) = \mathbb{Q}$. Si $\varphi:\mathbb{Z} \to \mathbb{Q}$ fuera isomorfismo, entonces en particular tendría inverso izquierdo $f:\mathbb{Q}\to \mathbb{Z}$ Luego,
+\begin{align*}
+    f\left(\frac{1}{3}\right) = z \in \mathbb{Z} &\implies \varphi(z) = \frac{1}{3}\\
+    &\implies \frac{z}{1} = \frac{1}{3}\\
+    &\implies 3z = 1
+\end{align*}
+pero $3$ no tiene inverso multiplicativo en $\mathbb{Z}$, por lo que no existe $z \in \mathbb{Z}$ tal que $3z = 1$. Esta contradicción vino de suponer que $\varphi$ era isomorfismo.\hfill$\blacksquare$
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%                              EJERCICIO 14
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\begin{exercise}{14}
+$\mathtt{Set}_0$ y $\mathtt{Top}_0$ tienen objeto $0$.
+\end{exercise}
+
+\noindent\textsc{Prueba}. Sea $\1$ un conjunto con un único elemento $* \in \1$.
+    \begin{enumerate}
+        \item Veamos que $(\1,*)$ es un objeto $0$ en $\mathtt{Set}_0$. En efecto, dado otro objeto $(A,a)$, la función $f : \1 \to A$ dada por $f(*) = a$ es la única posible flecha que hay de $(\1,*)$ en $(A,a)$. Por otro lado, sabemos que hay una única función $g \colon A \to \1$, y dicha función cumple $g(a) = *$, así que es el único morfismo de $(A,*)$ en $(\1,*)$.
+        
+        Hemos visto que para cualquier objeto $(A,a)$ de $\mathtt{Set}_0$ hay existen únicos morfismos $f \colon (\1,*) \to (A,a)$ y $g \colon (A,a) \to (\1,*)$, justo como queríamos.
+
+        \item Notemos que la única posible topología que se le puede dar a $\1$ es la discreta que, en este caso, coincide con la topología indiscreta. Por esa razón, cualquier función que salga de $\1$ o entre a $\1$ será continua. En particular, las funciones mencionadas en el punto anterior, son continuas.
+    \end{enumerate}
+\hfill$\blacksquare$
+
+\begin{exercise}{23}
+    $\mathtt{Grp}$ es una categoría con coproductos pequeños.
+\end{exercise}
+
+\noindent\textsc{Prueba}. Sea $\set{G_\alpha}_{\alpha \in \Gamma}$ una familia de grupos, con $\Gamma$ un conjunto bien ordenado por $\leq$. Definamos
+    \begin{align*}
+        L = \set{(g_\alpha)_{\alpha \in \Gamma} \in \prod_{\alpha \in \Gamma} G_\alpha \;|\; \exists F \in [\Gamma]^{<\omega} \forall \alpha \in \Gamma \setminus F (g_\alpha = e_\alpha) },
+    \end{align*}
+donde $e_\alpha \in G_\alpha$ es el neutro del grupo y $[\Gamma]^{<\omega}$ la colección de subconjuntos finitos de $\Gamma$. Es fácil ver que $L$ es un subgrupo de $\prod_{\alpha \in \Gamma} G_\alpha$. Para cada $\alpha \in \Gamma$ sea $i_\alpha \colon G_\alpha \to L$ el morfismo que envía a $g \in G_\alpha$ al elemento $(u_\beta)_{\beta \in \Gamma}$ cuya $\alpha$-ésima entrada es $g$ y el resto $e_\beta$. Para ver que $L$ junto a la familia $\set{i_\alpha \colon G_\alpha \to L}_{\alpha \in \Gamma}$ es un coproducto, consideremos un grupo $H$ y una familia $\set{ f_\alpha \colon G_\alpha \to H}_{\alpha \in \Gamma}$. Definamos $h \colon L \to H$ como el morfismo $h(g_\alpha)_{\alpha \in \Gamma} = \prod_{\beta \in sop(g_\alpha)_{\alpha \in \Gamma}} f_\beta(g_\beta)$, donde $sop(g_\alpha)_{\alpha \in \Gamma}$ es la colección de índices $\alpha$ (subconjunto de $\Gamma$) tales que $g_\alpha \ne e_\alpha$, y el producto es la operación de $H$ aplicada en el orden relativo a $\Gamma$.
+\end{document}

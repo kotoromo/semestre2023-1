@@ -1,0 +1,127 @@
+
+***********************************************
+Error in units for the following equation:
+calidad del Daily Scrum  = 
+        duración del Daily Scrum 
+             / 15
+calidad del Daily Scrum  --> Dmnl
+duración del Daily Scrum  --> Minutos
+
+Analysis of units error:
+Right hand and left hand units do not match
+calidad del Daily Scrum 
+Has Units: Dimensionless
+duración del Daily Scrum 
+     / 15
+Has Units: Minutos
+
+***********************************************
+Error in units for the following equation:
+calidad del Sprint Planning  = 
+        duración del Sprint Planning 
+             / 8
+calidad del Sprint Planning  --> Dmnl
+duración del Sprint Planning  --> Día
+
+Analysis of units error:
+Right hand and left hand units do not match
+calidad del Sprint Planning 
+Has Units: Dimensionless
+duración del Sprint Planning 
+     / 8
+Has Units: Day
+
+***********************************************
+Error in units for the following equation:
+calidad del Sprint Retrospective  = 
+        duración del Sprint Retrospective 
+             / 3
+calidad del Sprint Retrospective  --> Dmnl
+duración del Sprint Retrospective  --> Horas
+
+Analysis of units error:
+Right hand and left hand units do not match
+calidad del Sprint Retrospective 
+Has Units: Dimensionless
+duración del Sprint Retrospective 
+     / 3
+Has Units: Horas
+
+***********************************************
+Error in units for the following equation:
+Sprint  = 
+        IF THEN ELSE ( RELOJ 
+                  = 1
+                  :AND: ( Project Goal alcanzado 
+                       = 0) 
+                  :AND: ( Sprint Backlog 
+                       >= 0) , 
+             IF THEN ELSE ( Increments 
+                       > 0
+                       :AND: tasa de utilidad de los increments en el sprint actual
+                        
+                            > 0, 
+                  calidad del Daily Scrum 
+                       * Increments 
+                       * tasa de utilidad de los increments en el sprint actual
+                        
+                       * ( condTareas por sprint 
+                            / duración del Sprint ) , 
+                  ( condTareas por sprint 
+                       / duración del Sprint ) ) , 
+             0) 
+Sprint  --> Tareas/Día
+RELOJ  --> Dias
+Project Goal alcanzado  --> Dmnl
+Sprint Backlog  --> Tareas
+Increments  --> Tareas
+tasa de utilidad de los increments en el sprint actual  --> Tareas
+calidad del Daily Scrum  --> Dmnl
+condTareas por sprint  --> Tareas
+duración del Sprint  --> Dias
+
+Analysis of units error:
+Last two entries in IF THEN ELSE must have same units
+calidad del Daily Scrum 
+     * Increments 
+     * tasa de utilidad de los increments en el sprint actual 
+     * ( condTareas por sprint 
+          / duración del Sprint ) 
+Has Units: Tareas*Tareas*Tareas/Day
+( condTareas por sprint 
+     / duración del Sprint ) 
+Has Units: Tareas/Day
+
+***********************************************
+Error in units for the following equation:
+tasa de utilidad de los increments en el sprint actual  = 
+        1
+             * calidad del Sprint Retrospective 
+tasa de utilidad de los increments en el sprint actual  --> Tareas
+calidad del Sprint Retrospective  --> Dmnl
+
+Analysis of units error:
+Right hand and left hand units do not match
+tasa de utilidad de los increments en el sprint actual 
+Has Units: Tareas
+1
+     * calidad del Sprint Retrospective 
+Has Units: Dimensionless
+
+***********************************************
+Error in units for the following equation:
+tiempo en detectar errores  = 
+        31
+             * ( 1
+                  - calidad del Sprint Retrospective ) 
+tiempo en detectar errores  --> Dias
+calidad del Sprint Retrospective  --> Dmnl
+
+Analysis of units error:
+Right hand and left hand units do not match
+tiempo en detectar errores 
+Has Units: Day
+31
+     * ( 1
+          - calidad del Sprint Retrospective ) 
+Has Units: Dimensionless

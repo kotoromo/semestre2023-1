@@ -1,0 +1,235 @@
+{UTF-8}
+corrección necesaria=
+	(nivel deseado de ventas-Nivel de Ventas Actual)/tiempo necesario de corrección
+	~	Ventas/Mes
+	~		|
+
+interes=
+	Monto Actual*tasa de interes
+	~	Pesos/Mes
+	~		|
+
+Monto Actual= INTEG (
+	interes,
+		100)
+	~	Pesos/Mes
+	~		|
+
+Nivel de Ventas Actual= INTEG (
+	corrección necesaria,
+		100)
+	~	Ventas
+	~		|
+
+nivel deseado de ventas=
+	100
+	~	Ventas [0,1000,100]
+	~		|
+
+tasa de interes=
+	0.12
+	~	Dmnl [0,1,0.01]
+	~		|
+
+tiempo necesario de corrección=
+	3
+	~	Mes
+	~		|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+FINAL TIME  = 100
+	~	Mes
+	~	The final time for the simulation.
+	|
+
+INITIAL TIME  = 0
+	~	Mes
+	~	The initial time for the simulation.
+	|
+
+SAVEPER  = 
+        TIME STEP
+	~	Mes [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP  = 1
+	~	Mes [0,?]
+	~	The time step for the simulation.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*Retroalimentacion Positiva
+$192-192-192,0,Courier|12||0-0-0|0-0-0|0-0-255|-1--1--1|255-255-255|96,96,100,0
+10,1,Monto Actual,777,313,40,20,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+12,2,48,464,310,0,0,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,3,5,1,4,0,0,22,0,0,0,-1--1--1,,1|(671,310)|
+1,4,5,2,100,0,0,22,0,0,0,-1--1--1,,1|(464,310)|
+11,5,0,600,310,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,6,interes,600,327,47,9,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,7,tasa de interes,696,463,53,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+1,8,7,6,1,0,0,0,0,64,0,-1--1--1,,1|(577,411)|
+1,9,1,5,1,0,0,0,0,64,0,-1--1--1,,1|(698,230)|
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*Retroalimentación Negativa
+$192-192-192,0,Courier|12||0-0-0|0-0-0|0-0-255|-1--1--1|255-255-255|96,96,100,0
+10,1,Nivel de Ventas Actual,559,367,40,20,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+12,2,48,275,363,0,0,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,4,6,1,4,0,0,22,0,0,0,-1--1--1,,1|(461,363)|
+1,5,6,2,100,0,0,22,0,0,0,-1--1--1,,1|(397,363)|
+11,6,0,397,363,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,7,corrección necesaria,397,387,48,16,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,8,nivel deseado de ventas,518,527,62,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,9,tiempo necesario de corrección,328,501,57,24,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+1,11,1,7,1,0,0,0,0,64,0,-1--1--1,,1|(524,420)|
+1,12,9,7,1,0,0,0,0,64,0,-1--1--1,,1|(310,441)|
+1,13,8,7,1,0,0,0,0,64,0,-1--1--1,,1|(423,453)|
+///---\\\
+:GRAPH Monto_Actual_Vs_Tasa
+:TITLE Monto Actual al variar la tasa de interés
+:X-LABEL Mes
+:SCALE
+:VAR Monto Actual|Tasa de 100%
+:DATASET tasa1
+:VAR Monto Actual|Tasa de 75%
+:DATASET tasa75
+:VAR Monto Actual|Tasa de 50%
+:DATASET tasa50
+:VAR Monto Actual|Tasa de 25%
+:DATASET tasa25
+:VAR MontoActual|Tasa de 0%
+:DATASET tasa0
+
+:GRAPH Tiempo1_NivelX
+:TITLE Nivel de Ventas Actual al fijar en 1 mes el tiempo necesario de corrección y variar el nivel deseado de ventas
+:X-LABEL Mes
+:SCALE
+:VAR Nivel de Ventas Actual|Nivel deseado de ventas = 200
+:DATASET tiempo1_nivel200
+:VAR Nivel de Ventas Actual|Nivel deseado de ventas = 300
+:DATASET tiempo1_nivel300
+:VAR Nivel de Ventas Actual|Nivel deseado de ventas = 400
+:DATASET tiempo1_nivel400
+
+:GRAPH Tiempo2_NivelX
+:TITLE Nivel de Ventas Actual al fijar en 2 meses el tiempo necesario de corrección y variar el nivel deseado de ventas
+:X-LABEL Mes
+:SCALE
+:VAR Nivel de Ventas Actual|Nivel deseado de ventas = 200
+:DATASET tiempo2_nivel200
+:VAR Nivel de Ventas Actual|Nivel deseado de ventas = 300
+:DATASET tiempo2_nivel300
+:VAR Nivel de Ventas Actual|Nivel deseado de ventas = 400
+:DATASET tiempo2_nivel400
+
+:GRAPH Tiempo3_NivelX
+:TITLE Nivel de Ventas Actual al fijar en 3 mes el tiempo necesario de corrección y variar el nivel deseado de ventas
+:X-LABEL Mes
+:SCALE
+:VAR Nivel de Ventas Actual|Nivel deseado de ventas = 200
+:DATASET tiempo3_nivel200
+:VAR Nivel de Ventas Actual|Nivel deseado de ventas = 300
+:DATASET tiempo3_nivel300
+:VAR Nivel de Ventas Actual|Nivel deseado de ventas = 400
+:DATASET tiempo3_nivel400
+
+:GRAPH Tiempo4_NivelX
+:TITLE Nivel de Ventas Actual al fijar en 4 meses el tiempo necesario de corrección y variar el nivel deseado de ventas
+:X-LABEL Mes
+:SCALE
+:VAR Nivel de Ventas Actual|Nivel deseado de ventas = 200
+:DATASET tiempo4_nivel200
+:VAR Nivel de Ventas Actual|Nivel deseado de ventas = 300
+:DATASET tiempo4_nivel300
+:VAR Nivel de Ventas Actual|Nivel deseado de ventas = 400
+:DATASET tiempo4_nivel400
+
+:GRAPH TiempoX_Nivel200
+:TITLE Nivel de Ventas Actual al variar el tiempo necesario de corrección y fijar el nivel deseado de ventas
+:X-LABEL Mes
+:SCALE
+:VAR Nivel de Ventas Actual|Tiempo de corrección = 1
+:DATASET tiempo1_nivel200
+:VAR Nivel de Ventas Actual|Tiempo de corrección = 2
+:DATASET tiempo2_nivel200
+:VAR Nivel de Ventas Actual|Tiempo de corrección = 3
+:DATASET tiempo3_nivel200
+:VAR Nivel de Ventas Actual|Tiempo de corrección = 4
+:DATASET tiempo4_nivel200
+
+:GRAPH TiempoX_Nivel300
+:TITLE Nivel de Ventas Actual al variar el tiempo necesario de corrección y fijar el nivel deseado de ventas
+:X-LABEL Mes
+:SCALE
+:VAR Nivel de Ventas Actual|Tiempo de corrección = 1
+:DATASET tiempo1_nivel300
+:VAR Nivel de Ventas Actual|Tiempo de corrección = 2
+:DATASET tiempo2_nivel300
+:VAR Nivel de Ventas Actual|Tiempo de corrección = 3
+:DATASET tiempo3_nivel300
+:VAR Nivel de Ventas Actual|Tiempo de corrección = 4
+:DATASET tiempo4_nivel300
+
+:GRAPH TiempoX_Nivel400
+:TITLE Nivel de Ventas Actual al variar el tiempo necesario de corrección y fijar el nivel deseado de ventas
+:X-LABEL Mes
+:SCALE
+:VAR Nivel de Ventas Actual|Tiempo de corrección = 1
+:DATASET tiempo1_nivel400
+:VAR Nivel de Ventas Actual|Tiempo de corrección = 2
+:DATASET tiempo2_nivel400
+:VAR Nivel de Ventas Actual|Tiempo de corrección = 3
+:DATASET tiempo3_nivel400
+:VAR Nivel de Ventas Actual|Tiempo de corrección = 4
+:DATASET tiempo4_nivel400
+:L<%^E!@
+1:tiempo4_nivel400.vdfx
+1:tiempo4_nivel300.vdfx
+1:tiempo4_nivel200.vdfx
+1:tiempo3_nivel400.vdfx
+1:tiempo3_nivel300.vdfx
+1:tiempo3_nivel200.vdfx
+1:tiempo2_nivel400.vdfx
+1:tiempo2_nivel300.vdfx
+1:tiempo2_nivel200.vdfx
+1:tiempo1_nivel400.vdfx
+1:tiempo1_nivel300.vdfx
+1:tiempo1_nivel200.vdfx
+4:Time
+5:corrección necesaria
+9:tiempo4_nivel400
+19:100,0
+24:0
+25:36
+26:24
+23:0
+15:0,0,0,0,0,0
+27:0,
+34:0,
+42:0
+72:0
+73:0
+95:0
+96:0
+97:0
+77:0
+78:0
+102:1
+93:0
+94:0
+92:0
+91:0
+90:0
+87:0
+75:
+43:
+103:8,8,8,3,8
+105:0,0,0,0,0,0,0,0,0,0
+104:Courier|12||0-0-0|0-0-0|-1--1--1|0-0-255|192-192-192|-1--1--1

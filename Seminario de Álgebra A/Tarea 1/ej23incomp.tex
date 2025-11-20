@@ -1,0 +1,9 @@
+\begin{exercise}{23}
+    $\mathtt{Grp}$ es una categoría con coproductos pequeños.
+\end{exercise}
+
+\noindent\textsc{Prueba}. Sea $\set{G_\alpha}_{\alpha \in \Gamma}$ una familia de grupos, con $\Gamma$ un conjunto bien ordenado por $\leq$. Definamos
+    \begin{align*}
+        L = \set{(g_\alpha)_{\alpha \in \Gamma} \in \prod_{\alpha \in \Gamma} G_\alpha \;|\; \exists F \in [\Gamma]^{<\omega} \forall \alpha \in \Gamma \setminus F (g_\alpha = e_\alpha) },
+    \end{align*}
+donde $e_\alpha \in G_\alpha$ es el neutro del grupo y $[\Gamma]^{<\omega}$ la colección de subconjuntos finitos de $\Gamma$. Es fácil ver que $L$ es un subgrupo de $\prod_{\alpha \in \Gamma} G_\alpha$. Para cada $\alpha \in \Gamma$ sea $i_\alpha \colon G_\alpha \to L$ el morfismo que envía a $g \in G_\alpha$ al elemento $(u_\beta)_{\beta \in \Gamma}$ cuya $\alpha$-ésima entrada es $g$ y el resto $e_\beta$. Para ver que $L$ junto a la familia $\set{i_\alpha \colon G_\alpha \to L}_{\alpha \in \Gamma}$ es un coproducto, consideremos un grupo $H$ y una familia $\set{ f_\alpha \colon G_\alpha \to H}_{\alpha \in \Gamma}$. Definamos $h \colon L \to H$ como el morfismo $h(g_\alpha)_{\alpha \in \Gamma} = \prod_{\beta \in sop(g_\alpha)_{\alpha \in \Gamma}} f_\beta(g_\beta)$, donde $sop(g_\alpha)_{\alpha \in \Gamma}$ es la colección de índices $\alpha$ (subconjunto de $\Gamma$) tales que $g_\alpha \ne e_\alpha$, y el producto es la operación de $H$ aplicada en el orden relativo a $\Gamma$.

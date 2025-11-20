@@ -1,0 +1,180 @@
+{UTF-8}
+precio= INTEG (
+	cambio en el precio,
+		precio inicial)
+	~	$/Caja
+	~		|
+
+beneficios objetivo=
+	10000+STEP(5000, 10)
+	~	$/mes
+	~		|
+
+cambio en el precio=
+	IF THEN ELSE(precio > precio objetivo, (precio objetivo-precio)/tiempo para aumentar precio\
+		, (precio objetivo - precio)/tiempo para bajar precio)
+	~	$/Caja/mes
+	~		|
+
+demanda=
+	demanda referencia*efecto del precio en la demanda
+	~	Caja/mes
+	~		|
+
+demanda esperada= INTEG (
+	(demanda-demanda esperada)/tiempo de formación de espectativas,
+		demanda)
+	~	Caja/mes
+	~		|
+
+demanda referencia=
+	100
+	~	Caja/mes
+	~		|
+
+efecto del precio en la demanda=
+	EXP(-elasticidad de la demanda*LN(precio/precio referencia))
+	~	dmnl
+	~		|
+
+elasticidad de la demanda=
+	1
+	~	dmnl
+	~		|
+
+precio inicial=
+	100
+	~	$/Caja
+	~		|
+
+precio objetivo=
+	beneficios objetivo/demanda esperada
+	~	$/Caja
+	~		|
+
+precio referencia=
+	100
+	~	$/Caja
+	~		|
+
+tiempo de formación de espectativas=
+	6
+	~	mes
+	~		|
+
+tiempo para aumentar precio=
+	4
+	~	mes
+	~		|
+
+tiempo para bajar precio=
+	6
+	~	mes
+	~		|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+FINAL TIME  = 100
+	~	Month
+	~	The final time for the simulation.
+	|
+
+INITIAL TIME  = 0
+	~	Month
+	~	The initial time for the simulation.
+	|
+
+SAVEPER  = 
+        TIME STEP 
+	~	Month [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP  = 1
+	~	Month [0,?]
+	~	The time step for the simulation.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*View 1
+$192-192-192,0,Times New Roman|12||0-0-0|0-0-0|0-0-255|-1--1--1|-1--1--1|96,96,160,0
+10,1,demanda referencia,812,183,72,18,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,2,efecto del precio en la demanda,804,228,74,20,8,3,0,8,0,0,0,0,0-0-0,0-0-0,|11||0-0-0,0,0,0,0,0,0
+10,3,precio,700,301,50,25,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,4,demanda,643,221,42,13,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,5,precio objetivo,409,287,50,26,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,6,tiempo para aumentar precio,357,364,59,28,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,7,beneficios objetivo,286,274,45,21,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+1,8,1,4,1,0,0,0,0,64,0,-1--1--1,,1|(714,182)|
+1,9,2,4,1,0,0,0,0,64,0,-1--1--1,,1|(741,229)|
+1,10,3,2,1,0,0,0,0,64,0,-1--1--1,,1|(729,252)|
+10,11,elasticidad de la demanda,818,316,53,30,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+1,12,11,2,1,0,0,0,0,64,0,-1--1--1,,1|(817,281)|
+1,13,6,22,1,0,0,0,0,64,0,-1--1--1,,1|(495,358)|
+1,14,17,5,1,0,0,0,0,64,0,-1--1--1,,1|(461,239)|
+1,15,7,5,1,0,0,0,0,64,0,-1--1--1,,1|(358,245)|
+10,16,precio inicial,671,451,42,24,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,17,demanda esperada,522,225,50,25,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+12,18,48,480,315,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,19,21,3,4,0,0,22,0,0,0,-1--1--1,,1|(615,310)|
+1,20,21,18,68,0,0,22,2,0,0,-1--1--1,|||0-0-0,1|(527,310)|
+11,21,0,573,310,8,10,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,22,cambio en el precio,573,340,62,20,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,23,4,17,1,0,0,0,0,0,0,-1--1--1,,1|(584,219)|
+10,24,tiempo de formación de espectativas,337,190,79,20,8,3,0,8,-1,0,0,0,0-0-0,0-0-0,|11||0-0-0,0,0,0,0,0,0
+1,25,24,17,1,0,0,0,0,0,0,-1--1--1,,1|(409,190)|
+1,26,3,22,1,0,0,0,0,0,0,-1--1--1,,1|(644,353)|
+1,27,5,22,1,0,0,0,0,0,0,-1--1--1,,1|(456,340)|
+10,28,precio referencia,912,400,43,22,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,29,28,2,1,0,0,0,0,0,0,-1--1--1,,1|(915,292)|
+10,30,tiempo para bajar precio,302,449,54,24,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+1,31,30,22,1,0,0,0,0,64,0,-1--1--1,,1|(492,410)|
+1,32,16,3,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+///---\\\
+:L<%^E!@
+1:current.vdfx
+4:Time
+5:demanda esperada
+9:simul
+19:160,0
+24:0
+25:100
+26:100
+22:Caja,caja,Cajas,cajas
+22:Month,mes
+23:0
+15:0,0,0,0,0,0
+27:0,
+34:0,
+42:0
+72:0
+73:0
+35:Date
+36:YYYY-MM-DD
+37:2000
+38:1
+39:1
+40:2
+41:0
+95:0
+96:0
+97:0
+77:0
+78:0
+102:1
+93:0
+94:0
+92:0
+91:0
+90:0
+87:0
+75:
+43:
+103:8,8,8,3,8
+105:0,0,0,0,0,0,0,0,0,0
+104:Courier|12||0-0-0|0-0-0|-1--1--1|0-0-255|192-192-192|-1--1--1

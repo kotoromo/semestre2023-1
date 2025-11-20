@@ -1,0 +1,1052 @@
+\documentclass{article}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumerate}
+\usepackage{calrsfs}
+\usepackage{mathrsfs}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{tikz-cd}
+\usepackage{mathtools}
+\usepackage{todonotes}
+
+\newcommand{\overbar}[1]{\mkern 1.5mu\overline{\mkern-1.5mu#1\mkern-1.5mu}\mkern 1.5mu}
+
+\makeatletter
+\providecommand*{\twoheadrightarrowfill@}{%
+  \arrowfill@\relbar\relbar\twoheadrightarrow
+}
+\providecommand*{\twoheadleftarrowfill@}{%
+  \arrowfill@\twoheadleftarrow\relbar\relbar
+}
+\providecommand*{\xtwoheadrightarrow}[2][]{%
+  \ext@arrow 0579\twoheadrightarrowfill@{#1}{#2}%
+}
+\providecommand*{\xtwoheadleftarrow}[2][]{%
+  \ext@arrow 5097\twoheadleftarrowfill@{#1}{#2}%
+}
+\makeatother
+
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\cod}{cod}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\im}{ran}
+\DeclareMathOperator{\cam}{cam}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\men}{men}
+\DeclareMathOperator{\may}{may}
+\DeclareMathOperator{\mcm}{mcm}
+\DeclareMathOperator{\zoc}{zoc}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\coker}{coker}
+
+\graphicspath{ {./img/} }
+
+
+\begin{document}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definición}[section]
+\newtheorem{theorem}{Teorema}[section]
+\newtheorem{proposition}{Proposición}[section]
+\newtheorem{corollary}{Corolario}[theorem]
+\newtheorem{lemma}[theorem]{Lema}
+\newtheorem{remark}{Observación}[section]
+\newtheorem*{notation}{Notación}
+\newtheorem{example}{Ejemplo}[section]
+\newtheorem{exercise}{Juego}[section]
+\newtheorem{axiom}{Axioma}
+
+%%%%%%% DEFINITIONS %%%%%%%%%
+\newcommand{\bb}[1]{\mathbb{#1}}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\seq}[1]{\{#1\}_{n\in\bb{N}}}
+\newcommand{\picopar}[1]{\langle #1 \rangle}
+\newcommand{\card}[1]{\vert #1 \vert}
+\newcommand{\RestrictTo}[1]{\restriction_{#1}}
+\newcommand{\norm}[1]{\left\lVert{#1}\right\rVert}
+\newcommand{\floor}[1]{\lfloor{#1}\rfloor}
+\newcommand{\prob}[1]{\mathbb{P}{#1}}
+
+\title{Apuntes de Probabilidad 1}
+\author{Nicky García Fierros}
+
+\maketitle
+\tableofcontents
+\newpage
+\section{Resultados útiles}
+
+\subsection{Serie de potencias de la exponencial}
+
+\[
+  e^t  = \sum\limits_{k = 0}^{\infty} \frac{t^k}{k!} 
+\]
+
+\subsection{Teorema del binomio}
+
+\[
+  \sum\limits_{x = 0}^n {n \choose x} p^x (1-p)^{n-x} = (p + (1-p))^{n} 
+\]
+
+\subsection{Suma de los primeros $n$ naturales}
+
+\[
+  \sum\limits_{x = 0}^{n} x = \frac{n(n+1)}{2}
+\]
+
+\subsection{Suma de los primeros $n$ cuadrados}
+
+\[
+  \sum\limits_{x = 0}^{n} x^n = \frac{(n(n+1)(2n+1))}{6}   
+\]
+
+\subsection{Serie geométrica}
+
+\subsubsection{Suma parcial}
+
+\[
+  \sum\limits_{k = 0}^{n-1} ar^k = a\left(\frac{1-r^n}{1-r}\right) 
+\]
+
+\subsubsection{Serie}
+Si $\lvert r\rvert < 1$ entonces la serie converge:
+\[
+  \sum\limits_{k = 0}^{\infty} ar^k = \frac{a}{1 - r} 
+\]
+
+\subsection{Propiedades de combinaciones}
+
+\begin{definition}
+  \[{n \choose x} := \frac{n!}{(n-x)!x!}\]
+\end{definition}
+
+\begin{proposition}
+  
+  \[
+    x{n \choose x} = n {n-1 \choose x}  
+    \]
+\end{proposition}
+\begin{proposition}
+  \[
+    x {k \choose x} = k {k-1 \choose x-1}  
+  \]
+\end{proposition}
+
+\subsubsection{Extensión al coeficiente binomial}
+
+Para toda $z \in \mathbb{R}, m \in \mathbb{Z}$ definimos:
+\[
+{z \choose m} = \begin{cases}
+  z(z-1)\cdots(z - m + 1) & \text{si } m > 0\\
+  1 & \text{si } m = 0\\
+  0 & \text{si } m < 0
+\end{cases}  
+\]
+
+\begin{proposition}
+  Para toda $z \in \mathbb{R}, m \in \mathbb{Z}$ se tiene:
+  \[
+  {z \choose m} = (-1)^{m}{m-1-z \choose m}
+  \]
+\end{proposition}
+
+\begin{theorem}[Teorema del binomio extendido]
+  Para toda $t, x \in \mathbb{R}$:
+  \[
+    (1 + t)^{z} = \begin{cases}
+      \sum\limits_{k = 0}^{z} {z \choose k} t^{k} & \text{si } t \in \mathbb{R}, z \in \mathbb{N}\\
+      \sum\limits_{k = 0}^{\infty} {z \choose k} t^{k} & \text{si } \lvert t\rvert < 1 \text{ en otro caso.}
+    \end{cases}  
+  \]
+\end{theorem}
+
+\begin{corollary}
+  Para toda $a,b \in \mathbb{R}$, si $\lvert\frac{a}{b}\rvert < 1, z \in \mathbb{R}$ entonces
+  \[
+    (a + b)^{z} = \sum\limits_{k = 0}^{\infty} {z \choose k} a^{k}b^{z-k}  
+  \]
+\end{corollary}
+
+\newpage
+\section{Distribuciones discretas}
+
+\subsection{Distribución Uniforme}
+
+\begin{definition}
+    Decimos que $X$ variable aleatoria tiene distribución uniforme ($X \sim \mathrm{Unif}(n)$) si la probabilidad de que cada valor de $X$ es $\frac{1}{n}$ para $X$ con soporte en $\mathbb{N}$.
+\end{definition}
+
+\subsubsection{Función de densidad}
+
+Su función de densidad está definida en $\{1, \dots, n\}$:
+\[
+f_X(x) = \frac{1}{n}    
+\]
+
+\subsubsection{Función de distribución}
+
+Su función de distribución es:
+
+\[
+F_X(x) = \begin{cases}
+    0 & \text{si } x < 1\\
+    \frac{\floor{x}}{n} & \text{si } 1 \leq x \leq n\\
+    1 & \text{si } x > n
+\end{cases}    
+\]
+
+\subsubsection{Esperanza}
+
+Su esperanza es
+\[
+  \mathbb{E}(X) = \frac{n+1}{2}
+\]
+
+El truco para calcular la esperanza es recordar que la suma de los primeros $n$ números naturales es $\frac{n(n+1)}{2}$.
+
+\subsubsection{Varianza}
+
+El truco para calcular la varianza radica en saber la suma de los primeros $n$ números cuadrados. 
+
+En tanto que
+\begin{align*}
+  \mathbb{E}(X^2) &= \sum\limits^{n}_{x = 1} x^2 f_X(x)\\
+  &= \frac{1}{n}\sum^{n}_{x = 1} x^2\\ 
+  &= \frac{(n-1)(2n + 1)}{6}
+\end{align*}
+
+Entonces
+\[
+  \mathrm{Var}(X) = \mathbb{E}(X^2) - \mathbb{E}(X) = \frac{n^2 - 1}{12}
+\]
+
+\subsubsection{Función generadora de momentos}
+
+El truco para calcular esta función fue llevar la suma a una suma geométrica.
+
+\begin{align*}
+  m_X(t) &= \mathbb{E}(e^{tX})\\
+  &= \frac{1}{n}\sum\limits_{x = 1}^{n} (e^{t})^{x}\\
+  &= \frac{1}{n}e^{t}\sum\limits_{x = 1}^{n} (e^{t})^{x-1}\\
+  &= \frac{1}{n}e^{t}\sum\limits_{x = 0}^{n-1} (e^{t})^{y}\\
+  &= \frac{1}{n}e^{t}\left(\frac{1 - (e^t)^n}{1 - e^{t}}\right)\\
+  &= \frac{1}{n}e^{t}\left(\frac{1 - (e^{tn})}{1 - e^{t}}\right)
+\end{align*}
+
+\subsubsection{Función generadora de probabilidades}
+
+El truco para calcular esta función fue llevar la suma a una suma geométrica.
+
+\begin{align*}
+  P_X(t) &= \mathbb{E}(t^X)\\
+  &= \sum\limits_{x = 1}^{n} \frac{1}{n} t^x\\
+  &= \frac{1}{n}\sum\limits_{x = 1}^{n} t^x\\
+  &= \frac{t}{n}\sum\limits_{y = 0}^{n-1} t^y\\
+  &= \frac{t}{n}\frac{1 - t^n}{1 - t}
+\end{align*}
+
+\newpage
+\subsection{Distribución Bernoulli}
+
+La distribución Bernoulli se utiliza para modelar un experimento aleatorio en el que sólo hay dos posibles resultados: éxito (1) y fracaso (0).
+
+\begin{definition}
+  Si $X$ es una variable aleatoria con soporte $\{0, 1\}$ y función de densidad 
+  
+  \[
+    f_X(x) = \begin{cases}
+      p & \text{si } X = 1\\
+      1-p & \text{si } X = 0
+    \end{cases}
+  \]
+  entonces decimos que $X$ se distribuye Bernoulli con parámetro $p$. ($X \sim Bernoulli(p)$)
+\end{definition}
+
+\begin{remark}
+  La función de densidad se puede expresar de forma compacta como \[f_X(x) = p^{x}(1-p)^{1-x}\chi_{\{0,1\}}(x)\]
+\end{remark}
+
+\subsubsection{Función de distribución}
+
+\[
+  F_X(x) = \begin{cases}
+    0 & \text{si } x < 0\\
+    1-p & \text{si } x \in [0,1)\\
+    1 & \text{si } x \geq 1
+  \end{cases}  
+\]
+
+\subsubsection{Esperanza}
+\[
+  \mathbb{E}(X) = \sum\limits_{x \in \{0,1\}} x f_X(x) = p  
+\]
+
+\subsubsection{Varianza}
+
+\[
+  \mathrm{Var}(X) = \mathbb{E}(X^2) - \mathbb{X}^2 = p - p^2 = p(1-p)  
+\]
+
+\subsubsection{Función generadora de momentos}
+
+\begin{align*}
+  m_X(t) &= \mathbb{E}(e^{Xt})\\
+  &= 1 - p + p e^{t}
+\end{align*}
+
+\subsubsection{Función generadora de probabilidad}
+
+\begin{align*}
+  P_X(t) &= \mathbb{E}(t^X)\\
+  &=(1-p) + tp
+\end{align*}
+
+\newpage
+\subsection{Distribución binomial}
+
+\begin{definition}
+  Si se realizan $n$ eventos independientes seguidos en los que los posibles resultados de dichos eventos son éxito (1) o fracaso (0), y \textbf{$X$ es una variable aleatoria que representa el número de éxitos que ocurren en esos $n$ ensayos}, entonces decimos que $X$ es una variable aleatoria que distribuye de forma binomial con parámetros $(n, p)$.
+\end{definition}
+
+\subsubsection{Función de densidad}
+
+Para deducir la función de densidad, basta observar que hay ${n \choose x}$ elecciones distintas de $x$ intentos que resultan en éxitos. En tanto que se realizan $n$ ensayos Bernoulli, se tiene la siguiente función.
+
+\[
+  f_X(x) = {n \choose x}p^x(1-p)^{n-x}\chi_{\{0, \dots, n\}}(x)
+\]
+
+\begin{remark}
+  La distribución de Bernoulli es un caso particular de la distribución Binomial para $n = 1$.
+\end{remark}
+
+\subsection{Función de distribución}
+No hay de otra mas que sumar valor por valor.
+
+\subsection{Esperanza}
+
+El truco para calcular la esperanza hay que buscar expresar la suma que define a la esperanza en términos de $\sum\limits_{y = 0}^{n-1} f_Y(y)$ para una variable aleatoria $Y \sim \mathrm{Bin}(n-1, p)$. 
+\begin{align*}
+  \mathbb{E}(X) &= \sum\limits_{x = 0}^{n} x {n \choose x} p^x (1-p)^{n-x}\\
+  &= 0 + \sum\limits_{x = 1}^{n} x {n \choose x} p^x (1-p)^{n-x}\\
+  &= \sum\limits_{x = 1}^{n} \frac{x (n!)}{(n-1)!x!} p^x (1-p)^{n-x}\\
+  &= \sum\limits_{x = 1}^{n} \frac{n!}{(n-1)!(x-1)!} p^x (1-p)^{n-x}\\
+  &= np\sum\limits_{x = 1}^{n} \frac{(n-1)!}{(n-1)!(x-1)!} p^{x-1} (1-p)^{n-x}\\
+  &= np\sum\limits_{x = 1}^{n} {n-1 \choose x-1} p^{x-1} (1-p)^{n-x}
+\end{align*}
+
+Luego, como \[{n-1 \choose x-1} p^{x-1} (1-p)^{n-x}\] es la función de distribución de una variable aleatoria $Y = X-1$ que distribuye $\mathrm{Bin}(n-1, p)$, entonces
+\begin{align*}
+  \sum\limits_{x = 1}^{n} {n-1 \choose x-1} p^{x-1} (1-p)^{n-x} &= \sum\limits_{y = 0}^{n-1} {n-1 \choose y} p^{y} (1-p)^{(n-1)-y}\\ 
+  &= \sum\limits_{y = 0}^{n} f_Y(y) = 1
+\end{align*}
+
+Y por lo tanto,
+\[
+  \mathbb{E}(X) = np\sum\limits_{x = 1}^{n} {n-1 \choose x-1} p^{x-1} (1-p)^{n-x} = np\cdot 1 = np
+\]
+
+\subsubsection{Varianza}
+
+El truco para calcular la varianza es el mismo que el de para calcular la esperanza: Buscar expresar una suma como la suma de una función de densidad de alguna variable aleatoria en función de la variable aleatoria original.
+
+\begin{align*}
+  \mathbb{E}(X(X-1)) &= \sum\limits_{x = 0}^{n} x(x-1) {n \choose x} p^{x}(1-p)^{n-x}\\
+  &= 0 + 0 + \sum\limits_{x = 2}^{n} x(x-1) {n \choose x} p^{x}(1-p)^{n-x}\\
+  &= \sum\limits_{x = 2}^{n} x(x-1) \frac{n!}{(n-x)!x!} p^{x}(1-p)^{n-x}\\
+  &= \sum\limits_{x = 2}^{n} x(x-1) \frac{n(n-1)(n-2)!}{(n-x)!x!} p^{x}(1-p)^{n-x}\\
+  &= \sum\limits_{x = 2}^{n} \frac{n(n-1)(n-2)!}{(n-x)!(x-2)!} p^{x}(1-p)^{n-x}\\
+  &= \sum\limits_{x = 2}^{n} \frac{n(n-1)(n-2)!}{(n-x)!(x-2)!} p^2\cdot p^{x-2}(1-p)^{n-x}\\
+  &= n(n-1)p^2 \sum\limits_{x = 2}^{n} \frac{(n-2)!}{(n-x)!(x-2)!} p^{x-2}(1-p)^{n-x}\\
+  &= n(n-1)p^2 \sum\limits_{x = 2}^{n} {n-2 \choose x-2} p^{x-2}(1-p)^{n-x}
+\end{align*}
+
+Notando que si $Y = X-2$ es una variable aleatoria $Y \sim \mathrm{Bin}(n-2, p)$, entonces
+\[
+  {n-2 \choose x-2} p^{x-2}(1-p)^{n-x} = f_Y(y)  
+\]
+
+y por lo tanto
+
+\begin{align*}
+  \sum\limits_{x = 2}^{n} {n-2 \choose x-2} p^{x-2}(1-p)^{n-x} &= \sum\limits_{y = 0}^{n-2} {n-2 \choose y} p^{y}(1-p)^{(n-2)-y}\\
+  &= \sum\limits_{y = 0}^{n-2} f_Y(y) = 1
+\end{align*}
+
+de lo que se obtiene que
+\begin{align*}
+  n(n-1)p^2 \sum\limits_{x = 2}^{n} {n-2 \choose x-2} p^{x-2}(1-p)^{n-x} &= n(n-1)p^2 \sum\limits_{y = 0}^{n-2} f_Y(y) &= n(n-1)p^2
+\end{align*}
+
+Por lo tanto, $\mathbb{E}(X(X-1)) = \mathbb{E}(X^2) - \mathbb{E}(X)= n(n-1)p^2$ y entonces
+\[
+  \mathrm{Var}(X) = \mathbb{E}(X^2) - \mathbb{X} =  np(1-p) 
+\]
+
+\subsubsection{Función generadora de momentos}
+
+El truco para calcular la función generadora de momentos es aplicar el \textbf{teorema del binomio}.
+
+\begin{align*}
+  m_X(t) &= \mathbb{E}(e^{tX})\\
+  &= \sum\limits_{x = 0}^{n} e^{tx}{n \choose x} p^{x} (1-p)^{n-x}\\
+  &= \sum\limits_{x = 0}^{n} {n \choose x} (pe^{t})^{x} (1-p)^{n-x}\\
+  &= (1 - p + pe^t)^n\ \forall t \in \mathbb{R}
+\end{align*}
+
+\begin{remark}
+  Es más sencillo deducir la función generadora de momentos para obtener la esperanza y la varianza que calcularlas de forma directa.
+\end{remark}
+
+\subsubsection{Función generadora de probabilidades}
+Para calcular esta función basta aplicar el mismo truco de acomodar la expresión para aplicar el teorema del binomio.
+\begin{align*}
+  P_X(t) &= \sum\limits_{x = 0}^{n} t^x {n \choose x} p^x (1-p)^{n-x}\\
+  &= \sum\limits_{x = 0}^{n} t^x {n \choose x} p^x (1-p)^{n-x}\\
+  &= (1 - p + pt)^n
+\end{align*}
+
+\subsubsection{Moda}
+\[
+  Moda = \mathbb{E}(X) - (1-p) \leq k \leq \mathbb{E}(X) + p = np - (1-p) \leq k \leq np + p  
+\]
+
+\begin{remark}
+  Si $(n+1)p \in \mathbb{Z}^{+}$, entonces $X$ tiene dos modas:
+  \begin{itemize}
+    \item $m_1 = (n+1)p$,
+    \item $m_2 = (n+1)p - 1$
+  \end{itemize}
+\end{remark}
+
+\begin{remark}
+  Si $(n+1)p \not\in \mathbb{Z}$, entonces $X$ tiene una moda $m_1 = \floor{(n+1)p}$
+\end{remark}
+
+\newpage
+\subsection{Distribución Geométrica}
+
+\begin{definition}
+  Dada una sucesión de ensayos independientes, si $X$ es una variable aleatoria que dice el número de fracasos antes del primer éxito y $p$ es la probabilidad de éxito, entonces decimos que $X$ distribuye con distribución geométrica con parámetro $p$. ($X \sim \mathrm{Geo}(p))$
+\end{definition}
+
+\subsubsection{Función de densidad}
+\[
+  f_X(x) = (1-p)^{x}p\chi_{\mathbb{N}}(x)  
+\]
+
+\subsubsection{Función de distribución}
+\[
+  F_X(0) = \begin{cases}
+    0 & \text{si } x < 0\\
+    1-(1-p)^{\floor{x} + 1} & \text{si } x \geq 0
+  \end{cases}
+\]
+
+\subsubsection{Esperanza}
+El truco para calcular la esperanza es en intentar llevar la serie a la forma de la serie geométrica y haciendo un paso no justificado (en la clase) con la derivada.
+
+Sea $q = 1-p$. Entonces
+\begin{align*}
+  \mathbb{E}(X) &= \sum\limits_{x = 0}^{\infty}xp(1-p)^{x} = \sum\limits_{x = 0}^{\infty}xpq^{x}\\
+  &= p\sum\limits_{x = 0}^{\infty}xq^{x} = p\sum\limits_{x = 1}^{\infty}xq^{x}\\
+  &= p\sum\limits_{x = 1}^{\infty}xqq^{x-1} = pq\sum\limits_{x = 1}^{\infty}xq^{x-1}
+\end{align*}
+
+Notemos que $xq^{x-1} = \frac{d}{dq} q^x$. Así,
+\begin{align*}
+  \mathbb{E}(X) &= pq\sum\limits_{x = 1}^{\infty}xq^{x-1} = pq\sum\limits_{x = 1}^{\infty}xq^{x-1}\\
+  &= pq\sum\limits_{x = 1}^{\infty}\frac{d}{dq}q^{x} = pq\frac{d}{dq}\sum\limits_{x = 1}^{\infty}q^{x}
+\end{align*}
+
+Como $\sum\limits_{x = 1}^{\infty}q^{x} = \frac{1}{1-q}$ porque $q \in (0,1)$ y por lo tanto la serie es la serie geométrica, entonces
+\begin{align*}
+  \mathbb{E}(X) &= pq\frac{d}{dq}\sum\limits_{x = 1}^{\infty}q^{x}\\
+  &= pq\frac{d}{dq}\left(\frac{1}{1-q}\right)\\
+  &= pq\left(\frac{1}{(1-q)^{2}}\right)\\
+  &= pq\left(\frac{1}{p^2}\right) = \frac{q}{p} = \frac{1-p}{p}
+\end{align*}
+Por lo tanto, \[\mathbb{E}(X) = \frac{1-p}{p}\]
+
+\subsubsection{Función generadora de momentos}
+Para obtener la generadora de momentos, el truco está en intentar poner la serie en la forma de una serie geométrica. Parece ser que ese es el truco constante con esta distribución.
+
+Sea $q = (1-p)$. Luego,
+\begin{align*}
+  m_X(t) &= \mathbb{E}(e^{Xt})\\
+  &= \sum\limits_{x = 0}^{\infty} e^{xt}(p(1-p)^{x})\\
+  &= p\sum\limits_{x = 0}^{\infty} e^{xt}(q^{x})\\
+  &= p\sum\limits_{x = 0}^{\infty} (e^{t}q)^{x}
+\end{align*}
+
+Notemos que la serie $\sum\limits_{x = 0}^{\infty} (e^{t}q)^{x}$ es una serie geométrica para $\lvert{t}\rvert < -\log(1-p)$, por lo que
+\[
+  \sum\limits_{x = 0}^{\infty} (e^{t}q)^{x} = \frac{1}{1-e^{t}q}  
+\]
+
+Así, 
+\begin{align*}
+  m_X(t) &= p\sum\limits_{x = 0}^{\infty} (e^{t}q)^{x}\\
+  &= p\left(\frac{1}{1-e^{t}q}\right)\\
+  &= \frac{p}{1-e^{t}(1-p)}
+\end{align*}
+
+Por lo tanto, la función generadora de momentos es
+\[
+  m_X(t) = \frac{p}{1-(1-p)e^{t}}, \quad \lvert t \rvert < -\log(1-p)
+\]
+
+\begin{remark}
+  Es mucho más fácil calcular la función generadora de momentos y a partir de esta obtener la esperanza y la varianza.
+\end{remark}
+
+\subsubsection{Función generadora de probabilidades}
+
+El truco para calcular la función generadora de probabilidades es el mismo que para calcular la generadora de momentos: intentar llevar la serie a una serie geométrica.
+
+\begin{align*}
+  P_X(t) &= \mathbb{E}(t^X)\\
+  &= \sum\limits_{x = 0}^{\infty}t^{x}p(1-p)^{x} = p\sum\limits_{x = 0}^{\infty}t^{x}(1-p)^{x}\\
+  &= p\sum\limits_{x = 0}^{\infty}(t(1-p))^{x} = p\left(\frac{1}{1-t(1-p)}\right)\\
+  &= \frac{p}{1-t(1-p)}
+\end{align*}
+
+Por lo tanto, 
+\[
+  P_X(t) = \frac{p}{1-t(1-p)}, \quad \lvert t \rvert < \frac{1}{1-p}
+\]
+
+\begin{remark}
+  Es más sencillo calcular la función generadora de probabilidades que la función generadora de momentos.
+\end{remark}
+
+\subsubsection{Varianza}
+
+Calcularla con la generadora de momentos o con la generadora de probabilidades.
+
+\[
+  \mathrm{Var}(X) = \mathbb{E}(X^2) - \mathbb{E}(X)^{2} = \frac{1-p}{p^2}  
+\]
+
+\newpage
+\subsection{Distribución Poisson}
+
+\begin{definition}
+  Decimos que $X$ una variable aleatoria se distribuye Poisson con parámetro $\lambda \in \mathbb{R}^{+}$ si tiene por función de densidad
+  \[
+    f_X(x) = \frac{\lambda^x e^{-\lambda}}{x!} \chi_{\mathbb{N}}(x)  
+  \]
+\end{definition}
+
+Una variable aleatoria que distribuye Poisson suele utilizarse para modelar
+\begin{itemize}
+  \item Eventos de extraña ocurrencia
+  \item El número de eventos que ocurren en un intervalo de tiempo (continuo).
+\end{itemize}
+
+\subsubsection{Esperanza}
+
+Para calcular la esperanza de acuerdo a la definición, el truco está en llevarla a una serie de potencias de la exponencial.
+
+\begin{align*}
+  \mathbb{E}(X) &= \sum\limits_{x = 0}^{\infty} x \left(\frac{e^{-\lambda}\lambda^{x}}{x!}\right)\\
+  &= e^{-\lambda}\sum\limits_{x = 1}^{\infty} x \left(\frac{\lambda^{x}}{x!}\right)\\
+  &= e^{-\lambda}\sum\limits_{x = 1}^{\infty} \frac{\lambda^{x}}{(x-1)!}\\
+  &= e^{-\lambda}\lambda\sum\limits_{x = 1}^{\infty} \frac{\lambda^{x-1}}{(x-1)!}
+\end{align*}
+
+En tanto que
+\[
+  \sum\limits_{y = 0}^{\infty} \frac{\lambda^{y}}{y!} = e^\lambda  
+\]
+
+entonces si $y = x-1$ entonces
+\begin{align*}
+  \mathbb{E}(X) &= = e^{-\lambda}\lambda\sum\limits_{x = 1}^{\infty} \frac{\lambda^{x-1}}{(x-1)!}\\
+  &= e^{-\lambda}\lambda\sum\limits_{y = 0}^{\infty} \frac{\lambda^{y}}{y!}\\
+  &= e^{-\lambda}\lambda e^{\lambda}\\
+  &= \lambda
+\end{align*}
+
+Por lo tanto,
+\[
+  \mathbb{E}(X) = \lambda  
+\]
+
+\subsubsection{Varianza}
+
+Para calcular la varianza conviene hacerlo utilizando la definición de esperanza sobre la variable aleatoria $Y=X(X-1)$, esto es, calcular $\mathbb{E}(X(X-1))$ directamente. El procedimiento es totalmente análogo al cálculo de la esperanza para la distribución Poisson.
+
+\[
+  \mathrm{Var}(X) = \lambda  
+\]
+
+\subsubsection{Función generadora de momentos}
+
+Para calcular la función generadora de momentos el truco es el mismo que para calcular la esperanza y la varianza: llevar la serie a la forma de una serie de potencias de la exponencial.
+
+\begin{align*}
+  m_X(t) &= \mathbb{E}(e^{tX})\\
+  &= \sum\limits_{x = 0}^{\infty} e^{tx}\frac{\lambda^{x}e^{-\lambda}}{x!}\\
+  &= e^{-\lambda}\sum\limits_{x = 0}^{\infty}\frac{e^{tx}\lambda^{x}}{x!}\\
+  &= e^{-\lambda}\sum\limits_{x = 0}^{\infty}\frac{(e^{t}\lambda)^{x}}{x!}\\
+  &= e^{-\lambda}e^{\lambda e^{t}} = e^{\lambda (e^{t}-1)}\quad \forall t \in \mathbb{R}
+\end{align*}
+
+Por lo tanto, la función generadora de momentos es
+\[
+m_X(t) =   e^{\lambda (e^{t}-1)}\quad \forall t \in \mathbb{R}
+\]
+
+\subsubsection{Función generadora de probabilidad}
+
+El truco es el mismo que para calcular la función generadora de momentos.
+\[
+P_X(t) = e^{\lambda(t-1)} \quad \forall t \in \mathbb{R}  
+\]
+
+\subsubsection{Moda}
+
+\begin{itemize}
+  \item Si $\lambda \not \in \mathbb{Z}^{+}$, entonces tiene una moda en $m = \floor(\lambda)$
+  \item Si $\lambda \in \mathbb{Z}^{+}$ entonces es bimodal con $m_1 = \lambda -1$ y $m_2 = \lambda$.
+\end{itemize}
+
+\newpage
+\subsection{Distribución binomial negativa}
+
+\begin{definition}
+  Considerese ensayos Bernoulli independientes. Si $X$ es una variable aleatoria que dice el \textbf{número de fracasos antes del $r$-ésimo éxito} y el éxito tiene una probabilidad $p$, entonces decimos que $X$ distribuye binomial negativa con parámetros $r$ y $p$. ($X \sim BinNeg(r, p))$
+\end{definition}
+
+\subsubsection{Función de densidad}
+La función de densidad se obtiene de aplicar el corolario al teorema del binomio generalizado.
+\[f_X(x) = {r + x-1 \choose x}(1-p)^{x}p^{r}\]
+
+\subsubsection{Función generadora de momentos}
+Se obtiene de aplicar el corolario al teorema del binomio generalizado.
+\begin{align*}
+  m_X(t) &= \sum\limits_{x = 0}^{\infty} e^{tx}{r + x - 1 \choose x} p^{r}(1-p)^{x}\\
+  &= \left(\frac{p}{1-(1-p)e^{t}}\right)^{r}
+\end{align*}
+
+\subsubsection{Función generadora de probabilidad}
+\[
+P_X(t) =   \left(\frac{p}{1-(1-p)t}\right)^{r}
+\]
+
+\subsubsection{Esperanza}
+\[
+\mathbb{E}(X) = \frac{r(1-p)}{p}  
+\]
+
+\subsubsection{Varianza}
+
+\[
+\mathrm{Var}(X) = \frac{r(1-p)}{p^2}  
+\]
+
+\begin{remark}
+  Si $X \sim BinNeg(r, p)$ y $r = 1$, entonces $X \sim Geo(p)$. Es decir, $BinNeg$ es una generalización de la geométrica.
+\end{remark}
+
+\newpage
+\subsection{Distribución hipergeométrica}
+
+Supóngase que se tienen $n$ objetos en una caja, $k$ de tipo 1 y $n-k$ de tipo 2. Se toma una muestra al azar de tamaño $m$ sin remplazo y sin orden. Si $X$ es una variable aleatoria que representa el número de objetos seleccionados de tipo 1, entonces decimos que $X$ distribuye hipergeométrica con parámetros $n,k$ y $m$.
+\[
+  X \sim HiperG(n, k m)  
+\]
+\begin{itemize}
+  \item $m \leq \min\{k, n-k\}$
+  \item $n$ es el total de objetos
+  \item $k$ son el número de objetos de tipo 1
+  \item $m$ es el tamaño de la muestra.
+\end{itemize}
+
+\subsubsection{Función de densidad}
+
+\[
+  f_X(x) = \frac{{k \choose x}{n-k \choose m-x}}{{n \choose m}}\chi_{\{0, \dots, m\}}(x)  
+\]
+
+\begin{itemize}
+  \item ${k \choose x}$ de número de subconjuntos de tamaño $x$ de $k$ objetos de tipo 1.
+  \item $x$ son los que nos interesan para calcular $\prob(X = x)$.
+  \item $m-k$ son los que quedan de la muestra.
+  \item ${n-k \choose m-x}$ es el número de subconjuntos que podemos formar de lo que nos queda de la muestra que no son de tipo 1.
+\end{itemize}
+
+\subsubsection{Momentos}
+\[
+\mathbb{E}(X^r) = \frac{mk}{n}\sum\limits_{y = 0}^{m-1}(y+1)^{r-1}\frac{{k-1 \choose y}{n-k \choose m-(y+1)}}{{n-1 \choose m-1}}
+\]
+
+\begin{remark}
+  \[\sum\limits_{y = 0}^{m-1}(y+1)^{r-1}\frac{{k-1 \choose y}{n-k \choose m-(y+1)}}{{n-1 \choose m-1}}\]
+
+  es la función de distribución de una variable aleatoria que distribuye \[HiperGeo(n-1, k-1, m-1)\]
+
+  De esta forma, \[
+  \mathbb{E}(X^{r}) = \frac{mk}{n}\mathbb{E}((Y+1)^{r-1})  
+  \]
+  con $Y \sim HiperGeo(n-1, k-1, m-1)$
+\end{remark}
+
+\subsubsection{Esperanza}
+\[
+\mathbb{E}(X) = \frac{mk}{n}  
+\]
+
+\subsubsection{Varianza}
+\[
+\mathbb{E}(X^2) = \frac{mk}{n}\mathbb{E}(Y + 1) = \frac{mk}{n}\left(\frac{(m-1)(k-1)}{n-1}\right) + \frac{mk}{n}  
+\]
+
+Por lo tanto,
+\[
+  \mathrm{Var}(X) = \frac{mk(n-m)(n-k)}{n^2(n-1)}  
+\]
+
+\section{Distribuciones continuas}
+
+\subsection{Uniforme continua}
+
+\begin{definition}
+  Sean $a,b \in \mathbb{R}. a < b$. Decimos que $X$ distribuye uniforme continua con parámetros $a$ y $b$ si y solo si su función de densidad es \[
+    f_X(x) = \frac{1}{b - a}\chi_{(a,b)}(x)  
+  \]
+\end{definition}
+
+\subsubsection{Función de densidad}
+\[
+  F_X(x) = \begin{cases}
+    0 & \text{si } x < a\\
+    \frac{x - a}{b - a} & \text{si } a \leq x < b\\
+    1 & \text{si } x \geq b
+  \end{cases}  
+\]
+
+\subsubsection{Momentos}
+\[
+  \mathbb{E}(X^k) = \int\limits_{a}^{b} \frac{x^r}{b - a} dx = \frac{b^{r+1} - a^{r + 1}}{(r+1)(b-a)}  
+\]
+
+\subsubsection{Esperanza}
+
+\[
+  \mathbb{E}(x) = \frac{a + b}{2}  
+\]
+
+\subsubsection{Varianza}
+
+\[
+  \mathrm{Var}(X) = \frac{(b - a)^2}{12}  
+\]
+
+\subsubsection{Generadora de momentos}
+\[
+  m_X(t) = \mathbb{E}(e^{tX}) = \frac{e^{bt} - e^{at}}{t(b-a)} \quad t \neq 0  
+\]
+
+\subsection{Distribución exponencial}
+
+\begin{definition}
+  Sea $\lambda > 0$. Decimos que $X$ distribuye exponencial con parámetro $\lambda$ si y solo si tiene por función de distribución \[
+    f_X(x) = \lambda e^{-\lambda x} \chi_{(0, \infty)}(x)  
+  \]
+\end{definition}
+
+\subsubsection{Función de distribución}
+\[
+  F_X(x) = \begin{cases}
+    0 & \text{si } x < 0\\
+    1 - e^{-\lambda x} & \text{si } x \geq 0
+  \end{cases}  
+\]
+
+\subsubsection{Esperanza}
+
+Para calcular la esperanza se procede por integración por partes.
+\[
+  \mathbb{E}(X) = \frac{1}{\lambda} 
+\]
+
+\subsubsection{Varianza}
+\[\mathrm{Var}(X) = \frac{1}{\lambda^2}\]
+
+\subsubsection{Función generadora de momentos}
+\[
+  m_X(t) = \mathbb{E}(X^t) = \int\limits_{-\infty}^{\infty} e^{tx} \lambda e^{-\lambda x} dx = \lambda \left(-\frac{e^{-(\lambda - t)x}}{\lambda - t}\right)\vert^{\infty}_{0}  
+\]
+
+Por lo tanto, la integral converge a $\frac{\lambda}{\lambda - t}\chi_{(\lambda, \infty)}(t)$ si y solo si $\lambda > t$.
+
+Así, la función generadora de momentos es
+\[
+  m_X(t) = \frac{\lambda}{\lambda - t} \chi_{(\lambda, \infty)}(t) \quad \lambda > t  
+\]
+
+\subsubsection{Propiedad de pérdida de memoria}
+
+\begin{definition}
+  Decimos que una variable aleatoria satisface la propiedad de pérdida de memoria si \[\prob(X > y + x \ \vert\ X > x) = \prob(X > y)\]
+\end{definition}
+
+Una interpretación de esta definición es que, da igual si $\prob(X > x)$ y ocurre que $\prob(X > x + y)$, pues es lo mismo que $\prob(X > y)$.
+
+\begin{example}
+  En un contexto más mundano, podemos pensar a esta propiedad de pérdida de la memoria como que "da igual haber esperado $x$ minutos antes y luego esperar $y$ minutos más un autobús, que esperar $y$ minutos desde cualquier otro momento de tiempo.
+\end{example}
+
+\begin{proposition}
+  Si $X \sim \mathrm{exp}(\lambda)$, entonces $X$ satisface la propiedad de pérdida de memoria.
+\end{proposition}
+
+\subsection{Distribución gamma}
+\begin{definition}
+  Decimos que una variable aleatoria $X$ distribuye Gamma con parámetros $\alpha,\lambda$ si y solo si tiene por función de densidad \[f_X(x) = \frac{\lambda^\alpha}{\Gamma(\alpha)}X^{\alpha - 1} e^{-\lambda x} \chi_{(0, \infty)}(x)\]
+\end{definition}
+
+con la función Gamma:
+\begin{align*}
+  \mathbb{R} &\xrightarrow{\Gamma} \mathbb{R}\\
+  z &\mapsto \int\limits^{\infty}_{\infty} t^{z-1}e^{-t} dt
+\end{align*}
+
+\begin{proposition}
+  La función Gamma satisface
+  \begin{itemize}
+    \item $\forall n \in \mathbb{N}. \Gamma(n) = (n-1)!$
+    \item $\forall z \in \mathbb{R}. \Gamma(z + 1) = z \Gamma(z)$
+    \item $\Gamma(\frac{1}{2}) = \sqrt(\pi)$ 
+  \end{itemize}
+\end{proposition}
+
+\subsubsection{Función de distribución}
+
+En la prueba de que \[f_X(x) = \frac{\lambda^\alpha}{\Gamma(\alpha)}X^{\alpha - 1} e^{-\lambda x} \chi_{(0, \infty)}(x)\] es en efecto función de distribución hay que aplicar un truco bastante relevante para calcular el resto de propiedades de la variable aleatoria que distribuye Gamma. El truco está en llevar la integral a algo parecido a la función $\Gamma$
+\[\Gamma(z) = \int\limits^{\infty}_{\infty} t^{z-1}e^{-t} dt\]
+
+\begin{proposition}
+  \[\int\limits_{0}^{\infty} \frac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha - 1} e^{-\lambda x} = 1\]
+\end{proposition}
+\begin{proof}
+  \[
+    \int\limits_{0}^{\infty} \frac{\lambda^\alpha}{\Gamma(\alpha)}X^{\alpha - 1} e^{-\lambda x} = \frac{\lambda^\alpha}{\Gamma(\alpha)} \int\limits_{0}^{\infty} x^{\alpha - 1} e^{-\lambda x}
+  \]
+
+  Considerese el cambio de variable $u = \lambda x$, $du = \lambda dx$. Entonces
+  \begin{align*}
+    \frac{\lambda^\alpha}{\Gamma(\alpha)} \int\limits_{0}^{\infty} X^{\alpha - 1} e^{-\lambda x} &= \frac{\lambda^\alpha}{\Gamma(\alpha)} \int\limits_{0}^{\infty} \left(\frac{u}{\lambda}\right)^{\alpha - 1} e^{-u} \frac{1}{\lambda} du\\
+    &= \frac{1}{\Gamma(\alpha)}\int\limits_{0}^{\infty}u^{\alpha - 1} e ^{-u} du = \frac{\Gamma(\alpha)}{\Gamma(\alpha)} = 1
+  \end{align*}
+\end{proof}
+
+\subsubsection{Momentos}
+
+El truco para calcular los momentos de la variable aleatoria radica en llevar la expresión dentro de la integral a la definición de la función Gamma.
+
+\begin{align*}
+  \mathbb{E}(X^r) &= \int\limits_{0}^{\infty} x^r \frac{\lambda^{\alpha}}{\Gamma(\alpha)} x^{\alpha - 1}e^{-\lambda x} dx\\
+  &= \frac{\lambda^{\alpha}}{\Gamma(\alpha)} \int\limits_{0}^{\infty} x^r  x^{\alpha - 1}e^{-\lambda x} dx\\
+  &= \frac{\lambda^{\alpha}}{\Gamma(\alpha)} \int\limits_{0}^{\infty} x^{r + \alpha - 1}e^{-\lambda x} dx
+\end{align*}
+
+El siguiente cambio de variable surge de observar que la integral anterior se puede hacer parecida a la función Gamma en tanto que ambas comparten un término exponencial $e^{-\lambda x}$, de modo que si uno hace el cambio de variable:
+\begin{align*}
+  t = \lambda x & dt = \lambda dx
+\end{align*}
+
+se tiene la siguiente igualdad
+\begin{align*}
+  \frac{\lambda^{\alpha}}{\Gamma(\alpha)} \int\limits_{0}^{\infty} x^{r + \alpha - 1}e^{-\lambda x} dx &= \frac{\lambda^{\alpha}}{\Gamma(\alpha)} \int\limits_{0}^{\infty} \left(\frac{t}{\lambda}\right)^{r + \alpha - 1} e^{-t} dx\\
+  &= \frac{\lambda^{\alpha}}{\Gamma(\alpha)\lambda^{r+\alpha}} \int\limits^{\infty}_{0} t^{r + \alpha - 1} e^{-t} dt\\
+  &= \frac{1}{\Gamma(\alpha)\lambda^{r}} \Gamma(r+\alpha)
+\end{align*}
+
+\subsubsection{Esperanza}
+Utilizando la función de momentos se obtiene facilmente la esperanza.
+Sin embargo, para calcular $\Gamma(\alpha+1)$ hay que recordar que la propiedad de la función $\Gamma$ nos dice que eso es igual a $\alpha\Gamma(\alpha)$.
+\[
+  \mathbb{E}(X) = \frac{\Gamma(\alpha+1)}{\Gamma(\alpha)\lambda} = \frac{\alpha}{\lambda}  
+\]
+
+\subsubsection{Varianza}
+Utilizando la función de momentos se obtiene facilmente la varianza.
+Sin embargo, para calcular $\Gamma(\alpha+2)$ hay que recordar que la propiedad de la función $\Gamma$ nos dice que eso es igual a $(\alpha+1)\Gamma(\alpha+1)$.
+
+Tenemos
+\[
+\mathbb{E}(X^2) = \frac{\Gamma(\alpha+2)}{\Gamma(\alpha)\lambda^2} = \frac{\alpha^2 + \alpha}{\lambda^2}  
+\]
+
+y así entonces
+\[
+\mathrm{Var}(X) = \frac{\alpha}{\lambda^2}
+\]
+
+\subsubsection{Función generadora de momentos}
+El truco es el mismo que para las anteriores propiedades: buscar llevar la integral a la forma de una función Gamma.
+
+\begin{align*}
+  m_X(t) &= \mathbb{E}(e^{tX})\\
+  &= \int\limits_{0}^{\infty} e^{tx} \frac{\lambda^{\alpha}}{\Gamma(\alpha)}x^{\alpha-1}e^{-\lambda x} dt\\
+  &= \frac{\lambda^{\alpha}}{\Gamma(\alpha)} \int\limits_{0}^{\infty} e^{tx} x^{\alpha-1}e^{-\lambda x} dt\\
+  &= \frac{\lambda^{\alpha}}{\Gamma(\alpha)} \frac{\Gamma(\alpha)}{(t-\lambda)^\alpha} \quad \lambda-t > 0\\
+  &= \left(\frac{\lambda}{t - \lambda}\right)^{\alpha} \quad \lambda > t
+\end{align*}
+
+\subsection{Casos particulares}
+\begin{enumerate}
+  \item Para $\alpha = 1$, $X \sim Gamma(1, \lambda) \iff X \sim exp(\lambda)$. Mas aún, la función generadora que se obtiene es $m_X(t) = \left(\frac{\lambda}{\lambda-t}\right)^{\alpha}$
+  
+  \item Si $X \sim Gamma(n, \lambda), n \in \mathbb{Z}^{+}$, entonces $X \sim Erlang(n, \lambda)$. Además, si $X \sim Erlang(\alpha, \lambda)$ y $Y \sim Pois(\lambda x)$ entonces $\prob(X \leq x) = \prob(Y \geq \alpha)$.
+  
+  \item Si $\alpha = \frac{1}{2}$, $\lambda = \frac{1}{2}$, $k \in \mathbb{Z}^{+}$, y $X \sim Gamma(\alpha, \lambda)$ entonces $X \sim \chi^2(k)$.
+\end{enumerate}
+
+\subsection{Distribución beta}
+
+\begin{definition}
+  Decimos que $X$ distribuye Beta con parámetros $\alpha, \beta$ si tiene por función de densidad
+  \[
+    f_X(x) = \frac{1}{B(\alpha, \beta)}x^{\alpha-1}(1-x)^{\beta-1}\chi_{(0,1)}(x)  
+  \]
+
+  donde
+  \[
+    B(\alpha, \beta) = \frac{\Gamma(\alpha)\Gamma(\beta)}{\Gamma(\alpha + \beta)}  
+  \]
+\end{definition}
+
+\subsection{Distribución normal}
+
+\begin{definition}
+  Decimos que $X$ distribuye normal con media $\mu \in \mathbb{R}, \sigma^2 > 0$ si su función de densidad es
+  \[f_X(x) = \frac{e^{-\frac{(x - \mu)^2}{2\sigma^2}}}{\sqrt{(2\pi\sigma^2)}}\]
+\end{definition}
+
+No tiene función de distribución analítica. Se calcula la siguiente integral:
+
+\[
+  \int\limits^{y}_{-\infty} \frac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{(x-\mu)^2}{2\sigma^2}} dx
+\]
+
+\subsubsection{Propiedades}
+\begin{itemize}
+  \item Es simétrica respecto a la media ($f_X(x + \mu) = f_X(x - \mu))$.
+  \item Tiene puntos de inflexión en $x = \mu \pm \sigma$
+  \item La moda es igual a la media.
+\end{itemize}
+
+\subsubsection{Función generadora de momentos}
+
+El truco para calcular esta función está en llevar la integral a algo de la forma 
+\[\int_{-\infty}^{\infty}f_X(x) dx = \int\limits_{-\infty}^{\infty} \frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{(x-\mu)^2}{2\sigma^2}} dx\]
+
+en tanto que sabemos que eso es 1. Para lograr esto, se desarrolla el término
+\[
+  tx - \frac{(x - \mu)^2}{2\sigma^2} = -\frac{1}{2\sigma^2}\left((x-\mu\sigma^2 t)^2 - 2\mu\sigma^2 t - (\sigma^2 t)^2\right)
+\]
+
+De esta forma
+\begin{align*}
+  m_X(t) &= \mathbb{E}(e^{Xt})\\
+  &= \int\limits_{-\infty}^{\infty} e^{tx} \frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{(x-\mu)^2}{2\sigma^2}} dx\\
+  &= \int\limits_{-\infty}^{\infty} \frac{1}{\sqrt{2\pi\sigma^2}} \exp(-\frac{1}{2\sigma^2}(x - (\mu + \sigma^2 t)^2)) exp(2\mu\sigma^2 t + (\sigma^2 t)^2) dx\\
+  &= exp(2\mu\sigma^2 t + (\sigma^2 t)^2) \int\limits_{-\infty}^{\infty} \frac{1}{\sqrt{2\pi\sigma^2}} \exp(-\frac{1}{2\sigma^2}(x - (\mu + \sigma^2 t)^2)) dx
+\end{align*}
+
+En tanto que
+\[\frac{1}{\sqrt{2\pi\sigma^2}} \exp(-\frac{1}{2\sigma^2}(x - (\mu + \sigma^2 t)^2)) dx\]
+es la función de distribución de una variable aleatoria que distribuye normal con parámetros $(\mu + \sigma^2 t)$ y $\sigma^2$, entonces la integral
+\[
+  \int\limits_{-\infty}^{\infty} \frac{1}{\sqrt{2\pi\sigma^2}} \exp(-\frac{1}{2\sigma^2}(x - (\mu + \sigma^2 t)^2)) dx = 1  
+\]
+
+y así
+\[
+  m_X(t) = e^{\mu t + \frac{\sigma^2 t^2}{2}}  
+\]
+
+\subsubsection{Esperanza}
+Empleando la función generadora de momentos se tiene fácilmente que
+\[
+  \mathbb{E}(X) = \mu  
+\]
+
+\subsubsection{Varianza}
+Empleando la función generadora de momentos se tiene fácilmente que
+\[
+  \mathrm{Var}(X) = \sigma^2  
+\]
+
+\subsubsection{Estandarización}
+
+\begin{proposition}
+  Sea $X$ variable aleatoria tal que $X \sim N(\mu, \sigma^2)$ y sean $a,b \in \mathbb{R}$ con $a \neq 0$. Entonces $Y = aX + b$ distribuye $N(a\mu + b, a^2\sigma^2)$.
+\end{proposition}
+
+\begin{proposition}
+  Si $X \sim N(a\mu + b, a^2\sigma^2)$, entonces $Z = \frac{X-\mu}{2}$ es tal que $Z \sim N(\mu_Z = 0, \sigma_Z^2 = 1)$.
+\end{proposition}
+
+\begin{definition}
+  $\varPhi(x) = \frac{1}{\sqrt{2\pi}} \int\limits_{x}^{-\infty} e^{\frac{y^2}{2}} dy$
+\end{definition}
+
+El proceso de estandarización consiste en llevar una variable aleatoria que distribuye $X \sim N(\mu, \sigma^2)$ en una que distribuye $N(0, 1)$ para facilitar los cálculos de probabilidades.
+
+\begin{example}
+  Para calcular $\prob(X \leq a)$:
+  \begin{align*}
+    \prob(X \leq a) &= \prob{(X - \mu \leq a - \mu)}\\ 
+    &= \prob{(\frac{X-\mu}{\sigma} \leq \frac{a - \mu}{\sigma})}\\ 
+    &= \prob{(Z \leq \frac{a - \mu}{\sigma})}\\ 
+    &= \varPsi(\frac{a - \mu}{\sigma})
+  \end{align*}
+\end{example}
+
+\begin{remark}
+  De la simetría de la normal, si $Z \sim N(0,1)$ entonces se deducen las siguientes \textbf{observaciones importantes}:
+  \begin{itemize}
+    \item $\prob{(Z \leq 0)} = \frac{1}{2} = \prob{(Z \geq 0)}$
+    \item $\prob{(Z = -x)} = \prob{(Z > x)}$
+    \item $\prob{(Z \leq -x)} = 1 - \prob{(Z leq x)}$
+  \end{itemize}
+\end{remark}
+
+\subsection{Distribución log-normal}
+
+\begin{definition}
+  Si $X \sim N(\mu, \sigma^2)$ y $Y = e^X$, entonces decimos que $Y \sim logNormal(\mu, \sigma^2)$.
+\end{definition}
+
+Es importante remarcar que la esperanza y la varianza no se preserva.
+
+\subsubsection{Función de densidad}
+Se obtiene empleando el teorema de cambio de variable.
+\[
+  f_Y(y) = \frac{1}{\sqrt{2\pi\sigma^2}}\frac{1}{y} e^{-\frac{(\log y - \mu)^2}{2\sigma^2}} \chi_{(0, \infty)}(y)  
+\]
+
+\subsubsection{Esperanza}
+\[
+  \mathbb{E}(X) = e^{\mu + \frac{\sigma^2}{2}}  
+\]
+
+\subsubsection{Varianza}
+\[
+  \mathrm{Var}(Y) = e^{2\mu\sigma^2}(e^{\sigma^2} - 1)  
+\]
+
+\end{document}

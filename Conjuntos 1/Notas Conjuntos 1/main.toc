@@ -1,0 +1,5 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{\numberline {1}Clásico}{1}{section.1}%
+\contentsline {section}{\numberline {2}Conjuntos abstractos}{3}{section.2}%
+\contentsline {section}{\numberline {3}Pregavillas}{8}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Definiciones preliminares}{8}{subsection.3.1}%

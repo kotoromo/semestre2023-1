@@ -1,0 +1,135 @@
+{UTF-8}
+tareas por Sprint=
+	4
+	~	
+	~		|
+
+Product Backlog= INTEG (
+	-Sprint Planning,
+		tamaño del Product Backlog)
+	~	Tareas
+	~		|
+
+Sprint=
+	1
+	~	Increment/Dia
+	~		|
+
+Sprint Planning=
+	DELAY FIXED( tareas por Sprint, 31, 0)
+	~	Tareas/Sprint
+	~		|
+
+tamaño del Product Backlog=
+	100
+	~	
+	~		|
+
+Increments= INTEG (
+	Sprint,
+		0)
+	~	Increment/Dia
+	~		|
+
+Sprint Backlog= INTEG (
+	Sprint Planning-Sprint,
+		0)
+	~	Tarea
+	~		|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+FINAL TIME  = 365
+	~	Dias
+	~	The final time for the simulation.
+	|
+
+INITIAL TIME  = 0
+	~	Dias
+	~	The initial time for the simulation.
+	|
+
+SAVEPER  = 
+        TIME STEP
+	~	Dias [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP  = 1
+	~	Dias [0,?]
+	~	The time step for the simulation.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*View 1
+$192-192-192,0,Courier|12||0-0-0|0-0-0|0-0-255|-1--1--1|255-255-255|96,96,100,0
+10,1,Product Backlog,81,381,40,20,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,2,Sprint Backlog,369,382,40,20,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,3,Increments,772,381,54,23,3,131,0,0,0,0,0,0,0,0,0,0,0,0
+1,4,6,2,4,0,0,22,0,0,0,-1--1--1,,1|(283,385)|
+1,5,6,1,100,0,0,22,0,0,0,-1--1--1,,1|(173,385)|
+11,6,0,231,385,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,7,Sprint Planning,231,409,39,16,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,8,10,3,4,0,0,22,0,0,0,-1--1--1,,1|(635,383)|
+1,9,10,2,100,0,0,22,0,0,0,-1--1--1,,1|(475,383)|
+11,10,0,547,383,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,11,Sprint,547,400,29,9,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,20,Time,714,215,29,9,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+10,26,tamaño del Product Backlog,203,207,71,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+1,27,26,1,1,0,0,0,0,64,1,-1--1--1,,1|(65,290)|
+10,28,tareas por Sprint,311,590,87,13,8,131,0,0,0,0,0,0,0,0,0,0,0,0
+1,29,28,7,1,0,0,0,0,64,0,-1--1--1,,1|(239,509)|
+///---\\\
+:GRAPH Variables_de_nivel
+:TITLE Evolución de las variables de nivel
+:SCALE
+:VAR Product Backlog
+:VAR Sprint Backlog
+:VAR Increments
+:L<%^E!@
+1:sim1.vdfx
+1:C:\Users\lossi\WorkingDirectory\Semestre 2023-1\SMMA\Proyecto\Modelo\sim1.vdfx
+4:Time
+5:Increments
+9:sim1
+19:100,0
+24:0
+25:365
+26:365
+22:Month,mes
+23:0
+15:0,0,0,0,0,0
+27:0,
+34:0,
+42:1
+72:0
+73:0
+35:Date
+36:YYYY-MM-DD
+37:2000
+38:1
+39:1
+40:2
+41:0
+95:0
+96:0
+97:0
+77:0
+78:0
+102:1
+93:0
+94:0
+92:0
+91:0
+90:0
+87:0
+75:
+43:
+103:8,8,8,3,8
+105:0,0,0,0,0,0,0,0,0,0
+104:Courier|12||0-0-0|0-0-0|-1--1--1|0-0-255|192-192-192|-1--1--1

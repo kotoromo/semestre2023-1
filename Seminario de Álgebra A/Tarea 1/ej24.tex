@@ -1,0 +1,121 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%                              EJERCICIO 24
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+
+\begin{exercise}{24}
+    Sean $i: A \to B$ y $j: A \to C$ dos morfismos en \textbf{Grp}. Sea $P := (B * C)/N$ donde $N$ es el subgrupo normal de $B*C$ generado por $\{i(a)j(a)^{-1}\ \vert\ a \in A\}$ y consideremos la proyección canónica $\pi: B*C \to (B*C)/N$. Demuestra que el siguiente diagrama es un pushout
+    \[\begin{tikzcd}
+        A && B \\
+        \\
+        C && {(B*C)/N}
+        \arrow["p", from=1-3, to=3-3]
+        \arrow["q"', from=3-1, to=3-3]
+        \arrow["i", from=1-1, to=1-3]
+        \arrow["j"', from=1-1, to=3-1]
+    \end{tikzcd}\]
+    en \textbf{Grp} con $p := \pi \circ i_B: B \to (B * C)/N$ y $q:= \pi \circ i_C : C \to (B * C)/N$, donde $i_B$ y $i_C$ son las inclusiones en el coproducto $B*C$.
+\end{exercise}
+\noindent\textsc{Prueba}. 
+
+Veamos que el siguiente diagrama conmuta:
+
+\begin{equation}\label{diag:ej24d1}\begin{tikzcd}
+	A && B \\
+	\\
+	C && {(B*C)/N}
+	\arrow["p", from=1-3, to=3-3]
+	\arrow["q"', from=3-1, to=3-3]
+	\arrow["i", from=1-1, to=1-3]
+	\arrow["j"', from=1-1, to=3-1]
+\end{tikzcd}\end{equation}
+
+Sea $a \in A$. Luego $N$ es tal que "aplasta" los $i(a) \in B, j(a) \in C$ tales que $j(a)$ y $i(a)$ son "equivalentes" en el sentido de que $i(a) \in Nj(a)$ o equivalentemente $i(a)j(a)^{-1} \in N$. Así,
+\begin{align*}
+    qj(a) = pi(a) &\iff \pi i_C j(a) = \pi i_B i(a)\\
+    &\iff \pi i_C N = \pi i_B i(a)j(a)^{-1}\\
+    &\iff \pi i_C N = \pi i_B N
+\end{align*} 
+
+Por hipótesis tenemos el siguiente diagrama conmutativo.
+
+\[\begin{tikzcd}
+	&& B \\
+	\\
+	C && {(B*C)/N} \\
+	&&& {B*C}
+	\arrow["p", from=1-3, to=3-3]
+	\arrow["q"', from=3-1, to=3-3]
+	\arrow["\pi"', from=4-4, to=3-3]
+	\arrow["{\iota_B}", curve={height=-12pt}, from=1-3, to=4-4]
+	\arrow["{\iota_C}"', curve={height=12pt}, from=3-1, to=4-4]
+\end{tikzcd}\]
+
+Por lo tanto, ocurre que $\pi i_C N = \pi i_B N$. Así, el diagrama (\ref{diag:ej24d1}) conmuta.
+
+Sea $K \in \textbf{Grp}$ tal que el siguiente diagrama conmuta:
+\[\begin{tikzcd}
+	A && B \\
+	\\
+	C && {(B*C)/N} \\
+	&&& K
+	\arrow["p", from=1-3, to=3-3]
+	\arrow["q"', from=3-1, to=3-3]
+	\arrow["i", from=1-1, to=1-3]
+	\arrow["j"', from=1-1, to=3-1]
+	\arrow[curve={height=18pt}, from=3-1, to=4-4]
+	\arrow[curve={height=-18pt}, from=1-3, to=4-4]
+\end{tikzcd}\]
+Además, por ser $B*C$ un coproducto tenemos el siguiente diagrama conmutativo:
+
+\[\begin{tikzcd}
+	&& B \\
+	\\
+	C && {(B*C)/N} \\
+	&&& {B*C}
+	\arrow["p", from=1-3, to=3-3]
+	\arrow["q"', from=3-1, to=3-3]
+	\arrow["{\iota_C*\iota_B}"', dashed, from=3-3, to=4-4]
+	\arrow["{\iota_B}", curve={height=-12pt}, from=1-3, to=4-4]
+	\arrow["{\iota_C}"', curve={height=12pt}, from=3-1, to=4-4]
+\end{tikzcd}\]
+
+De esta forma, por la propiedad universal del coproducto se tiene que el siguiente diagrama conmuta:
+
+\[\begin{tikzcd}
+	A && B \\
+	\\
+	C && {(B*C)/N} \\
+	&&& {B*C} \\
+	&&&& K
+	\arrow["p", from=1-3, to=3-3]
+	\arrow["q"', from=3-1, to=3-3]
+	\arrow["i", from=1-1, to=1-3]
+	\arrow["j"', from=1-1, to=3-1]
+	\arrow[curve={height=30pt}, from=3-1, to=5-5]
+	\arrow[curve={height=-30pt}, from=1-3, to=5-5]
+	\arrow[curve={height=12pt}, from=3-1, to=4-4]
+	\arrow[curve={height=-6pt}, from=1-3, to=4-4]
+	\arrow["{i_B*i_C}"', dashed, from=3-3, to=4-4]
+	\arrow["{\exists! \xi}"', dashed, from=4-4, to=5-5]
+\end{tikzcd}\]
+
+De esta forma, existe un único morfismo $\xi i_B *i_C$ tal que el siguiente diagrama conmuta:
+
+\[\begin{tikzcd}
+	A && B \\
+	\\
+	C && {(B*C)/N} \\
+	&&& K
+	\arrow["p", from=1-3, to=3-3]
+	\arrow["q"', from=3-1, to=3-3]
+	\arrow["i", from=1-1, to=1-3]
+	\arrow["j"', from=1-1, to=3-1]
+	\arrow[shift right=1, curve={height=18pt}, from=3-1, to=4-4]
+	\arrow[curve={height=-12pt}, from=1-3, to=4-4]
+	\arrow["{\exists! (i_B*i_C) \xi}"'{pos=0.1}, dashed, from=3-3, to=4-4]
+\end{tikzcd}\]
+
+Por lo tanto, se satisface la propiedad universal del pushout como se quería ver. \hfill $\blacksquare$

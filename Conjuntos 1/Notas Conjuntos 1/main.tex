@@ -1,0 +1,675 @@
+\documentclass{article}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumerate}
+\usepackage{amsmath}
+\usepackage{calrsfs}
+\usepackage{mathrsfs}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tikz-cd}
+\usepackage{mathtools}
+\usepackage{todonotes}
+\usepackage{quiver}
+
+\newcommand {\cat}{%
+\mathbf%
+}
+
+\newcommand{\overbar}[1]{\mkern 1.5mu\overline{\mkern-1.5mu#1\mkern-1.5mu}\mkern 1.5mu}
+
+\makeatletter
+\providecommand*{\twoheadrightarrowfill@}{%
+  \arrowfill@\relbar\relbar\twoheadrightarrow
+}
+\providecommand*{\twoheadleftarrowfill@}{%
+  \arrowfill@\twoheadleftarrow\relbar\relbar
+}
+\providecommand*{\xtwoheadrightarrow}[2][]{%
+  \ext@arrow 0579\twoheadrightarrowfill@{#1}{#2}%
+}
+\providecommand*{\xtwoheadleftarrow}[2][]{%
+  \ext@arrow 5097\twoheadleftarrowfill@{#1}{#2}%
+}
+\makeatother
+
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\cod}{cod}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\im}{ran}
+\DeclareMathOperator{\cam}{cam}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\men}{men}
+\DeclareMathOperator{\may}{may}
+\DeclareMathOperator{\mcm}{mcm}
+\DeclareMathOperator{\zoc}{zoc}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\coker}{coker}
+
+\graphicspath{ {./img/} }
+
+
+\begin{document}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definición}[section]
+\newtheorem{theorem}{Teorema}[section]
+\newtheorem{proposition}{Proposición}[section]
+\newtheorem{corollary}{Corolario}[theorem]
+\newtheorem{lemma}[theorem]{Lema}
+\newtheorem{remark}{Observación}[section]
+\newtheorem*{notation}{Notación}
+\newtheorem{example}{Ejemplo}[section]
+\newtheorem{exercise}{Juego}[section]
+\newtheorem{axiom}{Axioma}
+
+%%%%%%% DEFINITIONS %%%%%%%%%
+\newcommand{\bb}[1]{\mathbb{#1}}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\seq}[1]{\{#1\}_{n\in\bb{N}}}
+\newcommand{\picopar}[1]{\langle #1 \rangle}
+\newcommand{\card}[1]{\vert #1 \vert}
+\newcommand{\RestrictTo}[1]{\restriction_{#1}}
+\newcommand{\norm}[1]{\left\lVert{#1}\right\rVert}
+\newcommand{\terminal}{\mathbf{1}}
+\newcommand{\initial}{\mathbf{0}}
+
+
+\title{Apuntes de Conjuntos 1 con Bryan Castro y Luis Turcio}
+\author{Nicky García Fierros}
+
+\maketitle
+\tableofcontents
+
+\section{Clásico}
+
+\begin{axiom}[Axioma de existencia]
+    Existe un conjunto sin elementos.
+\end{axiom}
+
+\begin{axiom}[Axioma de extencionalidad]
+    Dos conjuntos son iguales si tienen los mismos elementos.
+\end{axiom}
+
+\begin{proposition}
+    Existe un único conjunto sin elementos.
+\end{proposition}
+
+\begin{axiom}[Axioma del par]
+    Dados $a,b$ conjuntos, existe un conjunto que tiene por elementos exclusivamente a $a$ y $b$.
+\end{axiom}
+
+\begin{proposition}
+    Sean $a,b$ conjuntos. Existe un único conjunto que tiene por elementos exclusivamente a $a$ y $b$.
+\end{proposition}
+
+\begin{proposition}
+    Para todo conjunto $x$ existe un único conjunto que tiene por elementos a $x$ y solamente a $x$.
+\end{proposition}
+
+\begin{definition}
+    Dados $a,b$ conjuntos, decimos que \textbf{$a$ está contenido en $b$} o equivalentemente que $a$ es subconjunto de $b$ si y solo si todo elemento de $a$ es elemento de $b$. Denotamos a este hecho por $a \subseteq b$.
+\end{definition}
+
+\begin{proposition}
+    Sean $a,b,c$ conjuntos. Enonces
+    \begin{itemize}
+        \item $a \subseteq a$
+        \item $a \subseteq b$ y $b \subseteq c$ implica que $a \subseteq c$.
+        \item $a \subseteq b$ y $b \subseteq a$ implica que $a = b$.
+        \item Si $x$ es conjunto sin elementos, entonces $x \subseteq a$.
+    \end{itemize}
+\end{proposition}
+
+\begin{proposition}
+    Si $x$ y $y$ son conjuntos sin elementos, entonces $x = y$.
+\end{proposition}
+
+\begin{axiom}[Axioma del conjunto potencia]
+    Dado cualquier conjunto $a$, existe un conjunto que tiene por elementos exclusivamente a los subconjuntos de $a$.
+\end{axiom}
+
+\begin{proposition}
+    Sean $a,b,c$ conjuntos.
+    \begin{itemize}
+        \item Si $a \subseteq b$, entonces $\mathcal{P}(a) \subseteq \mathcal{P}(b)$ y $\bigcup a \subseteq \bigcup b$.
+        \item Si $b \in a$, entonces $b \subseteq \bigcup a$
+        \item Si para todo $z \in a$ se tiene que $z \subseteq c$, entonces $\bigcup a \subseteq c$
+        \item $\mathcal{P}(a) \cup \mathcal{P}(b) \subseteq \mathcal{P}(a \cup b)$.
+    \end{itemize}
+\end{proposition}
+
+\begin{axiom}
+    Todo conjunto es regular. Esto es,
+    \[
+        \forall x_1 ( \exists x_2 . ((x_2 \in x_1 \wedge x_1 \neq \varnothing) \implies \exists x_3. (x_3 \in x_1 \wedge \not\exists x_4. x_4 \in x_1 \wedge x_4 \in x_3)))    
+    \]
+\end{axiom}
+
+\begin{definition}
+    Sea $P(x)$ una propiedad. Diremos que $P(x)$ define un conjunto si existe un conjunto $A$ tal que $\forall z \in A$ si y solo si $P(z)$ es cierto.
+\end{definition}
+
+\begin{proposition}
+    No toda propiedad define un conjunto.
+\end{proposition}
+
+\begin{proposition}
+    Todo conjunto queda determinado por una propiedad.
+\end{proposition}
+
+\begin{axiom}[Esquema axioma de comprensión]
+    Sea $\varphi(x_0, x_1, \dots, x_n)$ una fórmula de la teoría de conjuntos. Lo siguiente es un axioma:
+    \[
+        \forall y.\ \forall x_1.\ \forall x_2 \dots \forall x_n\ \exists w. \forall x_0 (x_0 \in w \iff x_0 \in y \wedge \varphi(x_0, x_1, \dots, x_n))  
+    \]
+\end{axiom}
+
+\begin{definition}
+    Si $P(x)$ es una propiedad, y $A$ es un conjunto, entonces al único conjunto que satisface \[z \in w \iff P(z) \wedge z \in A\] lo denotamos por \[\{z \in A: P(z)\}\]
+\end{definition}
+
+\begin{definition}
+    Si $P(x)$ es una propiedad, diremos que la clase asociada es $\picopar{x. P(x)}$. Si $P$ no define un conjunto, diremos que la clase asociada es una \textbf{clase propia}.
+\end{definition}
+
+\begin{proposition}[Criterio para identificación de clases]
+    La clase $\picopar{x.P(x)}$ es un conjunto si y solo si existe un conjunto $A$ tal que para todo $z$, \[P(z) \implies z \in A\]
+\end{proposition}
+
+\begin{proposition}
+    $V := \picopar{x : x = x}$ no es conjunto.
+\end{proposition}
+
+\begin{definition}
+    Sean $a,b$ conuntos. Definimos al par ordenado de $a$ y $b$ como
+    \[
+        (a,b) := \{\{a\},\{a,b\}\}    
+    \]
+\end{definition}
+
+\begin{proposition}
+    Dados $a,b,x,y$ conjuntos, \[
+    (a,b) = (x,y) \iff a = x, b = y    
+    \]
+\end{proposition}
+
+\begin{definition}
+    Al conjunto
+    \[
+    \{(a,b) : a \in A, b \in B\} \subseteq \mathcal{P}(\mathcal{P}(A \cup B))    
+    \]
+
+    lo llamamos el producto cartesiano de $A$ con $B$ y lo denotamos por $A \times B$.
+\end{definition}
+
+\todo{Me quedé en 6 de sep}
+
+\section{Conjuntos abstractos}
+
+\begin{definition}
+    Una categoría es una estructura que tiene una colección de objetos y una colección de flechas. Cada flecha tiene dos objetos asociados denominados dominio y codominio. A cada objeto le corresponde una flecha identidad. Además, existe una noción de composición entre las flechas tal que:
+    \begin{itemize}
+        \item Es asociativa
+        \item Se comporta como una función.
+    \end{itemize}
+\end{definition}
+
+\begin{definition}
+    La categoría $\cat{Set}$ es la categoría cuyos objetos son todos los conjuntos, y cuyas flechas son las funciones. La noción de composición es la composición de funciones.
+\end{definition}
+
+\begin{definition}
+    Dado $(P, \leq)$ un orden parcial, la categoría $\cat{P}$ es aquella cuyos objetos son los elementos en $P$, y cuyas flechas son tales que
+    \[
+        A \leq B \iff A \to B \in \cat{P}^{\downarrow}(A, B)    
+    \]
+\end{definition}
+
+\begin{axiom}
+    $\cat{S}$ es la categoría de conjuntos abstractos.
+\end{axiom}
+
+\begin{definition}
+    Sea $\cat{C}$ una categoría. Un \textbf{objeto terminal de $\cat{C}$}, denotado por $\terminal$, es un objeto de $\cat{C}$ tal que para cualquier otro objeto $A \in \cat{C}$ existe una única flecha \[A \xrightarrow{!A} \terminal \in \cat{C}^{\downarrow}\]
+\end{definition}
+
+\begin{proposition}
+    Si $\cat{C}$ tiene objeto inicial, este es único salvo isomorfismo.
+\end{proposition}
+
+\begin{axiom}
+    $\cat{S}$ tiene objeto terminal.
+\end{axiom}
+
+\begin{definition}
+    Un objeto inicial $\initial$ satisface que para cualquier objeto $A$ existe una única flecha \[\initial \xrightarrow{!A} A\]
+\end{definition}
+
+\begin{proposition}
+    En $\cat{Set}$, $\varnothing$ es un objeto inicial.
+\end{proposition}
+
+\begin{proposition}
+    Sea $(P, \leq)$ un preorden y $\cat{P}$ la categoría inducida por este. Un objeto terminal en $\cat{P}$ es el mínimo.
+\end{proposition}
+
+\begin{axiom}
+    $\cat{S}$ tiene objeto inicial.
+\end{axiom}
+
+\begin{definition}
+    Si $\cat{C}$ es una categoría con objeto terminal $\terminal$, decimos que \[\terminal\xrightarrow{a} A\] es un \textbf{elemento global}.
+\end{definition}
+
+\begin{definition}
+    Si $\cat{C}$ es una categoría, y $T \in \cat{C}$, entonces decimos que \[T \xrightarrow{x} A\] es un \textbf{elemento generalizado}.
+\end{definition}
+
+\begin{axiom}
+    En $\cat{S}$, $\initial \not\simeq \terminal$.
+\end{axiom}
+
+\begin{proposition}
+    En $\cat{S}$, si $\initial$ es inicial entonces no tiene elementos globales.
+\end{proposition}
+
+\begin{definition}
+    Sean $f, g: A \to B$ en $\cat{S}$. Un objeto $T \in \cat{S}$ es un \textbf{separador} si
+        \[\begin{tikzcd}
+            T & A & B
+            \arrow["x", from=1-1, to=1-2]
+            \arrow["f", shift left=1, from=1-2, to=1-3]
+            \arrow["g"', shift right=1, from=1-2, to=1-3]
+        \end{tikzcd}\]
+    conmuta para toda $x:T \to A$, entonces $f = g$.
+\end{definition}
+
+\begin{axiom}
+    $\terminal$ es separador en $\cat{S}$. Esto es, si
+    \[\begin{tikzcd}
+        \terminal & A & B
+        \arrow["a", from=1-1, to=1-2]
+        \arrow["f", shift left=1, from=1-2, to=1-3]
+        \arrow["g"', shift right=1, from=1-2, to=1-3]
+    \end{tikzcd}\]
+
+    Conmuta para toda $1 \xrightarrow{a} A$, entonces $f = g$.
+\end{axiom}
+
+\begin{definition}
+    Sea $A \xrightarrow{f} B$. Si para toda $b \in B$ existe $a \in A$ tal que $fa = b$, entonces decimos que $f$ es \textbf{suprayectiva}, es decir, $f$ es supra si el siguiente diagrama conmuta: 
+    \[\begin{tikzcd}
+        {\mathbf{1}} \\
+        A & B
+        \arrow["f"', from=2-1, to=2-2]
+        \arrow["{\forall b}", from=1-1, to=2-2]
+        \arrow["{\exists a}"', dashed, from=1-1, to=2-1]
+    \end{tikzcd}\]
+\end{definition}
+
+\begin{definition}
+    Decimos que $A \xrightarrow{f} B$ es \textbf{inyectiva} si $\forall a \in A \exists! b \in B. fa = b$, es decir, $f$ es \textbf{inyectiva} si el hecho de que el siguiente diagrama conmuta
+    \[\begin{tikzcd}
+        {\mathbf{1}} & A & B
+        \arrow["f"', from=1-2, to=1-3]
+        \arrow["{a_1}", shift left=1, from=1-1, to=1-2]
+        \arrow["{a_2}"', shift right=1, from=1-1, to=1-2]
+    \end{tikzcd}\]
+    implica que $a_1 = a_2$.
+\end{definition}
+
+\begin{proposition}
+    $A \xrightarrow{f} B$ es inyectiva si y solo si para toda $\terminal \xrightarrow{b} B$ existe una única $\terminal \xrightarrow{!a} A$ tal que el siguiente diagrama conmuta:
+
+    \[\begin{tikzcd}
+        {\mathbf{1}} \\
+        A & B
+        \arrow["{\forall b}", from=1-1, to=2-2]
+        \arrow["{!a}"', dashed, from=1-1, to=2-1]
+        \arrow["f"', from=2-1, to=2-2]
+    \end{tikzcd}\]
+
+\end{proposition}
+
+\begin{definition}
+    Decimos que $A \xrightarrow{f} B$ es \textbf{mono} si el hecho de que
+    \[\begin{tikzcd}
+        T & A & B
+        \arrow["f"', from=1-2, to=1-3]
+        \arrow["x", shift left=1, from=1-1, to=1-2]
+        \arrow["y"', shift right=1, from=1-1, to=1-2]
+    \end{tikzcd}\]
+
+    conmute implica que $x = y$. Lo denotamos por $f:A \rightarrowtail B$
+\end{definition}
+
+\begin{proposition}
+    Si $f$ es inyectiva entonces es mono.
+\end{proposition}
+
+\begin{definition}
+    Decimos que $f:A \to B$ es \textbf{epi} si para cualesquiera dos $\begin{tikzcd}
+        B & T
+        \arrow["b_1", shift left=1, from=1-1, to=1-2]
+        \arrow["b_2"', shift right=1, from=1-1, to=1-2]
+    \end{tikzcd}$, si 
+    \[\begin{tikzcd}
+        A & B & T
+        \arrow["x", shift left=1, from=1-2, to=1-3]
+        \arrow["y"', shift right=1, from=1-2, to=1-3]
+        \arrow["f", from=1-1, to=1-2]
+    \end{tikzcd}\] conmuta, entonces $x = y$. Lo denotamos por $f: A \twoheadrightarrow B$.
+\end{definition}
+
+\begin{proposition}
+    $f$ es suprayectiva si y solo si $f$ es epi.
+\end{proposition}
+
+\begin{definition}
+    Dada $f:A \to B$, una \textbf{inversa derecha} es una flecha $g:B \to A$ tal que $fg = \Id_B$.
+    Es decir, el siguiente diagrama conmuta:
+    \[\begin{tikzcd}
+        B & A & B
+        \arrow["g"', from=1-1, to=1-2]
+        \arrow["f"', from=1-2, to=1-3]
+        \arrow["{\mathrm{Id}_B}", curve={height=-12pt}, from=1-1, to=1-3]
+    \end{tikzcd}\]
+\end{definition}
+
+\begin{definition}
+    Dada $f:A \to B$, una inversa izquierda es una flecha $h:B \to A$ tal que $hf = \Id_A$, es decir, el siguiente diagrama conmuta:
+
+    \[\begin{tikzcd}
+        A & B & A
+        \arrow["f"', from=1-1, to=1-2]
+        \arrow["g"', from=1-2, to=1-3]
+        \arrow["{\mathrm{Id}_A}", curve={height=-12pt}, from=1-1, to=1-3]
+    \end{tikzcd}\]
+\end{definition}
+
+\begin{proposition}
+    Si $f$ tiene inversa izquierda, entonces es mono.
+\end{proposition}
+
+\begin{proposition}
+    Si $f$ tiene inversa derecha, entonces es epi.
+\end{proposition}
+
+\begin{definition}
+    Si $rs = \Id$, entonces decimos que $s$ es una sección y $r$ es una retracción.
+\end{definition}
+
+\begin{axiom}
+    Todo epi tiene una sección o equivalentemente tiene inversa derecha.
+    \[\begin{tikzcd}
+        A & B & A
+        \arrow["e"', from=1-1, to=1-2]
+        \arrow["s"', from=1-2, to=1-3]
+        \arrow["{\mathrm{Id}_A}"', curve={height=12pt}, from=1-3, to=1-1]
+    \end{tikzcd}\]
+\end{axiom}
+
+\begin{remark}
+    Este último axioma es equivalente al axioma de elección.
+\end{remark}
+
+\begin{definition}
+    Un producto de $A$ y $B$ en una categoría $\cat{C}$ es un objeto denotado por $A\times B$ junto con flechas $\pi_A: A\times B \to A$ y $\pi_B: A\times B \to B$ tales que, si $C$ es otro objeto con flechas $f:C \to A$ y $g: C \to B$, entonces existe una única flecha $h:C \to A\times B$ tal que hace conmutar el diagrama.
+
+    \[\begin{tikzcd}
+        A && {A\times B} && B \\
+        \\
+        && C
+        \arrow["{\pi_A}"', from=1-3, to=1-1]
+        \arrow["{\pi_B}", from=1-3, to=1-5]
+        \arrow["g"', from=3-3, to=1-5]
+        \arrow["f", from=3-3, to=1-1]
+        \arrow["{\exists!h}", dashed, from=3-3, to=1-3]
+    \end{tikzcd}\]
+\end{definition}
+
+\begin{example}
+    Sea $(P, \leq)$ un COPO. Entonces en la categoría inducida $\cat{P}$ el producto de dos objetos es el ínfimo de estos.
+\end{example}
+
+\begin{definition}
+    Un coproducto de $A$ y $B$ en $\cat{C}$ es un objeto junto con flechas $\iota_A: A \to A+B$ y $\iota_B: B \to A + B$ tal que para cualquier otro objeto $C$ y flechas $A \to C$ y $B \to C$ existe una única flecha $h:A + B \to C$ tal que el diagrama conmuta.
+
+    \[\begin{tikzcd}
+        A && {A+B} && B \\
+        \\
+        && C
+        \arrow["{\iota_A}", from=1-1, to=1-3]
+        \arrow["{\iota_B}"', from=1-5, to=1-3]
+        \arrow["g", from=1-5, to=3-3]
+        \arrow["f"', from=1-1, to=3-3]
+        \arrow["{\exists!h}"', dashed, from=1-3, to=3-3]
+    \end{tikzcd}\]
+\end{definition}
+
+\begin{example}
+    En $\cat{Set}$ el coproducto es la unión disjunta.
+\end{example}
+
+\begin{example}
+    Si $(P, \leq)$ es un COPO, entonces en la categoría inducida $\cat{P}$ el coproducto de dos objetos es su supremo.
+\end{example}
+
+\begin{definition}
+    Sean $A \in \cat{S}$, $i:S \rightarrowtail A$ mono y $x:T \to A$ flechas en $\cat{S}$. Diremos que $\mathbf{x \in_A i}$ si existe $h:T \to S$ tal que
+    \[\begin{tikzcd}
+        S & A \\
+        & T
+        \arrow["{\exists h}"', dashed, from=1-1, to=2-2]
+        \arrow["x"', from=2-2, to=1-2]
+        \arrow["i", tail, from=1-1, to=1-2]
+    \end{tikzcd}\]
+\end{definition}
+
+\begin{definition}
+    Sean $i:S \rightarrowtail A$ y $j:T \rightarrow A$ monos. Decimos que $\mathbf{i \subseteq_A j}$ si existe $h:S\to T$ tal que el siguiente diagrama conmuta
+    \[\begin{tikzcd}
+        S & A \\
+        & T
+        \arrow["h"', dashed, from=1-1, to=2-2]
+        \arrow["j"', tail, from=2-2, to=1-2]
+        \arrow["i", tail, from=1-1, to=1-2]
+    \end{tikzcd}\]
+\end{definition}
+
+\begin{remark}
+    La diferencia entre la pertenencia y la contención radica en que para la contención ambas flechas deben ser mono, mientras que para la pertenencia basta una.
+\end{remark}
+
+\begin{proposition}
+    Si $x \in_A i$, entonces la flecha que hace conmutar el diagrama es única.
+\end{proposition}
+
+\begin{proposition}
+    Si $x \subseteq_A i$, entonces la flecha que hace conmutar el diagrama es única. Además, dicha flecha es mono.
+\end{proposition}
+
+\begin{lemma}
+    Si $gf$ es mono, entonces $f$ es mono.
+\end{lemma}
+
+\begin{lemma}
+    Si $i:S \rightarrowtail A$ entonces $i \in_A i$.
+\end{lemma}
+
+\begin{lemma}
+    Sean $i: S \rightarrowtail A$ y $j:T\rightarrowtail A$. Si $i \in_A j$ entonces $i \subseteq_A j$
+\end{lemma}
+
+\begin{lemma}
+    Sean $i: S \rightarrowtail A$ y $j:T\rightarrowtail A$. Si $i \subseteq_A j$ entonces $i \in_A j$.
+\end{lemma}
+
+\begin{definition}
+    Un \textbf{producto fibrado} o pullback de $f: A \to C$ y $g: B \to C$ es un objeto y flechas $P_A: P \to A$ y $P_B : P \to B$ tal que $fP_A = gP_B$ y si $h_1:X \to A$ y $h_2:X \to B$ son tales que $fh_1 = gh_2$, entonces existe una única $h:X \to P$ tal que $P_Ah = h_1$ y $P_B h = h_2$.
+
+    \[\begin{tikzcd}
+        X \\
+        & P & B \\
+        & A & C
+        \arrow["h"', dashed, from=1-1, to=2-2]
+        \arrow["{h_2}", curve={height=-12pt}, from=1-1, to=2-3]
+        \arrow["{h_1}"', curve={height=12pt}, from=1-1, to=3-2]
+        \arrow["{P_A}"', from=2-2, to=3-2]
+        \arrow["g", from=2-3, to=3-3]
+        \arrow["{P_B}", from=2-2, to=2-3]
+        \arrow["f"', from=3-2, to=3-3]
+    \end{tikzcd}\]
+
+    Denotamos este hecho por una pequeña marca en el diagrama:
+    \[\begin{tikzcd}
+        P & B \\
+        A & C
+        \arrow["{P_A}"', from=1-1, to=2-1]
+        \arrow["g", from=1-2, to=2-2]
+        \arrow["{P_B}", from=1-1, to=1-2]
+        \arrow["f"', from=2-1, to=2-2]
+        \arrow["\lrcorner"{anchor=center, pos=0.125}, draw=none, from=1-1, to=2-2]
+    \end{tikzcd}\] y se lee como el producto fibrado de $g$ a lo largo de $f$.
+\end{definition}
+
+\begin{proposition}
+    Si \[\begin{tikzcd}
+        P & B \\
+        A & C
+        \arrow["{P_A}"', from=1-1, to=2-1]
+        \arrow["g", from=1-2, to=2-2]
+        \arrow["{P_B}", from=1-1, to=1-2]
+        \arrow["f"', from=2-1, to=2-2]
+        \arrow["\lrcorner"{anchor=center, pos=0.125}, draw=none, from=1-1, to=2-2]
+    \end{tikzcd}\] y $g$ es mono, entonces $P_A$ es mono.
+\end{proposition}
+
+\section{Pregavillas}
+\subsection{Definiciones preliminares}
+
+\begin{definition}
+    Sean $\cat{C}, \cat{D}$ categorías. Un funtor (covariante) $F: \cat{C} \to \cat{D}$ consta de dos "funciones"
+    \begin{align*}
+        F_O:\mathrm{Obj}(\cat{C}) &\to \mathrm{Obj}(\cat{D})\\
+        F^\downarrow:\mathrm{Arr}(\cat{C}) &\to \mathrm{Arr}(\cat{D})
+    \end{align*}
+
+    tales que $F\Id_A = \Id_{FA}$ y 
+    \[\begin{tikzcd}
+        {\mathbf{C}} & {\mathbf{D}} \\
+        A & FA \\
+        B & FB \\
+        C & FC
+        \arrow["F", from=1-1, to=1-2]
+        \arrow["Ff", from=2-2, to=3-2]
+        \arrow["Fg", from=3-2, to=4-2]
+        \arrow["f", from=2-1, to=3-1]
+        \arrow["g", from=3-1, to=4-1]
+        \arrow[maps to, from=3-1, to=3-2]
+        \arrow[maps to, from=2-1, to=2-2]
+        \arrow[maps to, from=4-1, to=4-2]
+        \arrow["gf", curve={height=18pt}, from=2-1, to=4-1]
+        \arrow["FgFf", curve={height=-18pt}, from=2-2, to=4-2]
+    \end{tikzcd}\]
+\end{definition}
+
+\begin{definition}
+    Dada $\cat{C}$ definimos la categoría opuesta $\cat{C}^{\mathrm{op}}$:
+    \begin{itemize}
+        \item $\mathrm{Obj}(\cat{C}^{\mathrm{op}}) = \mathrm{Obj}(\cat{C})$
+        \item $A \to B \in \mathrm{Ar}(\cat{C}^{\mathrm{op}}) \iff B \to A \in \mathrm{Ar}(\cat{C})$.
+    \end{itemize}
+\end{definition}
+
+\begin{remark}
+    Un funtor contravariante $F: \cat{C} \to \cat{D}$ es lo mismo que un funtor covariante $F: \cat{C}^{\mathrm{op}} \to \cat{D}$, que es lo mismo que un funtor $F:\cat{C} \to \cat{D}^{\mathrm{op}}$.
+\end{remark}
+
+\begin{definition}
+    Sean $F,G: \cat{C} \to \cat{D}$ funtores. Una transformación natural $\eta: F \to G$ es una familia de flechas en $\cat{D}$, una por cada $A \in \mathrm{Obj}(\cat{C})$ \[
+    \eta = \{\eta_A:FA \to GA \ \vert\ A \in \mathrm{Obj}(\cat{C})\}
+    \]
+    tal que si $A \xrightarrow{f} B \in \mathrm{Ar}(\cat{C})$, entonces
+    \[\begin{tikzcd}
+        FA & FB \\
+        GA & GB
+        \arrow["Ff", from=1-1, to=1-2]
+        \arrow["Gf"', from=2-1, to=2-2]
+        \arrow["{\eta_A}"', from=1-1, to=2-1]
+        \arrow["{\eta_B}", from=1-2, to=2-2]
+    \end{tikzcd}\]
+    conmuta.
+
+    Si $\eta:F \to G$ y $\sigma:G \to H$ son naturales, entonces hay una composición $\sigma\eta:F \to H$ dada por $(\sigma\eta)_A = \sigma_A\eta_A$ e $\Id_F:F \to F$ dada por $(\Id_F)_A = FA \xrightarrow{\Id_{FA}}FA$ de modo que el siguiente diagrama conmuta:
+
+    \[\begin{tikzcd}
+        FA & GA & HA \\
+        FB & GB & HB
+        \arrow["Hf", from=1-3, to=2-3]
+        \arrow["Gf"{description}, from=1-2, to=2-2]
+        \arrow["Ff"', from=1-1, to=2-1]
+        \arrow["{\eta_A}", from=1-1, to=1-2]
+        \arrow["{\eta_B}"', from=2-1, to=2-2]
+        \arrow["{\sigma_A}", from=1-2, to=1-3]
+        \arrow["{\sigma_B}"', from=2-2, to=2-3]
+    \end{tikzcd}\]
+\end{definition}
+
+\begin{definition}
+    Sea $\cat{Set}^{\cat{C}^{\mathrm{op}}}$ la categoría de funtores contravariantes de $\cat{C}$ en $\cat{Set}$.
+    Un $F:\cat{C}^{\mathrm{op}} \to \cat{Set} \in \cat{Set}^{\cat{C}^{\mathrm{op}}}$ se llama pregavilla y denominamos a $\cat{Set}^{\cat{C}^{\mathrm{op}}}$ por categoría de pregavillas.
+\end{definition}
+
+\begin{example}
+    Sea $M = (M, e, +)$ un monoide.
+    Definimos la siguiente categoría $\cat{M}$:
+    \begin{itemize}
+        \item $\mathrm{Obj}(\cat{M}) = \star$
+        \item $\mathrm{Ar}(\cat{M}) = M$.
+    \end{itemize}
+
+    Si $F \in \cat{Set}^{\cat{M}}$ entonces:
+    \begin{itemize}
+        \item $F(\star) = X$
+        \item $F(\star \xrightarrow{m} \star) = X \xrightarrow{\alpha_m} X$
+    \end{itemize}
+
+    Además debe satisfacer que $F(\star \xrightarrow{e}\star) = X \xrightarrow{\Id_X} X$ o bien $\alpha_e = \Id_X$.
+    Más aún, debe cumplir que \[F(\star \xrightarrow{m} \star \xrightarrow{n} \star) = F(\star \xrightarrow{n} \star)F(\star \xrightarrow{m} \star)\]
+    lo cual dicho de otra forma es que $\alpha_{nm} = \alpha_n\alpha_m$.
+
+    Por lo tanto, una pregavilla $F \in \cat{Set}^{\cat{M}}$ es un conjunto con una familia de funciones $\{X \xrightarrow{\alpha_m} X\ \vert \ m \in M\}$ tal que satisfacen:
+    \begin{itemize}
+        \item $\alpha_e = \Id_X$
+        \item $\alpha_{nm} = \alpha_n\alpha_m$.
+    \end{itemize}
+
+    Además, la familia de funciones se puede intercambiar por una función
+    \begin{align*}
+        M \times X &\xrightarrow{\alpha} X\\
+        (m,x) &\mapsto \alpha_m(x)
+    \end{align*}
+
+    y lo denotamos por $\alpha_m(x) = m\cdot x$ y satisface:
+    \begin{itemize}
+        \item $\alpha(e,x) = e\cdot x = x$
+        \item $\alpha(nm, x) = \alpha_{nm}(x) = \alpha_n\alpha_m(x) = n\cdot (m \cdot x)$
+    \end{itemize}
+
+    Es decir, $\alpha$ es una acción. Por lo tanto, $\cat{Set}^{\cat{M}}$ es la categoría de acciones.
+
+    Finalmente, obsérvese que si $F(\star) = M$, entonces regresamos a $M$ misma.
+\end{example}
+
+\end{document}

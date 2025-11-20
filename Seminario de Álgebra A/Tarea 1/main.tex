@@ -1,0 +1,706 @@
+\documentclass{article}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumerate}
+\usepackage{amsmath}
+\usepackage{calrsfs}
+\usepackage{mathrsfs}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tikz-cd}
+\usepackage{mathtools}
+\usepackage{quiver}
+
+\title{Tarea 01}
+\author{Teoría de Categorías}
+
+\newenvironment{exercise}[1]{\medskip\noindent\itshape\textbf{Ejercicio} $\mathbf{#1}$}{\par\medskip}
+
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\1}{\mathbb{1}}
+
+\begin{document}
+
+\maketitle
+
+\begin{exercise}{3}
+Sea $\{G_i\}_{i \in I}$ una familia de subgrupos de un grupo abeliano $G$. Describe la unión categórica $\bigcup\limits_{i\in I} G_i$ en la
+categoría \textbf{Ab}.
+\end{exercise}
+\noindent\textsc{Prueba}. Afirmamos que la unión categórica en \textbf{Ab} es el grupo generado por la unión de los $G_i$.
+
+Denotemos por $\cup G_i$ a $\langle \bigcup\limits_{i\in I} G_i \rangle$ el
+subgrupo generado por $\bigcup\limits_{i\in I} G_i$. Notemos que $\bigcup G_i$ es un subgrupo de $G$. Así, existe $\iota_U: \bigcup G_i \hookrightarrow G$ el morfismo inclusión. Luego, como $G_i \leqslant G\ \forall i \in I$ entonces existe una familia $\{\iota_i:G_i \hookrightarrow G\}_{i\in I}$ de monomorfismos que son inclusiones. Además, nótese que $G_i \subseteq \bigcup G_i$, y $G_i$ es cerrada bajo la operación en $G$ por ser subgrupo, la cual es la misma operación que en $\bigcup G_i$, pues $\bigcup G_i \leqslant G$. Así, $G_i \leqslant \bigcup G_i\ \forall i \in I$.
+Por lo tanto, existe $\{\iota_{U_i}:G_i \hookrightarrow \bigcup G_i\}_{i \in I}$ familia de monomorfismos que son inclusiones.
+De esta forma, se tiene que para toda $i \in I$ el siguiente diagrama conmuta:
+
+\begin{equation}
+    \label{diag:union1}
+    \begin{tikzcd}
+	{G_i} && G \\
+	\\
+	{\bigcup G_i}
+	\arrow["{\iota_U}"', hook, from=3-1, to=1-3]
+	\arrow["{\exists!\iota_{U_i}}"', dashed, hook, from=1-1, to=3-1]
+	\arrow["{\forall\iota_i}", hook, from=1-1, to=1-3]
+\end{tikzcd}
+\end{equation}
+
+Luego, el morfismo inclusión es único pues si existe $\mu_i:G_i \hookrightarrow UG_i$ tal que hace conmutar al mismo diagrama entonces $\iota_U \mu_i = \iota_U\iota_i$ y por ser $\iota_U$ monomorfismo entonces se tiene que $\mu_i = \iota_{U_i}$.
+
+Por consiguiente $U_i \leq u$ para toda $i \in I$.
+
+Ahora, supongamos que existe $f:G \to H$ y cada $u_i: G_i \to G$ es llevado a algún sub-objeto $\mu : H' \to H$ por $f$; es decir, el siguiente
+diagrama conmuta:
+
+\[\begin{tikzcd}
+	G && H \\
+	\\
+	{G_i} && {H'}
+	\arrow["{\forall\iota_i}", hook', from=3-1, to=1-1]
+	\arrow["{\exists!\hat{f}_i}"', dashed, from=3-1, to=3-3]
+	\arrow["f", from=1-1, to=1-3]
+	\arrow["\mu"', hook', from=3-3, to=1-3]
+\end{tikzcd}\]
+
+Veamos que también $\iota_U:\cup G_i \to G$ es llevado a $\mu:H' \to H$. 
+
+En virtud del diagrama (\ref{diag:union1}) tenemos el siguiente diagrama conmutativo:
+
+\[\begin{tikzcd}
+	G && H \\
+	& {\bigcup G_i} \\
+	{G_i} && {H'}
+	\arrow["{\forall\iota_i}", hook', from=3-1, to=1-1]
+	\arrow["{\iota_{U_i}}"', hook', from=3-1, to=2-2]
+	\arrow["{\exists!\hat{f}_i}"', dashed, from=3-1, to=3-3]
+	\arrow["f", from=1-1, to=1-3]
+	\arrow["\mu"', hook', from=3-3, to=1-3]
+	\arrow["{\iota_U}"', from=2-2, to=1-1]
+\end{tikzcd}\]
+
+Obsérvese que para toda $x \in \bigcup G$, existe $\Gamma \subseteq I$ finito tal que $x = g_1 \cdots g_k$ con $g_i \in G_i\ \forall i \in \Gamma$.
+
+Definimos la función
+\begin{align*}
+    \hat{f}:\bigcup G &\to H'\\
+    x = g_1\cdots g_k &\mapsto \hat{f}_{1}(g_1)\cdots\hat{f}_{k}(g_k)
+\end{align*}
+
+Nótese que por definición $\hat{f}$ es morfismo.
+
+Además:
+
+\begin{center}
+    \begin{tikzpicture}[baseline= (a).base]
+    \node[scale=0.75] (a) at (0,0){
+        \begin{tikzcd}
+            G &&& H \\
+            & {\iota_U(g_1\cdots g_k) = g_1\cdots g_k} &&& {f(g_{1}\cdots g_{k})=f(g_1)\cdots f(g_{k})} \\
+            &&&& {\mu(\hat{f}_1(g_1)\cdots\hat{f}_k(g_k))} \\
+            \\
+            {\bigcup G_i} &&& {H'} \\
+            & {g_1\cdots g_k} &&& {\hat{f}_1(g_1)\cdots\hat{f}_k(g_k)}
+            \arrow["f", from=1-1, to=1-4]
+            \arrow["\mu"', hook', from=5-4, to=1-4]
+            \arrow["{\iota_U}", hook', from=5-1, to=1-1]
+            \arrow["{\hat{f}}"', dashed, from=5-1, to=5-4]
+            \arrow[maps to, from=6-2, to=6-5]
+            \arrow[maps to, from=6-5, to=3-5]
+            \arrow[maps to, from=2-2, to=2-5]
+            \arrow[maps to, from=6-2, to=2-2]
+        \end{tikzcd}
+    };
+\end{tikzpicture}
+\end{center}
+
+Como $\mu\hat{f}_i = f\iota_i = f\iota_U\iota_{U_i}$ y por ser $\iota_{U_i}$ inclusión entonces para toda $g_i \in G_i$ se tiene que $\iota_{U_i}(g_i) = g_i$ entonces $\mu\hat{f}_i(g_i) = f\iota_U(g_i)$ para toda $g_i \in G_i$. Por consiguiente $f\iota_U(g_1\cdots g_k) = \mu\hat{f}(g_1\cdots g_k)$.
+
+Por lo tanto, el siguiente diagrama conmuta
+\[\begin{tikzcd}
+	G && H \\
+	\\
+	{\bigcup G_i} && {H'}
+	\arrow["{\iota_U}", hook, from=3-1, to=1-1]
+	\arrow["{\hat{f}}"', from=3-1, to=3-3]
+	\arrow["\mu"', hook, from=3-3, to=1-3]
+	\arrow["f", from=1-1, to=1-3]
+\end{tikzcd}\]
+
+Luego, supongamos que existe otra $\tilde{f}:\bigcup G_i \to H'$ tal que hace conmutar al diagrama. Entonces $\mu \hat{f} = \mu \tilde{f}$, pero como $\mu$ es mono por ser subobjeto de $H$ entonces $\hat{f} = \tilde{f}$.
+
+Por lo tanto, $\iota_U$ es llevado a $\mu$ por $f$ y de esta forma hemos probado que el generado por la unión de los $G_i$ es la unión categórica en $\mathbf{Ab}. \hfill \blacksquare$
+
+\begin{exercise}{6}
+    Sea $u_i : A_i \to A$ tal que $u_i = \ker(p_i)$ donde $p_i : A \to B_i$. Sea $p : A \to \prod_{i\in I}B_i$ el morfismo inducido por los $p_i$. Demuestra que $u:K \to A$ es la intersección de la familia $\{u_i\}_{i\in I}$ si y sólo si $u = \ker(p)$.    
+\end{exercise}
+\noindent\textsc{Prueba}.\newline
+
+\fbox{$\implies)$} Supongamos que $K \xrightarrow{u} A$ es la intersección de los $\{u_i\}_{i\in I}$. Entonces por definición se tienen los siguientes diagramas conmutativos para toda $i \in I$:
+
+\begin{equation}
+    \begin{tikzpicture}[baseline= (a).base]
+    \node[scale=0.85] (a) at (0,0){
+    \begin{tikzcd}
+	{a)} & K & A & {b)} & B & A & \implies & B & A \\
+	& {A_i} &&& {A_i} &&& K
+	\arrow["{u_i}"', from=2-2, to=1-3]
+	\arrow["u", from=1-2, to=1-3]
+	\arrow["{\exists v_i}"', dashed, from=1-2, to=2-2]
+	\arrow["{\forall \theta}", from=1-5, to=1-6]
+	\arrow["{\exists \eta_i}"', dashed, from=1-5, to=2-5]
+	\arrow["{u_i}"', from=2-5, to=1-6]
+	\arrow["\theta", from=1-8, to=1-9]
+	\arrow["{\exists !\eta}"', dashed, from=1-8, to=2-8]
+	\arrow["u"', from=2-8, to=1-9]
+\end{tikzcd}
+    };
+\end{tikzpicture}
+\end{equation}
+
+Veamos que $\ker(p) = u$. Primero notemos que $u_i = \ker(p_i)$ implica que $p_i u_i = 0$. Dado que $u$ es intersección de $\{u_i\}_{i\in I}$ entonces para toda $i \in I$ existe $\mu_i: K \to A_i$ tal que $u = u_i\mu_i$.
+
+De esta forma, tenemos el siguiente diagrama conmutativo:
+
+\begin{equation}
+    \label{diag:1ej6}
+    \begin{tikzcd}
+	{A_i} && A && {B_i} \\
+	& K && {\prod B_i}
+	\arrow["{u_i}", from=1-1, to=1-3]
+	\arrow["{p_i}", from=1-3, to=1-5]
+	\arrow["{\exists\mu_i}", dashed, from=2-2, to=1-1]
+	\arrow["u"', from=2-2, to=1-3]
+	\arrow["p"', from=1-3, to=2-4]
+	\arrow["{\pi_i}"', from=2-4, to=1-5]
+	\arrow["0", curve={height=-24pt}, from=1-1, to=1-5]
+\end{tikzcd}
+\end{equation}
+
+Notamos que para $i \in I$ arbitraria se tiene la siguiente cadena de implicaciones en virtud de la conmutatividad del diagrama (\ref{diag:1ej6}):
+\begin{align*}
+    p_iu_i = 0 &\implies (p_iu_i)v_i = 0v_i \\&\implies p_i(u_iv_i) = 0 \\ &\implies p_i u = 0
+\end{align*}
+Por lo tanto $\forall i \in I$ se tiene que $p_iu = 0$.
+Luego, en virtud de la propiedad universal del producto, tenemos que el siguiente diagrama conmuta.
+
+\[\begin{tikzcd}
+	& {\prod B_i} && {B_i} \\
+	{A_i} \\
+	& K
+	\arrow["{pu_i}", from=2-1, to=1-2]
+	\arrow["{\exists\mu_i}", dashed, from=3-2, to=2-1]
+	\arrow["pu"', from=3-2, to=1-2]
+	\arrow["{p_i u}"', from=3-2, to=1-4]
+	\arrow["{\pi_i}", from=1-2, to=1-4]
+\end{tikzcd}\]
+
+Además, $K \xlongrightarrow{0} \prod B_i$ hace conmutar el diagrama anterior en virtud de que $\pi 0 = 0$, por lo que entonces por la unicidad del morfismo inducido por la propiedad universal del producto se tiene que 
+\[pu = pu_i\mu_i = 0\mu_i = 0.\]
+
+De esta forma, se verifica que $u$ satisface la primer propiedad de ser $\ker(p)$. Veamos que $u$ también satisface la universalidad de la propiedad. Supongamos que \[\theta:K' \to A\] es otro morfismo tal que \[p\theta = 0.\] Entonces \[\pi p\theta = 0 = p_i \theta.\] Como por hipótesis \[\forall i \in I\ u_i = \ker(p_i)\] entonces para cada $i \in I$ existe $\alpha_i:K' \to A_i$ tal que el siguiente diagrama conmuta:
+
+\[\begin{tikzcd}
+	{K'} & A & {B_i} \\
+	{A_i}
+	\arrow["{p_i}", from=1-2, to=1-3]
+	\arrow["\theta", from=1-1, to=1-2]
+	\arrow["{u_i}"', from=2-1, to=1-2]
+	\arrow["{\alpha_i}"', dashed, from=1-1, to=2-1]
+\end{tikzcd}\]
+
+Luego, como para $\theta$ existen $\alpha_i$ tales que el diagrama anterior
+conmuta, y $u:K \to A$ es la intersección de los $u_i$, entonces por la
+propiedad universal de la intersección se tiene que existe $K' \xrightarrow{\alpha} K$ tal que el siguiente diagrama conmuta:
+
+\[\begin{tikzcd}
+	{K'} & A \\
+	K
+	\arrow["\theta", from=1-1, to=1-2]
+	\arrow["\exists!\alpha"', dashed, from=1-1, to=2-1]
+	\arrow["u"', from=2-1, to=1-2]
+\end{tikzcd}\]
+
+Así, el siguiente diagrama conmuta:
+
+\[\begin{tikzcd}
+	K && A && {\prod B_i} \\
+	\\
+	{K'} &&&& {B_i}
+	\arrow["p", from=1-3, to=1-5]
+	\arrow["{\pi_i}", from=1-5, to=3-5]
+	\arrow["{p_i}"', from=1-3, to=3-5]
+	\arrow["u", from=1-1, to=1-3]
+	\arrow["\theta"', from=3-1, to=1-3]
+	\arrow["{\exists!\alpha}", dashed, from=3-1, to=1-1]
+\end{tikzcd}\]
+
+Por lo tanto, $u$ satisface la propiedad universal del Kernel y por lo tanto
+$u = \ker(p)$ como se quería ver.
+\newline
+
+\fbox{$\impliedby)$} Ahora supongamos que $u = \ker(p)$ y veamos que entonces $u$ es intersección de los $\{u_i\}$. \newline
+
+Por hipótesis entonces se tiene el siguiente diagrama conmutativo:
+\[\begin{tikzcd}
+	K && A && {\prod B_i} \\
+	& {A_i} && {B_i}
+	\arrow["{u_i}"', from=2-2, to=1-3]
+	\arrow["{p_i}"', from=1-3, to=2-4]
+	\arrow["u", from=1-1, to=1-3]
+	\arrow["p", from=1-3, to=1-5]
+	\arrow["{\pi_i}", from=1-5, to=2-4]
+	\arrow["0", curve={height=-24pt}, from=1-1, to=1-5]
+\end{tikzcd}\]
+
+del cual se destacan las siguientes implicaciones:
+\begin{align*}
+    pu = 0 &\implies \pi(pu) = \pi 0 = 0\ \forall i \in I\\
+    &\implies p_i u = 0\ \forall i \in I
+\end{align*}
+
+Luego, como $u_i = \ker(p_i)$ para toda $i \in I$ entonces ocurre que
+existen $\mu_i: K \to A_i$ para toda $i \in I$ tales que el siguiente diagrama conmuta:
+
+\[\begin{tikzcd}
+	K & A & {B_i} \\
+	{A_i}
+	\arrow["{u_i}"', from=2-1, to=1-2]
+	\arrow["{\exists\mu_i}"', dashed, from=1-1, to=2-1]
+	\arrow["u", from=1-1, to=1-2]
+	\arrow["{p_i}", from=1-2, to=1-3]
+\end{tikzcd}\]
+
+Por lo tanto $u$ satisface la primer propiedad de la intersección. Queda ver que es universal con esta propiedad.
+
+Sea $\theta:K' \to A$ tal que existen para toda $i \in I$ morfismos $\eta_i:K' \to A$ tales que hacen conmutar el siguiente diagrama:
+\[\begin{tikzcd}
+	{K'} & A \\
+	A_i
+	\arrow["\theta", from=1-1, to=1-2]
+	\arrow["\eta_i"', dashed, from=1-1, to=2-1]
+	\arrow["u_i"', from=2-1, to=1-2]
+\end{tikzcd}\]
+
+Luego, por lo anterior se tiene que el siguiente diagrama es conmutativo:
+\[\begin{tikzcd}
+	K \\
+	\\
+	{A_i} && A && {B_i} \\
+	\\
+	{K'} &&&& {\prod B_i}
+	\arrow["{p_i}", from=3-3, to=3-5]
+	\arrow["p"', from=3-3, to=5-5]
+	\arrow["{\pi_i}"', from=5-5, to=3-5]
+	\arrow["{u_i}", from=3-1, to=3-3]
+	\arrow["\theta"', from=5-1, to=3-3]
+	\arrow["{\eta_i}"', from=3-1, to=5-1]
+	\arrow["{\mu_i}"', from=1-1, to=3-1]
+	\arrow["u", from=1-1, to=3-3]
+\end{tikzcd}\]
+
+Veamos que existe $\eta: K' \to K$ tal que $\theta = u\eta$.
+De la conmutatividad del diagrama anterior tenemos:
+\begin{align*}
+    p\theta = p(u_i\eta_i) \implies \pi_i p\theta &= \pi_i p (u_i\eta_i)\\
+    & = p_i u_i \eta_i \\
+    & = 0\eta_i \quad \dots \text{porque }u_i = \ker(p_i)\\
+    & = 0
+\end{align*}
+
+\noindent Por lo tanto $\pi_i p \theta = 0$ de esto entonces se tiene que $p_i \theta = 0$. Notemos que \[0: K' \to \prod B_i\] hace conmutar el siguiente diagrama al igual que $p\theta$:
+
+\[\begin{tikzcd}
+	{\prod B_i} & {B_i} \\
+	{K'}
+	\arrow["0"', shift right=1, from=2-1, to=1-1]
+	\arrow["{p_i\theta = 0}"', from=2-1, to=1-2]
+	\arrow["{\pi_i}", from=1-1, to=1-2]
+	\arrow["p\theta", shift left=2, dashed, from=2-1, to=1-1]
+\end{tikzcd}\]
+
+Así, por la unicidad en la propiedad universal del producto se tiene entonces que $p\theta = 0$. De esta forma, por la propiedad universal del kernel existe un único $\gamma:K' \to K$ tal que el siguiente diagrama conmuta:
+
+\[\begin{tikzcd}
+	K & A & {\prod B_i} \\
+	{K'}
+	\arrow["p", from=1-2, to=1-3]
+	\arrow["u", from=1-1, to=1-2]
+	\arrow["\theta"', from=2-1, to=1-2]
+	\arrow["{\exists!\gamma}", dashed, from=2-1, to=1-1]
+\end{tikzcd}\]
+
+Por consiguiente $u:K\to A$ satisface la propiedad universal de la intersección y por lo tanto $u$ es la intersección de los $\{u_i\}_{i\in I}$. \hfill $\blacksquare$
+
+\begin{exercise}{12}
+    Sea \textbf{Ring} la categoría de anillos conmutativos con 1 y morfismos unitarios entre ellos. Demuestra que $\{0\}$ es un objeto final en \textbf{Ring} y que $\mathbb{Z}$ es un objeto inicial en \textbf{Ring}.
+\end{exercise}
+\noindent\textsc{Prueba}.\newline\newline
+\noindent\fbox{$\{0\}$ es final en \textbf{Ring}} Sea $R \in \textbf{Ring}$. Entonces definimos la función
+
+\begin{align*}
+    \varphi: R &\to \{0\}\\
+    x &\mapsto 0
+\end{align*}
+
+Notemos que $0$ es unidad en $\{0\}$ pues para cualesquiera $x \in \{0\}.\ 0x = 0$, pero $x \in \{0\} \implies x = 0$. Así, $0x = x$. Luego, $\varphi$ es morfismo unitario porque para cualesquiera $x,y \in R$ se tiene:
+\begin{itemize}
+    \item $\varphi(x+y) = 0 = 0 + 0 = \varphi(x) + \varphi(y)$
+    \item $\varphi(xy) = 0 = 0\cdot 0 = \varphi(x)\varphi(y)$
+    \item $\varphi(1) = 0$.
+\end{itemize}
+
+Así, como $R$ fue arbitrario y $\varphi$ es morfismo, entonces $\{0\}$ es final en \textbf{Ring}. Además es único porque si $\psi: R \to \{0\}$ es otro morfismo, entonces para toda $x \in R$ se tiene que $\psi(x) = 0 = \varphi(x)$.\newline
+
+\noindent\fbox{$\mathbb{Z}$ es inicial en \textbf{Ring}} Sea $R \in \textbf{Ring}$. Definimos la función
+
+\begin{align*}
+    \mathbb{Z} &\xrightarrow{\varphi} R\\
+    n &\mapsto n \cdot 1_R
+\end{align*}
+
+\noindent Veamos que $\varphi$ es morfismo unitario. En efecto, para cualesquiera $n,m \in \mathbb{Z}$ se tiene que:
+\begin{itemize}
+    \item $\varphi(n + m) = (n + m)\cdot 1_R = n\cdot 1_R + m \cdot 1_R = \varphi(n) + \varphi(m)$
+    \item $\varphi(nm) = (nm)\cdot 1_R = (n \cdot 1_R)(m \cdot 1_R) = \varphi(n)\varphi(m)$ por las leyes de exponenciación (resultado de álgebra moderna 2).
+    \item $\varphi(1) = 1\cdot 1_R = 1_R$ y $\varphi(0) = 0\cdot 1_R = 0_R$
+\end{itemize}
+
+Así, $\varphi$ es morfismo unitario. Más aún, es único pues dado $\psi:\mathbb{Z} \to R$ morfismo unitario se tiene que \[\psi(n) = n \psi(1) = n\cdot 1_R = n \varphi(1) = \varphi(n)\] para toda $n \in \mathbb{Z}$.
+
+Por lo tanto, $\mathbb{Z}$ es inicial en \textbf{Ring}. $\hfill\blacksquare$
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%                              EJERCICIO 11
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+
+\begin{exercise}{11}
+    Sea \textbf{Ring} la categoría de anillos conmutativos con 1 y morfismos unitarios entre ellos. Sea $R$ un dominio entero y $Q = \mathrm{Frac}(R)$ su campo de fracciones. Sea $\varphi:R \to Q$ el morfismo canónico. Demuestra que $\varphi$ es un monomorfismo y un epimorfismo en la categoría \textbf{Ring} pero no es un isomorfismo.
+\end{exercise}
+\noindent\textsc{Prueba}. Por definición, el morfismo 
+\begin{align*}
+    \varphi:R &\to \mathrm{Frac}(R)\\
+    a &\mapsto [a, 1]
+\end{align*}
+
+\noindent con $[a,b]$ la clase de los $(c,d) \in (R\times R)$ tales que $ad = bc$. Denotaremos por $\frac{a}{b} := [a,b]$.\newline
+
+\noindent\fbox{Es monomorfismo} Sean $\alpha,\beta:X \to R$ morfismos en \textbf{Ring} tales que $\varphi\alpha = \varphi\beta$. Entonces para toda $x \in X$ se tiene que
+
+\begin{align*}
+    \varphi\alpha = \varphi\beta &\implies \varphi\alpha(x) = \varphi\beta(x)\\
+    &\implies \frac{\alpha(x)}{1} = \frac{\beta(x)}{1}\\
+    &\implies \alpha(x)\cdot 1 = \beta(x)\cdot 1\\
+    &\implies \alpha(x) = \beta(x)
+\end{align*}
+
+\noindent Por lo tanto, $\alpha = \beta$. Así, $\varphi$ es monomorfismo.\newline
+
+\noindent\fbox{Es epimorfismo} Sean $f,g: \mathrm{Frac}(R) \to A$ tales que $f\varphi = g\varphi$. Entonces para todo $\frac{a}{b} \in \mathrm{Frac}(R)$:
+\begin{align*}
+    f\left(\frac{a}{b}\right) & = f\left(\frac{1}{b}\right)f\left(\varphi\left(a\right)\right) = f\left(\frac{1}{b}\right)g\left(\varphi\left(a\right)\right)\\ 
+    &= f\left(\frac{1}{b}\right)g\left(\frac{ac}{c}\right) = f\left(\frac{1}{b}\right)g\left(\frac{abc}{bc}\right)\\
+    &= f\left(\frac{1}{b}\right)g\left(\frac{bc}{c}\right)g\left(\frac{a}{b}\right) = f\left(\frac{1}{b}\right)g\left(\varphi\left(b\right)\right)g\left(\frac{a}{b}\right)\\
+    &= f\left(\frac{1}{b}\right)f\left(\varphi\left(b\right)\right)g\left(\frac{a}{b}\right) = f\left(\frac{1}{b}\right)f\left(\frac{bc}{c}\right)g\left(\frac{a}{b}\right)\\
+    &= f\left(\frac{bc}{bc}\right)g\left(\frac{a}{b}\right)\\
+    &= f\left(\varphi\left(1\right)\right)g\left(\frac{a}{b}\right) \dots f, \varphi\ \text{morfismos unitarios} \implies f\left(\varphi\left(1\right)\right) = 1_A\\
+    &= 1_A \cdot g\left(\frac{a}{b}\right) = g\left(\frac{a}{b}\right)
+\end{align*}
+
+\noindent Por lo tanto, $f\varphi = g\varphi \implies f = g$. Así, $\varphi$ es epimorfismo.\newline
+
+\noindent\fbox{No es isomorfismo} Afirmamos que $\varphi$ no es isomorfismo.
+
+De Álgebra Moderna 2 sabemos que $\mathrm{Frac}(\mathbb{Z}) = \mathbb{Q}$. Si $\varphi:\mathbb{Z} \to \mathbb{Q}$ fuera isomorfismo, entonces en particular tendría inverso izquierdo $f:\mathbb{Q}\to \mathbb{Z}$ Luego,
+\begin{align*}
+    f\left(\frac{1}{3}\right) = z \in \mathbb{Z} &\implies \varphi(z) = \frac{1}{3}\\
+    &\implies \frac{z}{1} = \frac{1}{3}\\
+    &\implies 3z = 1
+\end{align*}
+pero $3$ no tiene inverso en $\mathbb{Z}$, por lo que no existe $z \in \mathbb{Z}$ tal que $3z = 1$. Esta contradicción vino de suponer que $\varphi$ era isomorfismo.\hfill$\blacksquare$
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%                              EJERCICIO 16
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+
+\begin{exercise}{16}
+    Sea \textbf{Ring} la categoría de anillos conmutativos con 1 y morfismos unitarios entre ellos. Sean $\varphi_1:R \to A_1$ y $\varphi_2:R \to A_2$ dos morfismos de anillos y consideremos el producto tensorial $A_1 \otimes_R A_2$ (como $R$-módulos).
+    \begin{enumerate}[a.]
+        \item Demuestra que $A_1 \otimes_R A_2$ es un anillo conmutativo con 1.
+        \item Demuestra que hay morfismos de anillos $\lambda_1:A_1 \to A_1 \otimes_R A_2$ y $\lambda_2:A_2 \to A_1 \otimes_R A_2$.
+        \item Demuestra que el siguiente cuadrado
+        \[\begin{tikzcd}
+            R && {A_1} \\
+            \\
+            {A_2} && {A_1 \otimes_R A_2}
+            \arrow["{\varphi_2}"', from=1-1, to=3-1]
+            \arrow["{\varphi_1}", from=1-1, to=1-3]
+            \arrow["{\lambda_2}"', from=3-1, to=3-3]
+            \arrow["{\lambda_1}", from=1-3, to=3-3]
+        \end{tikzcd}\]
+        es un pushout en la categoría \textbf{Ring}.
+    \end{enumerate}
+\end{exercise}
+\noindent\textsc{Prueba}.
+
+Dados $M, N, P$ $R$-módulos, decimos que $\varphi: M\times N \to P$ es $R$-bilineal si
+\begin{itemize}
+    \item $\forall m \in M:\ n \xmapsto{\varphi(m,n)}$ es un $R$-morfismo $N \to P$.
+    \item $\forall n \in N:\ n \xmapsto{\varphi(m,n)}$ es un $R$-morfismo $M \to P$.
+\end{itemize}
+
+En otras palabras, si $\varphi:M \times N \to P$ es $R$-bilineal, entonces 
+
+$\forall m \in M. \forall n_1, n_2 \in N, \forall r_1, r_2 \in R$ se tiene que 
+\[
+    \varphi(m, r_1 n_1 + r_2 n_2) = r_1 \varphi(m, n_1) + r_2 \varphi(m, n_2)    
+\]
+
+y de forma semejante para $\varphi(\_, n)$.
+
+Asumiremos que conocemos la propiedad universal del producto tensorial, la cual nos dice que dados dos morfismos $\xi$ y $\otimes$ bilineares existe un único morfismo lineal $\hat\xi$ tal que el siguiente diagrama conmuta:
+
+\[\begin{tikzcd}
+	{M\times N} && {M\otimes N} \\
+	\\
+	&& P
+	\arrow["\otimes", from=1-1, to=1-3]
+	\arrow["\xi"', from=1-1, to=3-3]
+	\arrow["{\exists!\hat{\xi}}", dashed, from=1-3, to=3-3]
+\end{tikzcd}\]
+
+\noindent\fbox{$A_1\otimes_R A_2$ es anillo conmutativo con 1}\newline
+
+Damos por hecho que $A_1 \otimes_R A_2$ es un grupo abeliano en virtud de que es un $R$-módulo. Definimos la siguiente operación:
+
+\begin{align*}
+    \odot: (A_1 \otimes_R A_2)\times(A_1 \otimes_R A_2) &\to A_1 \otimes_R A_2\\
+    (a_1 \otimes a_2) \cdot (a_1' \otimes a_2') &\mapsto (a_1 a_1') \otimes (a_2 a_2')
+\end{align*}
+
+Afirmamos que $\odot$ es un morfismo bilineal.
+Sean $a_1, a_1' \in A_1, a_2, a_2' \in A_2$. Entonces
+\begin{align*}
+    \_\dot(a_1', )
+\end{align*}
+
+Luego, por la propiedad universal del producto tensorial se tiene el siguiente diagrama conmutativo:
+
+\[\begin{tikzcd}
+	{A_1 \times A_2} && {A_1 \otimes A_2} \\
+	\\
+	&& {A_1 \otimes A_2}
+	\arrow["\otimes", from=1-1, to=1-3]
+	\arrow["\otimes"', from=1-1, to=3-3]
+	\arrow["{x \cdot\_}", shift left=3, dashed, from=1-3, to=3-3]
+	\arrow["{\_\cdot x}", shift left=2, dashed, from=3-3, to=1-3]
+\end{tikzcd}\]
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%                              EJERCICIO 17
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+
+\begin{exercise}{17}
+    Sea \textbf{Ring} la categoría de anillos conmutativos con 1 y morfismos unitarios entre ellos. Sean $\varphi_1 : R \to A_1$ y $\varphi_2:R \to A_2$ dos morfismos de anillos y considera un diagrama de pushout
+
+    \[\begin{tikzcd}
+        R && {A_1} \\
+        \\
+        {A_2} && {A_1 \otimes_R A_2}
+        \arrow["{\varphi_2}"', from=1-1, to=3-1]
+        \arrow["{\varphi_1}", from=1-1, to=1-3]
+        \arrow["{\lambda_2}"', from=3-1, to=3-3]
+        \arrow["{\lambda_1}", from=1-3, to=3-3]
+    \end{tikzcd}\]
+
+    Demuestra que si $\varphi_1$ es mono, no necesariamente $\lambda_2$ es mono.
+\end{exercise}
+\noindent\textsc{Prueba}.
+
+La propiedad universal del producto tensorial es la siguiente:
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%                              EJERCICIO 18
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+
+\begin{exercise}{18}
+    Sea $\{R_i\}_{i=1}^{n}$ una familia finita de anillos conmutativos con 1. Demuestra que $R_1 \otimes_\mathbb{Z} R_2 \otimes_\mathbb{Z} \dots \otimes_\mathbb{Z} R_n$ es el coproducto en la categoría \textbf{Ring}.
+\end{exercise}
+\noindent\textsc{Prueba}.
+
+Veamos que $R_1 \otimes_{\mathbb{Z}} R_2$ satisface la propiedad universal del coproducto.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%                              EJERCICIO 24
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+
+\begin{exercise}{24}
+    Sean $i: A \to B$ y $j: A \to C$ dos morfismos en \textbf{Grp}. Sea $P := (B * C)/N$ donde $N$ es el subgrupo normal de $B*C$ generado por $\{i(a)j(a)^{-1}\ \vert\ a \in A\}$ y consideremos la proyección canónica $\pi: B*C \to (B*C)/N$. Demuestra que el siguiente diagrama es un pushout
+    \[\begin{tikzcd}
+        A && B \\
+        \\
+        C && {(B*C)/N}
+        \arrow["p", from=1-3, to=3-3]
+        \arrow["q"', from=3-1, to=3-3]
+        \arrow["i", from=1-1, to=1-3]
+        \arrow["j"', from=1-1, to=3-1]
+    \end{tikzcd}\]
+    en \textbf{Grp} con $p := \pi \circ i_B: B \to (B * C)/N$ y $q:= \pi \circ i_C : C \to (B * C)/N$, donde $i_B$ y $i_C$ son las inclusiones en el coproducto $B*C$.
+\end{exercise}
+\noindent\textsc{Prueba}. 
+
+Veamos que el siguiente diagrama conmuta:
+
+\begin{equation}\label{diag:ej24d1}\begin{tikzcd}
+	A && B \\
+	\\
+	C && {(B*C)/N}
+	\arrow["p", from=1-3, to=3-3]
+	\arrow["q"', from=3-1, to=3-3]
+	\arrow["i", from=1-1, to=1-3]
+	\arrow["j"', from=1-1, to=3-1]
+\end{tikzcd}\end{equation}
+
+Sea $a \in A$. Luego $N$ es tal que "aplasta" los $i(a) \in B, j(a) \in C$ tales que $j(a)$ y $i(a)$ son "equivalentes" en el sentido de que $i(a) \in Nj(a)$ o equivalentemente $i(a)j(a)^{-1} \in N$. Así,
+\begin{align*}
+    qj(a) = pi(a) &\iff \pi i_C j(a) = \pi i_B i(a)\\
+    &\iff \pi i_C N = \pi i_B i(a)j(a)^{-1}\\
+    &\iff \pi i_C N = \pi i_B N
+\end{align*} 
+
+Por hipótesis tenemos el siguiente diagrama conmutativo.
+
+\[\begin{tikzcd}
+	&& B \\
+	\\
+	C && {(B*C)/N} \\
+	&&& {B*C}
+	\arrow["p", from=1-3, to=3-3]
+	\arrow["q"', from=3-1, to=3-3]
+	\arrow["\pi"', from=4-4, to=3-3]
+	\arrow["{\iota_B}", curve={height=-12pt}, from=1-3, to=4-4]
+	\arrow["{\iota_C}"', curve={height=12pt}, from=3-1, to=4-4]
+\end{tikzcd}\]
+
+Por lo tanto, ocurre que $\pi i_C N = \pi i_B N$. Así, el diagrama (\ref{diag:ej24d1}) conmuta.
+
+Sea $K \in \textbf{Grp}$ tal que el siguiente diagrama conmuta:
+\[\begin{tikzcd}
+	A && B \\
+	\\
+	C && {(B*C)/N} \\
+	&&& K
+	\arrow["p", from=1-3, to=3-3]
+	\arrow["q"', from=3-1, to=3-3]
+	\arrow["i", from=1-1, to=1-3]
+	\arrow["j"', from=1-1, to=3-1]
+	\arrow[curve={height=18pt}, from=3-1, to=4-4]
+	\arrow[curve={height=-18pt}, from=1-3, to=4-4]
+\end{tikzcd}\]
+Además, por ser $B*C$ un coproducto tenemos el siguiente diagrama conmutativo:
+
+\[\begin{tikzcd}
+	&& B \\
+	\\
+	C && {(B*C)/N} \\
+	&&& {B*C}
+	\arrow["p", from=1-3, to=3-3]
+	\arrow["q"', from=3-1, to=3-3]
+	\arrow["{\iota_C*\iota_B}"', dashed, from=3-3, to=4-4]
+	\arrow["{\iota_B}", curve={height=-12pt}, from=1-3, to=4-4]
+	\arrow["{\iota_C}"', curve={height=12pt}, from=3-1, to=4-4]
+\end{tikzcd}\]
+
+De esta forma, por la propiedad universal del coproducto se tiene que el siguiente diagrama conmuta:
+
+\[\begin{tikzcd}
+	A && B \\
+	\\
+	C && {(B*C)/N} \\
+	&&& {B*C} \\
+	&&&& K
+	\arrow["p", from=1-3, to=3-3]
+	\arrow["q"', from=3-1, to=3-3]
+	\arrow["i", from=1-1, to=1-3]
+	\arrow["j"', from=1-1, to=3-1]
+	\arrow[curve={height=30pt}, from=3-1, to=5-5]
+	\arrow[curve={height=-30pt}, from=1-3, to=5-5]
+	\arrow[curve={height=12pt}, from=3-1, to=4-4]
+	\arrow[curve={height=-6pt}, from=1-3, to=4-4]
+	\arrow["{i_B*i_C}"', dashed, from=3-3, to=4-4]
+	\arrow["{\exists! \xi}"', dashed, from=4-4, to=5-5]
+\end{tikzcd}\]
+
+De esta forma, existe un único morfismo $\xi i_B *i_C$ tal que el siguiente diagrama conmuta:
+
+\[\begin{tikzcd}
+	A && B \\
+	\\
+	C && {(B*C)/N} \\
+	&&& K
+	\arrow["p", from=1-3, to=3-3]
+	\arrow["q"', from=3-1, to=3-3]
+	\arrow["i", from=1-1, to=1-3]
+	\arrow["j"', from=1-1, to=3-1]
+	\arrow[shift right=1, curve={height=18pt}, from=3-1, to=4-4]
+	\arrow[curve={height=-12pt}, from=1-3, to=4-4]
+	\arrow["{\exists! (i_B*i_C) \xi}"'{pos=0.1}, dashed, from=3-3, to=4-4]
+\end{tikzcd}\]
+
+Por lo tanto, se satisface la propiedad universal del pushout como se quería ver. \hfill $\blacksquare$
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%                              EJERCICIO 27
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+
+\begin{exercise}{27}
+    Consideremos un diagrama conmutativo y exacto en la categoría \textbf{Ab}
+    \[\begin{tikzcd}
+        0 & A & B & C & 0 \\
+        0 & {A'} & {B'} & {C'} & 0
+        \arrow[from=2-1, to=2-2]
+        \arrow[from=1-1, to=1-2]
+        \arrow["\alpha", from=1-2, to=2-2]
+        \arrow["\beta", from=1-3, to=2-3]
+        \arrow["\gamma", from=1-4, to=2-4]
+        \arrow[from=1-4, to=1-5]
+        \arrow[from=2-4, to=2-5]
+        \arrow[from=1-3, to=1-4]
+        \arrow[from=1-2, to=1-3]
+        \arrow[from=2-2, to=2-3]
+        \arrow[from=2-3, to=2-4]
+    \end{tikzcd}\]
+    Demuestra que existe una sucesión exacta larga 
+    \[0 \to {\ker(\alpha)} \to {\ker(\beta)} \to {\ker(\gamma)} \to {\mathrm{coker}(\alpha)} \to {\mathrm{coker}(\beta)} \to {\mathrm{coker}(\gamma)} \to 0\]
+\end{exercise}
+\noindent\textsc{Prueba}.
+\end{document}

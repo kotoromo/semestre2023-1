@@ -1,0 +1,304 @@
+{UTF-8}
+calidad de Definición de Terminado=
+	1*calidad del Sprint Retrospective
+	~	Dmnl [0.1,1,0.1]
+	~		|
+
+calidad del Daily Scrum=
+	duración del Daily Scrum/15
+	~	Dmnl
+	~		|
+
+condTareas por sprint=
+	IF THEN ELSE(RELOJ = 0 :AND: Product Backlog < tareas por sprint, 
+	    Product Backlog*calidad del Sprint Retrospective, 
+	    tareas por sprint*calidad del Sprint Retrospective)
+	~	Tareas
+	~		|
+
+calidad del Sprint Retrospective=
+	duración del Sprint Retrospective/3
+	~	Dmnl
+	~		|
+
+duración del Sprint Retrospective=
+	3
+	~	Horas [0.1,3,0.1]
+	~		|
+
+tasa de utilidad de los increments en el sprint actual=
+	1*calidad del Sprint Retrospective
+	~	Tareas [0,1,0.1]
+	~		|
+
+tiempo en detectar errores=
+	31*(1-calidad del Sprint Retrospective)
+	~	Dias [0,31,1]
+	~		|
+
+Sprint Planning=
+	IF THEN ELSE(RELOJ = 0 :AND:(:NOT: (Project Goal alcanzado = 1)), 
+	             calidad del Sprint Planning*(condTareas por sprint/día), 
+	             cero tareas/día)
+	~	Tareas/Día
+	~		|
+
+Sprint=
+	IF THEN ELSE(RELOJ = 1 :AND:(Project Goal alcanzado = 0) :AND: (Sprint Backlog >= 0)\
+		, 
+	             IF THEN ELSE( Increments > 0 :AND: tasa de utilidad de los increments en el sprint actual\
+		 > 0, 
+	                           calidad del Daily Scrum*Increments*tasa de utilidad de los increments en el sprint actual\
+		*(condTareas por sprint/duración del Sprint
+	), 
+	                           (condTareas por sprint/duración del Sprint)), 
+	             0)
+	~	Tareas/Día
+	~		|
+
+calidad del Sprint Planning=
+	duración del Sprint Planning/8
+	~	Dmnl
+	~		|
+
+cero tareas=
+	0
+	~	Tareas
+	~		|
+
+día=
+	1
+	~	Día
+	~		|
+
+duración del Daily Scrum=
+	15
+	~	Minutos [0.01,15,0.01]
+	~		|
+
+Product Backlog= INTEG (
+	tareas que no satisfacen la definición de terminado-Sprint Planning,
+		tamaño del Product Backlog)
+	~	Tareas
+	~		|
+
+duración del Sprint Planning=
+	8
+	~	Día [0.1,8,0.1]
+	~		|
+
+Errores=
+	(1-calidad de Definición de Terminado)*Sprint
+	~	Tareas/Día
+	~		|
+
+Errores no detectados= INTEG (
+	Errores-tareas que no satisfacen la definición de terminado,
+		0)
+	~	Tareas
+	~		|
+
+Increments= INTEG (
+	Sprint-Errores,
+		0)
+	~	Tareas
+	~		|
+
+tareas que no satisfacen la definición de terminado=
+	IF THEN ELSE(tiempo en detectar errores > 0, 
+	             Errores no detectados/tiempo en detectar errores, 
+	             Errores no detectados/día
+	)
+	~	Tareas/Día
+	~		|
+
+duración del Sprint=
+	31
+	~	Dias [1,365,1]
+	~		|
+
+Project Goal alcanzado=
+	IF THEN ELSE(tamaño del Product Backlog-Increments <= 0, 1, 0)
+	~	Dmnl
+	~		|
+
+RELOJ=
+	PULSE TRAIN(1, duración del Sprint, duración del Sprint+1, FINAL TIME)
+	~	Dias
+	~		|
+
+tareas por sprint=
+	4
+	~	Tareas [1,?,1]
+	~		|
+
+Sprint Backlog= INTEG (
+	Sprint Planning-Sprint,
+		0)
+	~	Tareas
+	~		|
+
+tamaño del Product Backlog=
+	3
+	~	Tareas [1,?,1]
+	~		|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+FINAL TIME  = 365
+	~	Day
+	~	The final time for the simulation.
+	|
+
+INITIAL TIME  = 0
+	~	Day
+	~	The initial time for the simulation.
+	|
+
+SAVEPER  = 
+        TIME STEP
+	~	Day [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP  = 0.0078125
+	~	Day [0,?]
+	~	The time step for the simulation.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*View 1
+$192-192-192,0,Courier|12||0-0-0|0-0-0|0-0-255|-1--1--1|255-255-255|96,96,90,0
+10,1,Product Backlog,236,298,40,20,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,2,Sprint Backlog,591,298,40,20,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,3,Increments,957,299,53,21,3,131,0,0,0,0,0,0,0,0,0,0,0,0
+10,4,tamaño del Product Backlog,184,174,71,16,8,3,0,2,0,0,0,0,0-0-0,0-0-0,|||255-0-0,0,0,0,0,0,0
+1,5,7,2,4,0,0,22,0,0,0,-1--1--1,,1|(485,296)|
+1,6,7,1,100,0,0,22,0,0,0,-1--1--1,,1|(342,296)|
+11,7,0,414,296,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,8,Sprint Planning,414,320,39,16,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,9,11,3,4,0,0,22,0,0,0,-1--1--1,,1|(838,301)|
+1,10,11,2,100,0,0,22,0,0,0,-1--1--1,,1|(696,301)|
+11,11,0,767,301,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,12,Sprint,767,318,29,9,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,13,FINAL TIME,585,56,56,9,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,14,4,1,1,0,0,0,0,64,1,-1--1--1,,1|(164,221)|
+10,15,condTareas por sprint,301,429,48,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+1,16,15,8,1,0,0,0,0,64,0,-1--1--1,,1|(349,349)|
+1,17,15,12,1,0,0,0,0,64,0,-1--1--1,,1|(719,404)|
+10,18,RELOJ,585,148,25,9,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+1,19,13,18,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,20,duración del Sprint,731,92,57,16,8,3,0,2,0,0,0,0,0-0-0,0-0-0,|||255-0-0,0,0,0,0,0,0
+1,21,20,18,1,0,0,0,0,64,0,-1--1--1,,1|(649,110)|
+1,22,18,7,1,0,0,2,0,64,0,-1--1--1,,1|(459,208)|
+1,23,18,11,1,0,0,2,0,64,0,-1--1--1,,1|(725,214)|
+1,24,20,11,1,0,0,0,0,64,0,-1--1--1,,1|(766,161)|
+1,25,18,15,1,0,0,2,0,64,0,-1--1--1,,1|(344,203)|
+1,26,1,15,1,0,0,0,0,64,0,-1--1--1,,1|(251,379)|
+10,27,tareas por sprint,297,562,48,16,8,3,0,2,0,0,0,0,0-0-0,0-0-0,|||255-0-0,0,0,0,0,0,0
+1,28,27,15,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,29,Project Goal alcanzado,541,-31,57,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+1,30,4,29,1,0,0,0,0,64,0,-1--1--1,,1|(374,-1)|
+1,31,3,29,1,0,0,0,0,64,0,-1--1--1,,1|(836,-13)|
+1,32,29,7,1,0,0,0,0,64,0,-1--1--1,,1|(387,117)|
+1,33,29,11,1,0,0,0,0,64,0,-1--1--1,,1|(792,51)|
+10,34,Errores no detectados,657,682,64,29,3,131,0,0,0,0,0,0,0,0,0,0,0,0
+1,35,37,34,4,0,0,22,0,0,0,-1--1--1,,1|(836,687)|
+1,36,37,3,100,0,0,22,0,0,0,-1--1--1,,1|(957,499)|
+11,37,0,957,687,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,38,Errores,957,704,34,9,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,39,calidad de Definición de Terminado,1135,629,76,31,8,131,0,2,0,0,0,0,0-0-0,0-0-0,|||255-0-0,0,0,0,0,0,0
+1,40,39,38,1,0,0,0,0,64,0,-1--1--1,,1|(1041,654)|
+1,41,12,37,1,0,0,0,0,64,0,-1--1--1,,1|(816,555)|
+1,42,44,1,4,0,0,22,0,0,0,-1--1--1,,1|(220,496)|
+1,43,44,34,100,0,0,22,0,0,0,-1--1--1,,1|(409,682)|
+11,44,0,220,682,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,45,tareas que no satisfacen la definición de terminado,220,730,127,40,40,131,0,0,-1,0,0,0,0,0,0,0,0,0
+1,46,34,45,1,0,0,0,0,64,0,-1--1--1,,1|(408,804)|
+1,47,2,12,1,0,0,0,0,64,0,-1--1--1,,1|(647,354)|
+10,48,tiempo en detectar errores,210,840,43,24,8,3,0,2,0,0,0,0,0-0-0,0-0-0,|||255-0-255,0,0,0,0,0,0
+1,49,48,45,1,0,0,0,0,64,0,-1--1--1,,1|(146,772)|
+10,50,día,316,857,16,9,8,131,0,2,0,0,0,0,0-0-0,0-0-0,|||192-192-192,0,0,0,0,0,0
+1,51,50,45,1,0,0,2,1,64,0,192-192-192,|||0-0-0,1|(269,813)|
+1,52,50,8,1,0,0,2,1,64,0,192-192-192,|||0-0-0,1|(487,422)|
+10,53,cero tareas,421,436,60,13,8,131,0,2,0,0,0,0,0-0-0,0-0-0,|||192-192-192,0,0,0,0,0,0
+1,54,53,8,1,0,0,2,1,64,0,192-192-192,|||0-0-0,1|(407,383)|
+1,55,3,12,1,0,0,0,0,64,0,-1--1--1,,1|(851,361)|
+10,56,tasa de utilidad de los increments en el sprint actual,865,439,81,35,8,131,0,2,0,0,0,0,0-0-0,0-0-0,|||255-0-0,0,0,0,0,0,0
+1,57,56,12,1,0,0,0,0,64,0,-1--1--1,,1|(798,362)|
+10,58,calidad del Sprint Planning,569,407,71,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,59,duración del Sprint Planning,669,547,71,16,8,3,0,2,0,0,0,0,0-0-0,0-0-0,|||255-0-0,0,0,0,0,0,0
+10,60,calidad del Daily Scrum,900,202,53,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,61,duración del Daily Scrum,1156,262,57,16,8,3,0,2,0,0,0,0,0-0-0,0-0-0,|||255-0-0,0,0,0,0,0,0
+10,62,calidad del Sprint Retrospective,1354,655,62,24,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,63,duración del Sprint Retrospective,1347,748,62,24,8,3,0,2,0,0,0,0,0-0-0,0-0-0,|||255-0-0,0,0,0,0,0,0
+1,64,59,58,1,0,0,0,0,64,0,-1--1--1,,1|(662,445)|
+1,65,61,60,1,0,0,0,0,64,0,-1--1--1,,1|(1071,221)|
+1,66,63,62,1,0,0,0,0,64,0,-1--1--1,,1|(1424,698)|
+1,67,58,8,1,0,0,0,0,64,0,-1--1--1,,1|(492,340)|
+1,68,60,11,1,0,0,0,0,64,0,-1--1--1,,1|(841,263)|
+1,69,62,56,1,0,0,0,0,64,0,-1--1--1,,1|(1108,448)|
+1,70,62,39,1,0,0,0,0,64,0,-1--1--1,,1|(1269,595)|
+1,71,62,48,1,0,0,0,0,64,0,-1--1--1,,1|(517,871)|
+1,73,62,15,1,0,0,0,0,64,0,-1--1--1,,1|(463,574)|
+///---\\\
+:GRAPH variables_de_nivel
+:TITLE Evolución de las variables de nivel
+:SCALE
+:VAR Product Backlog
+:VAR Sprint Backlog
+:VAR Increments
+:L<%^E!@
+1:tasa_utilidad_0.vdfx
+1:tasa_utilidad_100.vdfx
+1:sim0.vdfx
+1:tasa_utilidad_80.vdfx
+1:tasa_utilidad_50.vdfx
+4:Time
+5:condTareas por sprint
+9:tasa_utilidad_0
+19:90,0
+24:0
+25:365
+26:365
+22:Day,Día,Dias,día,dias
+22:Hora,hora,Horas,horas
+22:Mes,mes,Month
+22:Minutos,minutos,Minuto,minuto,Minute,Minutes,minute,minutes
+22:Tarea,Tareas,tarea,tareas
+23:0
+15:0,0,0,0,0,0
+27:0,
+34:0,
+42:0
+72:0
+73:0
+35:Date
+36:YYYY-MM-DD
+37:2000
+38:1
+39:1
+40:4
+41:0
+95:0
+96:0
+97:0
+77:0
+78:0
+102:1
+93:0
+94:0
+92:0
+91:0
+90:0
+87:0
+75:
+43:
+103:8,8,8,3,8
+105:0,0,0,0,0,0,0,0,0,0
+104:Courier|12||0-0-0|0-0-0|-1--1--1|0-0-255|192-192-192|-1--1--1

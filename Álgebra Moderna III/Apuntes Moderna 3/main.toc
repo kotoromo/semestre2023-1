@@ -1,0 +1,27 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{\numberline {1}Primeras definiciones}{2}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Recordatorios sobre grupos y anillos}{2}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Módulos y submódulos}{5}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Morfismos de módulos}{12}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}Propiedades de $\Hom $}{14}{subsection.1.4}%
+\contentsline {subsection}{\numberline {1.5}Módulos libres}{15}{subsection.1.5}%
+\contentsline {subsection}{\numberline {1.6}Retículas}{18}{subsection.1.6}%
+\contentsline {section}{\numberline {2}Teoremas de isomorfismo para módulos}{24}{section.2}%
+\contentsline {section}{\numberline {3}Módulos simples y semisimples}{25}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Módulos simples}{25}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Módulos semisimples}{26}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Módulos inescindibles}{26}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}Seudocomplementos y submódulos esenciales}{26}{subsubsection.3.2.2}%
+\contentsline {subsubsection}{\numberline {3.2.3}Familias independientes de submódulos}{27}{subsubsection.3.2.3}%
+\contentsline {subsubsection}{\numberline {3.2.4}Caracterización de los módulos semisimples}{28}{subsubsection.3.2.4}%
+\contentsline {section}{\numberline {4}Sucesiones exactas}{28}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Primeras definiciones}{28}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Esciciones y sumas directas}{30}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Sucesiones exactas y módulos semisimples}{31}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Núcleos y conúcleos}{31}{subsection.4.4}%
+\contentsline {subsubsection}{\numberline {4.4.1}Núcleos como morfismos}{31}{subsubsection.4.4.1}%
+\contentsline {subsubsection}{\numberline {4.4.2}Conúcleos como morfismos}{32}{subsubsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.5}Módulos proyectivos}{36}{subsection.4.5}%
+\contentsline {subsection}{\numberline {4.6}Módulos inyectivos}{37}{subsection.4.6}%
+\contentsline {subsection}{\numberline {4.7}Morfismos esenciales}{40}{subsection.4.7}%
+\contentsline {subsection}{\numberline {4.8}Cápsulas inyectivas y anillos hereditarios}{41}{subsection.4.8}%

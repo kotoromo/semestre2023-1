@@ -1,0 +1,6 @@
+FrecRec(S, n):
+    U[0 .. n_u] <- unicosDe(S, n)
+    F <- ℤ[0 .. n_u]                            // denota arreglo de enteros 
+                                                // con primer índice 0, y último índice n_u
+    return FrecRec_rec(S, n, U, n_u, F)
+

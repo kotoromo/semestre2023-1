@@ -1,0 +1,20 @@
+def generarEjemplarAleatorio(n : int) -> list[int]:
+    i0 = randint(0, n-1)
+    X0 = randint(0, n-1)
+    rand_offset = randint(2, 10)
+
+    X = n*[0]
+    X[i0] = X0
+
+    if i0 + 1 != n:
+        for i in range(i0 + 1, n):
+            X[i] = randint(X[i-1] + 1, X[i-1] + 1 + rand_offset)
+
+    if i0 != 0:
+        for i in range(0, i0):
+            if i == 0:
+                X[i] = randint(X[n-1] + 1, X[n-1] + 1 + rand_offset)
+
+            X[i] = randint(X[i-1] + 1, X[i-1] + rand_offset)
+
+    return X

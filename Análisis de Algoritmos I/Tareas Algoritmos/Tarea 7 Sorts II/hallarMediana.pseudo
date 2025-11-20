@@ -1,0 +1,23 @@
+procedure hallarMediana(S[1..n]) do
+    pi = Partition(S, 0, n-1)
+
+    if (0 ≡ n mod 2) do
+        mitad ← n / 2
+    end else do
+        mitad ← (n/2 + n/2 - 1) div 2
+    end
+
+    while (pi ≠ mitad) do
+        
+        if (pi > mitad) do
+            pi ← Partition(S, 0, pi-1)
+
+        end else if (pi < mitad) do
+            pi ← Partition(S, pi, n-1)
+
+        end
+    end
+
+    return S[pi]
+end
+

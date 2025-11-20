@@ -1,0 +1,17 @@
+procedure hallarKElem(S[1..n], K) do
+    pi = Partition(S, 0, n-1)
+
+    while (pi ≠ K) do
+        
+        if (pi > K) do
+            pi ← Partition(S, 0, pi-1)
+
+        end else if (pi < K) do
+            pi ← Partition(S, pi, n-1)
+
+        end
+    end
+
+    return S[pi]
+end
+

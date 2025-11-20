@@ -1,0 +1,26 @@
+procedure inorderRec(raiz, iter, K) do
+    if (raiz ≠ NULL) do
+        if iter = K do
+            return (raiz, iter)
+        end
+
+        it = inorderRec(raiz.izquierdo, iter + 1)
+        inorderRec(raiz.derecho, it + 1)
+    end
+end
+
+procedure hallarKTreeSort(A[1..n], K) do
+    tree = BST()
+
+    foreach (x ∈ A) {
+        tree.insert(x)
+    }
+
+
+
+    def inorderRec(root):
+        if (root != None):
+        inorderRec(root.left)
+        print(root.key ,end = " ")
+        inorderRec(root.right)
+end

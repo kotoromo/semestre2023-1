@@ -1,0 +1,156 @@
+{UTF-8}
+calidad de la Definición de Terminado  = A FUNCTION OF( )
+	~	
+	~		|
+
+duración de Daily Scrum  = A FUNCTION OF( )
+	~	
+	~		|
+
+duración del Sprint Planning  = A FUNCTION OF( elementos del Product Backlog seleccionados para el Sprint\
+		,tamaño del equipo)
+	~	
+	~		|
+
+duración del Sprint Retrospective  = A FUNCTION OF( )
+	~	
+	~		|
+
+duración del Sprint Review  = A FUNCTION OF( )
+	~	
+	~		|
+
+elementos del Product Backlog seleccionados para el Sprint  = A FUNCTION OF( )
+	~	
+	~		|
+
+Increments  = A FUNCTION OF( Sprint)
+	~	
+	~		|
+
+Product Backlog  = A FUNCTION OF( -Sprint Planning)
+	~	
+	~		|
+
+Sprint  = A FUNCTION OF( tasa de generación de nuevos Increments)
+	~	
+	~		|
+
+Sprint Backlog  = A FUNCTION OF( -Sprint,Sprint Planning)
+	~	
+	~		|
+
+Sprint Planning  = A FUNCTION OF( )
+	~	
+	~		|
+
+tamaño del equipo  = A FUNCTION OF( )
+	~	
+	~		|
+
+tamaño del Product Backlog  = A FUNCTION OF( )
+	~	
+	~		|
+
+tasa de generación de nuevos Increments  = A FUNCTION OF( calidad de la Definición de Terminado\
+		,duración de Daily Scrum,Increments)
+	~	
+	~		|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+FINAL TIME  = 100
+	~	Month
+	~	The final time for the simulation.
+	|
+
+INITIAL TIME  = 0
+	~	Month
+	~	The initial time for the simulation.
+	|
+
+SAVEPER  = 
+        TIME STEP 
+	~	Month [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP  = 1
+	~	Month [0,?]
+	~	The time step for the simulation.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*View 1
+$192-192-192,0,Courier|12||0-0-0|0-0-0|0-0-255|-1--1--1|255-255-255|96,96,110,0
+10,1,Product Backlog,75,448,40,20,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,2,Sprint Backlog,405,454,40,20,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,3,Increments,722,457,51,21,3,131,0,0,0,0,0,0,0,0,0,0,0,0
+10,4,tamaño del equipo,291,607,48,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,5,tamaño del Product Backlog,423,329,71,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,6,duración del Sprint Planning,258,729,71,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,7,duración del Sprint Review,432,113,62,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,8,duración de Daily Scrum,747,230,53,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,9,duración del Sprint Retrospective,597,101,62,24,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,10,calidad de la Definición de Terminado,542,235,62,24,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+1,11,13,3,4,0,0,22,0,0,0,-1--1--1,,1|(614,457)|
+1,12,13,2,100,0,0,22,0,0,0,-1--1--1,,1|(495,457)|
+11,13,0,552,457,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,14,Sprint,552,474,29,9,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,15,tasa de generación de nuevos Increments,691,352,81,24,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+1,16,15,13,1,0,0,0,0,64,0,-1--1--1,,1|(560,379)|
+1,17,3,15,1,0,0,0,0,64,0,-1--1--1,,1|(765,402)|
+1,18,8,15,1,0,0,0,0,64,0,-1--1--1,,1|(702,281)|
+1,19,10,15,1,0,0,0,0,64,0,-1--1--1,,1|(609,300)|
+10,20,elementos del Product Backlog seleccionados para el Sprint,238,858,99,24,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+1,21,20,6,1,0,0,0,0,64,0,-1--1--1,,1|(231,784)|
+1,22,4,6,1,0,0,0,0,64,0,-1--1--1,,1|(239,647)|
+1,23,25,2,4,0,0,22,0,0,0,-1--1--1,,1|(305,451)|
+1,24,25,1,100,0,0,22,0,0,0,-1--1--1,,1|(174,451)|
+11,25,0,240,451,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,26,Sprint Planning,240,475,39,16,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+///---\\\
+:L<%^E!@
+5:calidad de la Definición de Terminado
+9:current
+19:110,0
+24:0
+25:0
+26:0
+22:Month,mes
+23:0
+15:0,0,0,0,0,0
+27:0,
+34:0,
+42:1
+72:0
+73:0
+35:Date
+36:YYYY-MM-DD
+37:2000
+38:1
+39:1
+40:2
+41:0
+95:0
+96:0
+97:0
+77:0
+78:0
+102:1
+93:0
+94:0
+92:0
+91:0
+90:0
+87:0
+75:
+43:
+103:8,8,8,3,8
+105:0,0,0,0,0,0,0,0,0,0
+104:Courier|12||0-0-0|0-0-0|-1--1--1|0-0-255|192-192-192|-1--1--1

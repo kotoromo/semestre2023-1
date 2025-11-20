@@ -1,0 +1,140 @@
+{UTF-8}
+corrección procesada=
+	DELAY FIXED(existencia deseada-Existencia Actual, días de atraso en entrega, 0)
+	~	Unidades/Mes
+	~		|
+
+días de atraso en entrega=
+	2
+	~	Mes [0,3,1]
+	~		|
+
+Existencia Actual= INTEG (
+	corrección procesada,
+		100)
+	~	Unidades
+	~		|
+
+existencia deseada=
+	1000
+	~	Unidades [300,3000,100]
+	~		|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+FINAL TIME=
+	20
+	~	Mes
+	~	The final time for the simulation.
+	|
+
+INITIAL TIME  = 0
+	~	Mes
+	~	The initial time for the simulation.
+	|
+
+SAVEPER  = 
+        TIME STEP
+	~	Month [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP=
+	0.25
+	~	Mes [0,?]
+	~	The time step for the simulation.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*View 1
+$192-192-192,0,Arial Unicode MS|12||0-0-0|0-0-0|0-0-255|-1--1--1|255-255-255|96,96,100,0
+10,1,Existencia Actual,694,201,58,23,3,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,2,existencia deseada,555,342,58,23,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,3,días de atraso en entrega,494,91,43,23,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,4,48,409,203,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,5,7,4,100,0,0,22,0,192,0,-1--1--1,,1|(470,203)|
+1,6,7,1,4,0,0,22,0,192,0,-1--1--1,,1|(584,203)|
+11,7,0,527,203,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,8,corrección procesada,527,234,44,23,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,9,1,8,1,0,0,0,0,192,0,-1--1--1,,1|(607,286)|
+1,10,3,7,1,0,0,0,0,192,0,-1--1--1,,1|(485,136)|
+1,11,2,8,1,0,0,0,0,192,0,-1--1--1,,1|(499,326)|
+///---\\\
+:GRAPH Deseada_300_dias_de_atraso_X
+:TITLE Existencia actual con existencia deseada fija en 300 y dias de atraso variable
+:SCALE
+:VAR Existencia Actual|Dias de atraso = 0
+:DATASET deseada_300_atraso_0.vdfx
+:VAR Existencia Actual|Dias de atraso = 1
+:DATASET deseada_300_atraso_1.vdfx
+:VAR Existencia Actual|Dias de atraso = 2
+:DATASET deseada_300_atraso_2.vdfx
+
+:GRAPH Deseada_1000_dias_de_atraso_X
+:TITLE Existencia actual con existencia deseada fija en 300 y dias de atraso variable
+:SCALE
+:VAR Existencia Actual|Dias de atraso = 0
+:DATASET deseada_1000_atraso_0.vdfx
+:VAR Existencia Actual|Dias de atraso = 1
+:DATASET deseada_1000_atraso_1.vdfx
+:VAR Existencia Actual|Dias de atraso = 2
+:DATASET deseada_1000_atraso_2.vdfx
+
+:GRAPH Deseada_3000_dias_de_atraso_X
+:TITLE Existencia actual con existencia deseada fija en 3000 y dias de atraso variable
+:SCALE
+:VAR Existencia Actual|Dias de atraso = 0
+:DATASET deseada_3000_atraso_0.vdfx
+:VAR Existencia Actual|Dias de atraso = 1
+:DATASET deseada_3000_atraso_1.vdfx
+:VAR Existencia Actual|Dias de atraso = 2
+:DATASET deseada_3000_atraso_2.vdfx
+:L<%^E!@
+1:deseada_300_atraso_1.vdfx
+1:deseada_300_atraso_2.vdfx
+1:deseada_300_atraso_0.vdfx
+1:current.vdfx
+4:Time
+5:Existencia Actual
+9:deseada_300_atraso_1
+19:100,0
+21:Existencia deseada: 300
+24:0
+25:20
+26:20
+23:0
+15:0,0,0,0,0,0
+27:0,
+34:0,
+42:1
+72:0
+73:0
+35:Date
+36:YYYY-MM-DD
+37:2000
+38:1
+39:1
+40:2
+41:0
+95:0
+96:0
+97:0
+77:0
+78:0
+102:1
+93:0
+94:0
+92:0
+91:0
+90:0
+87:0
+75:
+43:
+103:8,8,8,3,8
+105:0,0,0,0,0,0,0,0,0,0
+104:Courier|12||0-0-0|0-0-0|-1--1--1|0-0-255|192-192-192|-1--1--1

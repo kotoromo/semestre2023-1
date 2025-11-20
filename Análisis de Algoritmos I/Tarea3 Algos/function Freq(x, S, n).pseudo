@@ -1,0 +1,63 @@
+function Freq(x, S, n) {
+    if (n = 0) {
+        return 0
+    }
+    else{
+        if (x = S[n-1]) {
+            return 1 + Freq(x, S[0 .. n-2], n-1)
+        }
+        else{
+            return Freq(x, S[0 .. n-2], n-1)
+        }
+    }
+}
+
+function estaEn(x, S, n) {
+    if (n = 0) {
+        return 0
+    }
+    else{
+        if (x = S[n-1]) {
+            return 1
+        }
+        else{
+            return estaEn(x, S[0 .. n-2], n-1)
+        }
+    }
+}
+
+function unicosDe(S, n) {
+    if (n = 0) {
+        return []
+    }
+    else{
+        x <- S[n-1]
+        Sp <- S[0 .. n-2]
+        n_p <- n - 1
+
+        if (estaEn(x, Sp, n_p)) {
+            return [S[n-1]] + unicosDe(Sp, n_p)
+        }
+        else{
+            return unicosDe(Sp, n_p)
+        }
+    }
+}
+
+function FrecRec_rec(S, n_s, U, n_u, F) {
+    if (n_u = 0) {
+        return []
+    }
+    else {
+        x <- U[n-1]
+        Up <- U[0 .. n-2]
+        n_up <- n-1
+        return FrecRec_rec(S, n_s, Up, n_up, F) + [Freq(x, S, n_s)]
+    }
+}
+
+FrecRec(S, n):
+    U[0 .. n_u] <- unicosDe(S, n)
+    F <- ℤ[0 .. n_u] // denota arreglo de enteros con primer índice 0, y último índice n_u
+    return FrecRec_rec(S, n, U, n_u, F)
+

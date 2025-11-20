@@ -1,0 +1,154 @@
+{UTF-8}
+duración del Sprint=
+	31
+	~	Dias
+	~		|
+
+duración del Sprint Planning=
+	8
+	~	Horas
+	~		|
+
+Increments= INTEG (
+	Sprint,
+		0)
+	~	
+	~		|
+
+Sprint Backlog= INTEG (
+	Sprint Planning-Sprint,
+		0)
+	~	Tarea
+	~		|
+
+Sprint=
+	tareas por Sprint/duración del Sprint
+	~	Tareas
+	~		|
+
+Sprint Planning=
+	tareas por Sprint*PULSE TRAIN(duración del Sprint Planning/duración del Sprint, 1,\
+		 duración del Sprint, FINAL TIME)
+	~	Tareas/Sprint
+	~		|
+
+tareas por Sprint=
+	4
+	~	
+	~		|
+
+Product Backlog= INTEG (
+	-Sprint Planning,
+		tamaño del Product Backlog)
+	~	Tareas
+	~		|
+
+tamaño del Product Backlog=
+	100
+	~	
+	~		|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+FINAL TIME=
+	62
+	~	Dias
+	~	The final time for the simulation.
+	|
+
+INITIAL TIME  = 0
+	~	Dias
+	~	The initial time for the simulation.
+	|
+
+SAVEPER  = 
+        TIME STEP
+	~	Dias [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP  = 1
+	~	Dia [0,?]
+	~	The time step for the simulation.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*View 1
+$192-192-192,0,Courier|12||0-0-0|0-0-0|0-0-255|-1--1--1|255-255-255|96,96,100,0
+10,1,Product Backlog,81,381,40,20,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+10,2,Sprint Backlog,369,382,40,20,3,3,0,0,0,0,0,0,0,0,0,0,0,0
+1,4,6,2,4,0,0,22,0,0,0,-1--1--1,,1|(283,385)|
+1,5,6,1,100,0,0,22,0,0,0,-1--1--1,,1|(173,385)|
+11,6,0,231,385,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,7,Sprint Planning,231,409,39,16,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,12,Time,714,215,29,9,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+10,13,tamaño del Product Backlog,203,207,71,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+1,14,13,1,1,0,0,0,0,64,1,-1--1--1,,1|(65,290)|
+10,15,tareas por Sprint,311,590,87,13,8,131,0,0,0,0,0,0,0,0,0,0,0,0
+1,16,15,7,1,0,0,0,0,64,0,-1--1--1,,1|(239,509)|
+10,17,duración del Sprint,90,568,57,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+1,18,17,7,1,0,0,0,0,64,0,-1--1--1,,1|(143,445)|
+10,19,FINAL TIME,353,520,56,9,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,20,19,7,1,0,0,0,0,64,0,-1--1--1,,1|(346,503)|
+10,21,duración del Sprint Planning,288,299,71,16,8,3,0,0,0,0,0,0,0,0,0,0,0,0
+1,22,21,6,1,0,0,0,0,64,0,-1--1--1,,1|(244,328)|
+10,23,Increments,639,379,55,21,3,131,0,0,0,0,0,0,0,0,0,0,0,0
+1,25,27,23,4,0,0,22,0,0,0,-1--1--1,,1|(543,381)|
+1,26,27,2,100,0,0,22,0,0,0,-1--1--1,,1|(449,381)|
+11,27,0,496,381,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,28,Sprint,496,398,29,9,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,29,15,28,1,0,0,0,0,64,0,-1--1--1,,1|(497,463)|
+1,30,17,28,1,0,0,0,0,64,0,-1--1--1,,1|(575,675)|
+///---\\\
+:GRAPH Variables_de_nivel
+:TITLE Evolución de las variables de nivel
+:SCALE
+:VAR Product Backlog
+:VAR Sprint Backlog
+:VAR Increments
+:L<%^E!@
+1:sim1.vdfx
+4:Time
+5:Product Backlog
+9:sim1
+19:100,0
+24:0
+25:62
+26:62
+22:Month,mes
+23:0
+15:0,0,0,0,0,0
+27:0,
+34:0,
+42:1
+72:0
+73:0
+35:Date
+36:YYYY-MM-DD
+37:2000
+38:1
+39:1
+40:2
+41:0
+95:0
+96:0
+97:0
+77:0
+78:0
+102:1
+93:0
+94:0
+92:0
+91:0
+90:0
+87:0
+75:
+43:
+103:8,8,8,3,8
+105:0,0,0,0,0,0,0,0,0,0
+104:Courier|12||0-0-0|0-0-0|-1--1--1|0-0-255|192-192-192|-1--1--1

@@ -1,0 +1,2737 @@
+\documentclass{article}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumerate}
+\usepackage{amsmath}
+\usepackage{calrsfs}
+\usepackage{mathrsfs}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tikz-cd}
+\usepackage{mathtools}
+\usepackage{todonotes}
+
+\newcommand {\cat}{%
+\mathbf%
+}
+
+\newcommand{\overbar}[1]{\mkern 1.5mu\overline{\mkern-1.5mu#1\mkern-1.5mu}\mkern 1.5mu}
+
+\makeatletter
+\providecommand*{\twoheadrightarrowfill@}{%
+  \arrowfill@\relbar\relbar\twoheadrightarrow
+}
+\providecommand*{\twoheadleftarrowfill@}{%
+  \arrowfill@\twoheadleftarrow\relbar\relbar
+}
+\providecommand*{\xtwoheadrightarrow}[2][]{%
+  \ext@arrow 0579\twoheadrightarrowfill@{#1}{#2}%
+}
+\providecommand*{\xtwoheadleftarrow}[2][]{%
+  \ext@arrow 5097\twoheadleftarrowfill@{#1}{#2}%
+}
+\makeatother
+
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\cod}{cod}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\im}{ran}
+\DeclareMathOperator{\cam}{cam}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\men}{men}
+\DeclareMathOperator{\may}{may}
+\DeclareMathOperator{\mcm}{mcm}
+\DeclareMathOperator{\zoc}{zoc}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\coker}{coker}
+
+\graphicspath{ {./img/} }
+
+
+\begin{document}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definición}[section]
+\newtheorem{theorem}{Teorema}[section]
+\newtheorem{proposition}{Proposición}[section]
+\newtheorem{corollary}{Corolario}[theorem]
+\newtheorem{lemma}[theorem]{Lema}
+\newtheorem{remark}{Observación}[section]
+\newtheorem*{notation}{Notación}
+\newtheorem{example}{Ejemplo}[section]
+\newtheorem{exercise}{Juego}[section]
+\newtheorem{axiom}{Axioma}
+
+%%%%%%% DEFINITIONS %%%%%%%%%
+\newcommand{\bb}[1]{\mathbb{#1}}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\seq}[1]{\{#1\}_{n\in\bb{N}}}
+\newcommand{\picopar}[1]{\langle #1 \rangle}
+\newcommand{\card}[1]{\vert #1 \vert}
+\newcommand{\RestrictTo}[1]{\restriction_{#1}}
+\newcommand{\norm}[1]{\left\lVert{#1}\right\rVert}
+
+
+\title{Apuntes de álgebra moderna 3}
+\author{Nicky García Fierros}
+
+\maketitle
+\tableofcontents
+
+\section{Primeras definiciones}
+
+\subsection{Recordatorios sobre grupos y anillos}
+
+\begin{definition}
+    Denotamos por $D(n)$ al grupo de simetrías de un polígono regular,
+    con elementos $R_0, \dots, R_{n-1}$ y $S_0, \dots, S_{n-1}$ los cuales
+    se comportan como:
+    \begin{itemize}
+        \item $R_iR_j = R_{i+j}$
+        \item $R_i S_j = S_{i+j}$
+        \item $S_iR_j = S_{i-j}$
+        \item $S_iS_j = R_{i-j}$
+    \end{itemize}
+\end{definition}
+
+\begin{definition}
+    Un anillo $R$ es un subanillo del anillo $S$ si:
+    \begin{enumerate}
+        \item $R \subseteq S$
+        \item $\iota: R \hookrightarrow S$ la inmersión de $R$ en $S$ es un morfismo de anillos.
+    \end{enumerate}
+\end{definition}
+
+\begin{definition}
+    Si $R$ y $S$ son anillos con $R \subseteq S$, son equivalentes:
+    \begin{enumerate}
+        \item $R$ es un subanillo de $S$ ($R \leqslant S$)
+        \item \begin{enumerate}
+            \item $1_S \in R$.
+            \item $R$ es cerrado bajo la resta de $S$.
+            \item $R$ es cerrado bajo el producto de $S$.
+        \end{enumerate}
+    \end{enumerate}
+\end{definition}
+
+\begin{definition}
+    $I \subseteq R$ es un ideal bilateral de $R$ anillo si:
+    \begin{enumerate}
+        \item $a \in I$
+        \item $I$ es cerrado bajo la suma $R$.
+        \item $\forall \alpha, \beta \in R\ \forall x \in I: \alpha x \beta \in I$
+    \end{enumerate}
+
+    Denotamos que es bilateral por $.I.$
+\end{definition}
+
+\begin{theorem}
+    Si $I$ es un ideal bilateral de $R$ un anillo, entonces $\pi: R \to R/I$ con $R/I := \{r + I\ \vert\ r \in R\}$
+    dado por $\alpha \xmapsto{\pi} \alpha + I$ es un morfismo de anillos.
+\end{theorem}
+
+\begin{definition}
+    Sea $f: X \to G$ una función con $X$ conjunto y $G$ un grupo. El soporte de $f$, denotado por $\mathrm{supp}(f)$ es
+    el conjunto
+    \[
+        \mathrm{supp}(f) := \{x \in X\ \vert\ f(x) \neq 0\}    
+    \]
+\end{definition}
+
+\begin{definition}
+    Sea $\{G_i\}_{i \in I}$ una familia de grupos. La suma directa se define como:
+    \[
+        \bigoplus \limits_{i \in I} G_i = \{(a_i)_{i \in I} \in \prod\limits_{i \in I} G_i \ 
+        \vert\ \mathrm{supp}(a_i)_{i \in I} \text{ es finito}\}
+    \]
+\end{definition}
+
+\begin{definition}
+    Sean $G$ un grupo y $T$ el conjunto de todos los elementos de orden finito. Entonces $G/T$ es el grupo libre de torsión.
+\end{definition}
+
+\begin{example}
+    Sea \[
+        G:= \{\cos \frac{2k\pi}{3^n} + i \sin\frac{2k\pi}{3^n} \ \vert\ n \in \mathbb{N}\smallsetminus\{0\}, k \in \mathbb{Z}\}
+    \]
+
+    Observamos lo siguiente: para $n \in \mathbb{N}\smallsetminus\{0\}, k\in \mathbb{Z}$:
+    \begin{align*}
+        (\cos \frac{2k\pi}{3^n} + i \sin\frac{2k\pi}{3^n})^{3^n} &= \cos 2k\pi + i \sin 2k\pi\\
+        &= 1
+    \end{align*}
+
+    Por lo tanto, todos los elementos de $G$ tienen orden finito, pero $G$ es de orden infinito.
+\end{example}
+
+\begin{definition}
+    Sean $G, S$ grupos. $G \xrightarrow{\varphi} S$ es un morfismo de grupos si:
+    \begin{enumerate}
+        \item $\varphi(p +_G q) = \varphi(p) +_S \varphi(q)$
+    \end{enumerate}
+
+    Decimos que $\varphi$ es un endomorfismo si $G = S$.
+\end{definition}
+
+\begin{definition}
+    Sean $R, A$ anillos. $R \xrightarrow{\varphi} A$ es un morfismo de anillos si:
+    \begin{enumerate}
+        \item $\varphi(x +_R y) = \varphi(x) +_A \varphi(y)$
+        \item $\varphi(x \cdot_R y) = \varphi(x) \cdot_A \varphi(y)$
+        \item $\varphi(1_R) = 1_A$
+    \end{enumerate}
+\end{definition}
+
+\begin{example}
+    \begin{itemize}
+        \item $\mathbb{Z}$ es un anillo.
+        \item Si $R$ es un anillo, entonces existe un único morfismo de anillos $\mathbb{Z} \xrightarrow{\varphi} R$.
+        En efecto, $n \xmapsto{n}\cdot 1_R$.
+    \end{itemize}
+\end{example}
+
+\begin{definition}
+    Sea $M$ un grupo abeliano. Denotamos por $\mathrm{End}(M)$ el conjunto de endomorfismos de $M$,
+    \[
+        \mathrm{End}(M) = \{f\ \vert\ f: M \to M\ \text{es un morfismo de grupos.}\}    
+    \]
+\end{definition}
+
+\begin{proposition}
+    Sea $(M, +_M, 0_M)$ un grupo abeliano. Entonces $$(\mathrm{End}(M), +, \circ, \Id, \bar{0})$$ es un anillo,
+    donde 
+    \begin{itemize}
+        \item $\mathrm{End}(M) \times \mathrm{End}(M) \xrightarrow{+} \mathrm{End}(M)$ dada por 
+        $(f + g)(x) = f(x) + g(x)$ para toda $x \in M$.
+        \item $\mathrm{End}(M) \times \mathrm{End}(M) \xrightarrow{\circ} \mathrm{End}(M)$ la composición.
+        \item $\Id$ el morfismo identidad.
+        \item $\bar{0}(x) = 0_M$ para toda $x \in M$, el morfismo cero.
+    \end{itemize}
+\end{proposition}
+
+\begin{definition}
+    Un conjunto $A$ se dice de caracter finito si para todo 
+    $x$, $x \in A$ si y solo si todo subconjunto finito de $x$ pertenece a $A$.
+\end{definition}
+
+\begin{theorem}[Lemma de Tukey]
+    Sea $A$ un conjunto de caracter finito. Entonces existe un elemento máximo para el conjunto ordenado $(A, \subseteq)$, es
+    decir, un elemento máximo bajo la inclusión.
+\end{theorem}
+
+\subsubsection*{Tabla con grupos útiles}
+
+En la siguiente tabla, $\mathbb{H}$ es el grupo de los cuaterniones, $\mathbb{K}$ es el grupo de Klein, y
+$T$ es el grupo generado por $s,t$ donde $s^6 = 1$, $s^3 = t^2$ y $sts = t$.
+
+Además, recuerde que $\mathbb{Z}_n \times \mathbb{Z}_m \simeq \mathbb{Z}_{nm}$ si y solo si $\gcd(m,n) = 1$.
+
+\begin{center}
+    \begin{tabular}{||c c c c||} 
+     \hline
+     Cardinalidad & Grupos finitos abelianos & No abelianos & Col3 \\ [0.5ex] 
+     \hline\hline
+     2 & $\mathbb{Z}_2$ & - & 787 \\ 
+     \hline
+     3 & $\mathbb{Z}_3$ & - & 5415 \\
+     \hline
+     4 & $\mathbb{Z}_4, \mathbb{K}$ & - & 7507 \\
+     \hline
+     5 & $\mathbb{Z}_5$ & - & 7560 \\
+     \hline
+     6 & $\mathbb{Z}_6$ & $S_3$ & 6344 \\
+     \hline
+     7 & $\mathbb{Z}_7$ & - & 6344 \\
+     \hline
+     8 & $\mathbb{Z}_2 \times \mathbb{Z}_4, \mathbb{Z}_8, \mathbb{Z}_2\times \mathbb{Z}_2 \times \mathbb{Z}_2$ & $\mathbb{H}, D_4$ &\\
+     \hline
+     9 & $\mathbb{Z}_9, \mathbb{Z}_3 \times \mathbb{Z}_3$& - &\\
+     \hline
+     10 & $\mathbb{Z}_10$ & $D_5$ &\\
+     \hline
+     11 & $\mathbb{Z}_11$ & - &\\
+     \hline
+     12 & $\mathbb{Z}_12, \mathbb{Z}_6 \times \mathbb{Z}_2$ & $A_4, D_6, T$ &\\
+     \hline
+     13 & $\mathbb{Z}_13$ & - &\\
+     \hline
+     14 & $\mathbb{Z}_14$ & $D_7$ &\\
+     \hline
+     15 & $\mathbb{Z}_15$ & &\\
+     \hline
+    \end{tabular}
+\end{center}
+
+\begin{definition}
+    Un anillo $R$ es euclideano si existe una aplicación $\delta: R\smallsetminus\{0\} \to \mathbb{N}$ tal que para
+    cualesquiera $a,b \in R\smallsetminus\{0\}$ existen $q,r \in R$ tales que \[a = bq + r\] con $r = 0$ o 
+    $\delta(r) < \delta(b)$
+\end{definition}
+
+\begin{theorem}
+    Las siguientes implicaciones se dan:
+    \begin{itemize}
+        \item Anillo euclideano $\implies$ dominio entero.
+        \item Dominio de ideales principales $\implies$ dominio entero
+    \end{itemize}
+\end{theorem}
+
+\begin{remark}
+    Sea $F$ un campo. Entonces $M_{n,n} (F)$, el conjunto de matrices de $n\times n$ con elementos en $F$,
+    no tiene ideales bilaterales no triviales, pero sí tiene ideales izquierdos.
+\end{remark}
+
+\subsection{Módulos y submódulos}
+
+\begin{definition}
+    Sea $M$ un grupo abeliano aditivo y $R$ un anillo.
+    Decimos que $_RM$ es un $R$-módulo izquierdo si existe $\varphi: R \to \mathrm{End}(M)$ morfismo de anillos,
+\end{definition}
+
+\begin{example}
+    Un grupo abeliano es un $\mathbb{Z}$-módulo. En efecto, $\mathbb{Z} \xrightarrow{\varphi}\mathrm{End}(M)$ dada por
+    $z \xmapsto{\varphi} z \cdot 1_M$ es un morfismo de anillos.
+\end{example}
+
+\begin{theorem}
+    Si $R$ es un anillo, entonces $\mathbb{Z} \xrightarrow{\varphi} R$ dada por $z \xmapsto{\varphi} z\cdot 1_R$ es un
+    morfismo de anillos.
+\end{theorem}
+\begin{proof}
+    \begin{enumerate}
+        \item \begin{align*}
+            z_1 + z_2 &\xmapsto{\varphi} (z_1 + z_2)\cdot 1_R\\
+            &= z_1 \cdot 1_R + z_2 \cdot 1_R\\
+            &= \varphi(z_1) + \varphi(z_2)
+        \end{align*}
+        \item \begin{align*}
+            z_1 \cdot z_2 &\xmapsto{\varphi} (z_1 \cdot z_2)\cdot 1_R\\
+            &= (z_1 \cdot 1_R)(z_2 \cdot 1_R)\\
+            &= \varphi(z_1)\cdot \varphi(z_2)
+        \end{align*}
+        \item \begin{align*}
+            1_\mathbb{Z} &\xmapsto{\varphi} 1_\mathbb{Z} \cdot 1_R\\
+            &= 1_R
+        \end{align*}
+    \end{enumerate}
+
+    $\therefore \varphi$ es morfismo de anillos.
+\end{proof}
+
+\begin{theorem}
+    $M$ es un grupo abeliano si y solo si $M$ es un $\mathbb{Z}$-módulo.
+\end{theorem}
+
+\begin{definition}
+    \label{def:anillo_actua_en_grupo}
+    Un anillo $R$ actúa en un grupo abeliano $M$ si y solo si existe $\cdot: R\times M \to M$
+    dado por $(r,x) \xmapsto{\cdot} r\cdot x$ tal que:
+    \begin{enumerate}[(PE i)]
+        \item Identidad: 
+            $$1_R \cdot x = x \quad\forall\ x \in M$$
+        \item Asociatividad: 
+            $$r_1 \cdot (r_2 \cdot x) = (r_1 r_2) \cdot x \quad\forall\ r_1, r_2 \in R, \forall\ x \in M$$
+        \item Distributividad por la izquierda: 
+            $$r \cdot (x_1 + x_2) = r\cdot x_1 + r\cdot x_2 \quad\forall\ x_1, x_2 \in M, \forall\ r \in R$$
+        \item Distributividad por la derecha: 
+            $$(r_1 + r_2) \cdot x = r_1 \cdot x + r_2 \cdot x \quad\forall\ r_1, r_2 \in R, x \in M.$$
+    \end{enumerate}
+\end{definition}
+
+\begin{example}
+    Si $_FV$ es un espacio vectorial sobre un campo $F$, $F$ actúa sobre $V$.
+\end{example}
+
+\begin{theorem}
+    Sean $R$ un anillo y $M$ un grupo abeliano. Son equivalentes:
+    \begin{enumerate}
+        \item Existe $R \xrightarrow{\varphi}\mathrm{End}(M)$ morfismo de anillos.
+        \item Existe $R \times M \xrightarrow{\cdot} M$ una acción de $R$ sobre $M$. (Ver definición \ref*{def:anillo_actua_en_grupo})
+    \end{enumerate}
+\end{theorem}
+
+\begin{theorem}
+    Sean $R$ un anillo y $M$ un grupo abeliano. Entonces hay una biyección entre los conjuntos
+    \begin{align*}
+        \{\varphi: R \to \mathrm{End}(M)\ \vert\ \varphi\ \text{es un morfismo de anillos}\} \\ 
+        \{\cdot: R\times M \to M \vert \cdot\ \text{es una acción de $R$ en $M$}\}
+    \end{align*}
+\end{theorem}
+
+\begin{theorem}
+    Sea $_RM$ un $R$-módulo izquierdo. Entonces:
+    \begin{enumerate}
+        \item $r \cdot 0_M = 0_M \quad \forall\ r \in R$
+        \item $0_R \cdot m = 0_M \quad \forall\ m \in M$
+        \item $(-1_R) \cdot x = -x \quad \forall\ x \in M$
+    \end{enumerate}
+\end{theorem}
+
+\begin{example}
+    \begin{enumerate}
+        \item Sean $0_R$ el anillo trivial y $R$ un anillo. Entonces \[{}_RM = (\{0\}, +, 0)\] es un $R$-módulo izquierdo con la
+        acción \[\cdot: R\times \{0\} \to \{0\}\] dada por $r\cdot 0 = 0$, y a esta última acción le corresponde
+        el morfismo de anillos
+        \begin{align*}
+            R &\to \mathrm{End}(\{0\}) = \{\Id_{\{0\}}\}\\
+            r &\mapsto \Id_{\{0\}}
+        \end{align*}
+
+        \item Si $R$ es un anillo, entonces $_RR$ es un $R$-módulo izquierdo. Para esto basta considerar
+        \[\cdot: R \times R \to R\] la operación de multiplicación en el anillo. Además, a esta operación le corresponde
+        el morfismo de anillos
+        \begin{align*}
+            R &\xrightarrow{\varphi}\mathrm{End}(R_+)\\
+            r &\mapsto r\cdot (\_)\\
+            rs &\mapsto (r\cdot(\_))\circ(s \cdot (\_)) = (r\cdot s)\cdot (\_)
+        \end{align*}
+        donde $r\cdot (\_): R \to R$ es el morfismo \textit{multiplicar por $r$ a la izquierda}.
+
+        \item Si $f:R \to S$ es un morfismo de anillos, entonces $_RS$. En efecto, 
+        considerese el morfismo \[R \xrightarrow{f} S \xrightarrow{\varphi} \mathrm{End}(S_+)\] con 
+        \[s \xmapsto{\varphi} s\cdot (\_)\] En particular, si $R$ es un subanillo de $S$ se tiene que $_RS$.
+
+        \item Si $F, K$ son campos tales que $F \hookrightarrow K$, entonces $_FK$.
+    \end{enumerate}
+\end{example}
+
+\begin{definition}
+    Sean $N$ un grupo abeliano y $A$ un anillo. $N$ es un módulo-$A$ derecho si y solo si
+    existe $v: N \times A \to N$ dado por $(x,a) \xmapsto{v} xa$ tal que
+    \begin{enumerate}
+        \item $(x + y) a = xa + ya$
+        \item $x(a + b) = xa + xb$
+        \item $(xb)a = x (ba)$
+        \item $x \cdot 1 = x$
+    \end{enumerate}
+\end{definition}
+
+\begin{example}
+    \begin{itemize}
+        \item Un $\mathbb{Z}$-módulo $M$ es un grupo abeliano donde
+        \[nx = (\underbrace{1 + 1 + \dots + 1}_\text{$n$ veces}) x\] \[(-n) x = (-1)nx\]
+
+        \item Si $A$ es un anillo y $n \in \mathbb{N}^+$, $A^n$ es un $A$-módulo al definir
+        \[c(a_1, \dots, a_n) = (c a_1, \dots, c a_n)\]
+
+        \item Si $A$ es un anillo y $n \in \mathbb{N}^{+}$, $A^n$ es un módulo-$M_{n,n}(A)$ derecho. En efecto,
+        para $b = [b_{ij}] \in M_{n,n}(A)$ definimos $(a_1, \cdots, a_n) \in A_n$, $c = (c_1, \dots, c_n)$ con
+        \[c_j = \sum\limits_{i = 1}^{n} a_ib_{ij}\] para toda $j$.
+        
+        Ahora, si consideramos los elementos de $A^n$ como columnas con entradas en $A$, el grupo abeliano $A^n$ tiene 
+        estructura de $M_{n,n}(A)$-módulo izquierdo.
+        \[
+            B \cdot \begin{pmatrix*}
+                c_1 \\
+                \vdots\\
+                c_n
+            \end{pmatrix*}  = \begin{pmatrix*}
+                b_{11}c_1 + \dots + b_{1n}c_n\\
+                \vdots\\
+                b_{n1}c_1 + \dots + b_{nn}c_n
+            \end{pmatrix*}
+        \]
+    \end{itemize}
+\end{example}
+
+\begin{remark}
+    Supongase que $M$ es un $R$-módulo izquierdo y sea la acción $M\times R \to M$ dada por $(x,r) \mapsto x\cdot r = rx$,
+    donde $rx$ denota el producto en $M$ como $R$-módulo izquierdo.
+
+    Obsérvese que esta acción no define un $R$-módulo derecho sobre $M$, pues esto sólo ocurre si
+    $(rs)x = (sr)x$ para cualesquiera $r,s \in R$, $x \in M$.
+\end{remark}
+
+\begin{definition}
+    Un submódulo de un $R$-módulo $M$ es un subgrupo aditivo $N$ de $M$ tal que $\forall a \in R\ \forall x \in N: ax \in N$.
+\end{definition}
+
+\begin{example}
+    \label{ex:ej_mat_submod}
+    \begin{itemize}
+        \item Sea $R$ un anillo y $M$ un $R$-módulo. Entonces $M$ y $\{0\}$ son $R$-submódulos de $M$.
+        \item Sea $F$ un campo y $M$ un espacio vectorial sobre $F$.
+        \begin{itemize}
+            \item Los $F$-submódulos son los subespacios vectoriales de $M$.
+            \item $\begin{pmatrix*}
+                \mathbb{Q} && \mathbb{Q} \\
+                \mathbb{R} && 0
+            \end{pmatrix*}$ es un $\mathbb{Z}$-módulo con la acción
+            \[
+            n \begin{pmatrix*}
+                q && q'\\
+                r && 0
+            \end{pmatrix*} = \begin{pmatrix*}
+                nq && nq'\\
+                nr && 0
+            \end{pmatrix*}
+            \]
+
+            En general, se forma la retícula de la figura \ref{fig:ej_mat_submod}
+
+            \begin{figure}[h!]
+                \label{fig:ej_mat_submod}
+                \includegraphics[width=8cm]{ej_mat_submod.png}
+                \centering
+                \caption{Retícula que se forma con los submódulos del módulo en el ejemplo \ref{ex:ej_mat_submod}}
+            \end{figure}
+        \end{itemize}
+    \end{itemize}
+\end{example}
+
+\begin{example}
+    Sea $K$ un campo, $V$ un $K$-espacio vectorial y $T:V \to V$ una transformación lineal. Entonces $V$
+    tiene estructura de $K[X]$-módulo, con la multiplicación dada por $fv = f(T)v$.
+
+    Sea $f \in K[X]$ y $v \in V$. Si $f = f_0 + f_1X + \dots f_n X^n$, entonces
+    \[f(T) = f_0 + f_1T + \dots + f_n T^n.\] Además, \[f(T)v = f_0 v + f_1 T v + \dots + f_n T^n v.\]
+    Esta estructura depende de cada transformación $T \in \mathscr{L}(V)$.
+    Además, esta estructura es la misma que la de $K$-espacio vectorial.
+\end{example}
+
+\begin{theorem}
+    Si $V$ es un $K[X]$-módulo izquierdo, entonces existe una transformación lineal $T:V \to V$ tal que la
+    estructura de $K[X]$-módulo izquierdo del ejemplo anterior coincide con la dada.
+\end{theorem}
+
+\begin{theorem}
+    Sean $N \subseteq M$ $R$-módulos. Son equivalentes:
+    \begin{enumerate}
+        \item $N$ es un $R$-submódulo de $M$, $N \leqslant_R M$
+        \item $_RN$ y $N \xhookrightarrow{\iota} M$ la inclusión es un $R$-morfismo.
+    \end{enumerate}
+\end{theorem}
+
+\begin{theorem}
+    Si $X \subseteq {}_RM$ entonces \[_R\picopar{X} := \bigcap\{N \leqslant {}_RM\ \vert\ X \subseteq N\}\] respecto a la contención, 
+    es el menor submódulo de $M$ que contiene a $X$. Este submódulo recibe el nombre de submódulo generado por $X$.
+\end{theorem}
+
+\begin{example}
+    Si $x \in {}_RM$, entonces $_R\picopar{X} = RX := \{r\cdot x\ \vert\ r \in R\}$
+\end{example}
+
+\begin{theorem}
+    Si $X \subseteq {}_RM$, 
+    \[_R\picopar{X} = \{\sum\limits_{i = 1}^{n} r_i x_i \ \vert\ n \in \mathbb{N}, r_i \in R, x_i \in X\}\]
+\end{theorem}
+
+\begin{definition}
+    $_RM$ es cíclico si y solo si existe $x \in M$ tal que $M = RX$.
+\end{definition}
+
+\begin{definition}
+    $_RM$ es finitamente generado si y solo si existe $X \subseteq M$ finito tal que $_R\picopar{X} = M$.
+\end{definition}
+
+\begin{lemma}
+    Si $N \leqslant_R M$, entonces ${}_R M/N$ con las operaciones:
+    \begin{align*}
+        +_M : M/N \times M/N &\to M/N\\
+        (a + N, b + N) &\mapsto (a + b) + N
+    \end{align*}
+    \begin{align*}
+        \cdot_N: R \times M/N &\to M/N\\
+        (r, a + N) &\mapsto ra + N
+    \end{align*}
+\end{lemma}
+
+\begin{definition}
+    Sean $M$ un $R$-módulo izquierdo y $x \in M$. Definimos el anulador izquierdo de $x$:
+    \[
+        \mathrm{an}_i(x) := \{r \in R\ \vert\ rx = 0\}
+    \]
+\end{definition}
+
+\begin{lemma}
+    Sea $M$ un $R$-módulo izquierdo. Entonces \[\mathrm{an}_i({}_RM) = \bigcap\limits_{x \in M}\{\mathrm{an}_i(x)\}\]
+    es un ideal bilateral de $R$.
+\end{lemma}
+
+\begin{lemma}
+    Si $.I. \leqslant R$, entonces $R/I$ es un anillo y \[\{_{R/I}M\} = \{{}_RM \ \vert\ .I.M = 0_M\}.\]
+\end{lemma}
+
+\begin{example}
+    $\mathbb{Z}_n = \mathbb{Z}/n\mathbb{Z}$. Los $\mathbb{Z}_n$-módulos son los grupos abelianos en donde
+    cada elemento es anulado por cualquier múltiplo de $n$.
+    \[
+    \{M\ \vert\ \text{$M$ es un $\mathbb{Z}_n$ - módulo} \} = 
+    \{M \ \vert\ \text{$M$ es un $\mathbb{Z}$-módulo y $n\mathbb{Z} \cdot M = 0$}\}
+    \]
+\end{example}
+
+\begin{example}
+    Sean $R$ un anillo, $_RM$ y $R \xrightarrow{\lambda} \End(M)$ un morfismo de anillos
+    tal que $ax = (\lambda(a))(x)$. Entonces el núcleo de $\lambda$ es
+    \[
+        \ker(\lambda) := \{a \in R \ \vert\ \forall x \in M\ (ax = 0) \} = \{a \in R\ \vert\ \lambda(a) = \bar{0}\}
+    \]
+
+    Por consiguiente, $\ker(\lambda) = \mathrm{an}_i({}_RM)$.
+\end{example}
+
+\begin{lemma}
+    Sean $R$ un anillo, $_RM$ y $R \xrightarrow{\lambda} \End(M)$ un morfismo de anillos
+    tal que $ax = (\lambda(a))(x)$.
+    \begin{enumerate}
+        \item $\lambda$ es monomorfismo si y solo si $\mathrm{an}_R(M) = \{0_M\}$.
+        \item $\mathrm{an}_R(M) = R \iff M = \{0_M\}$
+    \end{enumerate}
+\end{lemma}
+
+\begin{definition}
+    Sean $R$ un anillo, $_RM$ y $R \xrightarrow{\lambda} \End(M)$ un morfismo de anillos
+    tal que $ax = (\lambda(a))(x)$. Si $\mathrm{an}_R(M) = \{0_M\}$ (o equivalentemente $\lambda$ es monomorfismo) 
+    entonces decimos que $M$ es un módulo fiel.
+\end{definition}
+
+\begin{proposition}
+    Si $D$ es un anillo con división, $V$ un $D$-módulo izquierdo y $B$ una $D$-base de $V$, entonces $V$ es un
+    $D$-módulo fiel.
+\end{proposition}
+
+\begin{example}
+    El módulo $_\mathbb{Z}\mathbb{Z}_4 = \{0,1,2,3\}$ no es fiel en tanto que 
+    $\mathrm{an}_\mathbb{Z}(\mathbb{Z}_4) = 4\mathbb{Z}$.
+\end{example}
+
+\begin{theorem}
+    Si $\{_RM_i\}_{i \in I}$ es una familia de $R$-módulos izquierdos, entonces el producto
+    $\prod\limits_{i \in I} M_i$ es un $R$-módulo,
+    tomando la suma coordenada a coordenada.
+\end{theorem}
+
+\begin{definition}
+    Sea $\{M_i\}_{i \in I}$ una familia de $R$-modulos. El coproducto se dicha familia se define como
+    \[
+        \coprod\limits_{i \in I} M_i := \{f \in \prod\limits_{i \in I} M_i \ \vert\ \supp(f)\ \text{es finito}\}
+    \]
+\end{definition}
+
+\begin{lemma}
+    Sea $\{M_i\}_{i \in I}$ una familia de $R$-modulos. Entonces el coproducto $\coprod\limits_{i \in I} M_i$ es un
+    $R$-submódulo de $\prod\limits_{i \in I}M_i$.
+\end{lemma}
+
+\begin{remark}
+    \label{remark:coprod_delta}
+    Para toda $j \in I$, existe 
+    \begin{align*}
+        M_j &\xrightarrow{\delta_j^{(\_)}} \coprod\limits_{i \in I} M_i \\
+        m_j &\mapsto \delta_j ^{m_j}
+    \end{align*}
+    donde
+    \[
+    \delta_j^{m_j} : I \to \bigcup\limits_{i \in I} M_i
+    \]
+
+    \[
+    \delta_j ^{m_j} (i) = \begin{cases}
+        m_j & i = j\\
+        0 & i \neq j
+    \end{cases}  
+    \]
+    Entonces $\supp{(\delta_j ^{m_j})} = \{j\}$ y por lo tanto $\delta_j^{m_j} \in \coprod\limits_{i \in I}M_j$.
+\end{remark}
+
+\begin{notation}
+    Si en $\prod\limits_{i \in I} M_i$ se tiene que $M_i = {}_RM$, entonces
+    \[
+        _RM^{I} := \prod\limits_{i \in I}M_i    
+    \]
+\end{notation}
+
+\begin{notation}
+    Si en $\coprod\limits_{i \in I} M_i$ se tiene que $M_i = {}_RM$, entonces
+    \[
+        _RM^{(I)} := \coprod\limits_{i \in I} M_i    
+    \]
+\end{notation}
+
+\begin{remark}
+    Sea $R$ un anillo y $S$ un subanillo de $R$. Entonces $(R, +)$ es un $S$-submódulo izquierdo con la multiplicación
+    por escalar $S \times R \xrightarrow{\cdot} R$ dada por $(s,r) \xmapsto{\cdot} s\cdot r$.
+\end{remark}
+
+\begin{example}
+    Considerese a los cuaterniones $\mathbb{H}$. Entonces $(\mathbb{H}, +)$ es un $\mathbb{H}$-módulo izquierdo,
+    un $\mathbb{C}$-módulo izquierdo, un $\mathbb{R}$-módulo izquierdo, un $\mathbb{Q}$-módulo izquierdo y un $\mathbb{Z}$-módulo
+    izquierdo por la observación anterior.
+
+    Si consideramos $\mathbb{H}^{\mathbb{H}}$ y tomamos $i,j,k \in \mathbb{H}$, tenemos que $(ij)i = ki= j$, pero
+    $i(ij) = -j$. Esto demustra que la estructura de $(\mathbb{H}, +)$ como $\mathbb{H}$-módulo izquierdo no es la misma
+    que la de módulo derecho.
+\end{example}
+
+\begin{example}
+    Sea $M$ un grupo abeliano y $R = \End(M)$. Entonces $M$ es un $R$-módulo izquierdo con la función evaluación:
+    \begin{align*}
+        R \times M &\xrightarrow{ev} M\\
+        (f, x) &\mapsto f(x)
+    \end{align*}
+\end{example}
+
+\begin{definition}
+    Si $\{M_i\}_{i = 1}^{n}$ son submódulos no vacíos de un $R$-módulo izquierdo, definimos
+    \[
+        M_1 + \dots + M_n = \{m_1 + \dots + m_n\ \vert\ m_i \in M_i\}    
+    \]
+\end{definition}
+
+\begin{theorem}
+    Si $\{M_i\}_{i = 1}^{n}$ son submódulos no vacíos de un $R$-módulo izquierdo
+    \begin{enumerate}
+        \item $M_1 + \dots + M_n$ es un $R$-submódulo.
+        \item $M_1 + \dots + M_n = \picopar{\bigcup\limits_{i = 0}^{n} M_i}$.
+    \end{enumerate}
+    
+\end{theorem}
+
+\begin{example}
+    Consideremos $_\mathbb{Z}\mathbb{Z}$ y la familia $Z = \{\mathbb{Z}2, \mathbb{Z}3\}$. Entonces
+    \[
+        _\mathbb{Z}\mathbb{Z} = \mathbb{Z}2 + \mathbb{Z}3
+    \]
+\end{example}
+
+\begin{definition}
+    Un $R$-módulo izquierdo $M \neq \{0\}$ es simple si sus únicos submódulos son $\{0\}$ y $M$.
+\end{definition}
+
+\begin{lemma}
+    Un $R$-módulo izquierdo $M \neq \{0\}$ es simple si y solo si para toda $x \in M\smallsetminus\{0\}$ se tiene que
+    $M = \picopar{x}$.
+\end{lemma}
+
+\subsection{Morfismos de módulos}
+
+\begin{definition}
+    Si $_RM$ y $_RN$ son $R$-módulos, un $R$-morfismo o morfismo de $R$-módulos izquierdos de $M$ a $N$ es una función
+    \[_R\varphi : {}_RM \to {}_RN\] tal que:
+    \begin{enumerate}
+        \item $\varphi$ es un morfismo de grupos aditivos, es decir, $\varphi(a + b) = \varphi(a) + \varphi(b)$.
+        \item $\varphi(r \cdot m) = r \cdot (\varphi(m))$
+    \end{enumerate}
+\end{definition}
+
+\begin{example}
+    \begin{itemize}
+        \item Las funciones lineales entre espacios vectoriales son $R$-morfismos.
+        \item $\bar{0}: {}_RM \to {}_RN$ el morfismo cero es $R$-morfismo.
+        \item $\Id_R : {}_RM \to {}_RN$ el morfismo identidad es un $R$-morfismo.
+        \item Si $f:{}_RR \to {}_RM$ entonces $f(a) = f(a \cdot 1_R) = a \cdot f(1_R)$.
+        \item Si $_RM$, entonces $\forall m \in M$, $_RR \xmapsto{m \cdot (\_)} {}_RM$ es un $R$-morfismo.
+    \end{itemize}
+\end{example}
+
+\begin{lemma}
+    Si $\{_RM_i\}_{i \in I}$ es una familia de $R$-módulos izquierdos, entonces
+    \begin{align*}
+        \prod\limits_{i\in I}M_i &\xrightarrow{\pi_j}M_j\\
+        f &\mapsto f(j)
+    \end{align*}
+
+    la proyección hacia el $j$-ésimo $R$-módulo $M_j$ es un $R$-morfismo.
+\end{lemma}
+
+\begin{example}
+    Si $\bar{n} = \{1, \dots, n\}$, entonces $\mathbb{R}^{\bar{n}} = \{f:\bar{n} \to \mathbb{R} \ \vert\ f(i) \in \mathbb{R}\}$
+    es un $R$-morfismo.
+\end{example}
+
+\begin{remark}
+    El soporte de $f \in \prod\limits_{i\in I}M_i$ es 
+    \[
+        \supp(f) = \{i \in I\ \vert\ f(i) \neq 0_i\}.
+    \]
+
+    Además, $\supp(\bar{0}) = \varnothing$.
+\end{remark}
+
+\begin{lemma}
+    $M_j \xrightarrow{\delta_j^{(\_)}} \coprod\limits_{i \in I} M_i$ como fue definida en la Observación \ref{remark:coprod_delta} 
+    es un $R$-morfismo.
+\end{lemma}
+
+\begin{example}
+    Consideremos a $\mathbb{Z}_3$ grupo abeliano. Definimos
+    \begin{align*}
+        \mathbb{Z}_3 &\xrightarrow{\varphi} \mathbb{Z}_3\\
+        \bar{0} &\mapsto \bar{0}\\
+        \bar{1} &\mapsto \bar{2}\\
+        \bar{2} &\mapsto \bar{1}
+    \end{align*}
+
+    Además, $\End(\mathbb{Z}_3) = \{0, \varphi, \Id\}$.
+    Tenemos que
+    \begin{align*}
+        \mathbb{Z}_3 &\xrightarrow{\psi} \End(\mathbb{Z}_3)\\
+        \bar{0} &\mapsto 0\\
+        \bar{1} &\mapsto \Id\\
+        \bar{2} &\mapsto \varphi
+    \end{align*}
+    es un ismorfismo de anillos. Así, $\mathbb{Z}_3 \simeq \End(\mathbb{Z}_3)$, pero no hay morfismos no triviales
+    de $\mathbb{Z}_2$ a $\mathbb{Z}_3$, por lo tanto $\mathbb{Z}_3$ no es un $\mathbb{Z}_2$-módulo.
+\end{example}
+
+\begin{theorem}
+    Sean $R,S,S'$ anillos, $\varphi:R \to S$ un homomorfismo de anillos, $\varphi':R \twoheadrightarrow S'$ homomorfismo
+    suprayectivo de anillos y $K = \ker(\varphi)$, $K' = \ker(\varphi')$. Si $K' \subseteq K$, entonces hay un único
+    morfismo de anillos $\psi:S' \to S$ tal que el siguiente diagrama conmuta:
+    \[
+    \begin{tikzcd}
+        R \arrow[r, "\varphi'"] \arrow[d, "\varphi"'] & S' \arrow[ld, dashed, "\exists! \psi"] \\
+        S
+    \end{tikzcd}
+    \]
+\end{theorem}
+
+\begin{remark}
+    Si $M$ es un $R$-módulo, tenemos un homomorfismo de anillos 
+    $\lambda:R \to \End(M)$. Sean $K = \ker(\lambda) = \mathrm{an}_i(M)$,
+    $I$ un ideal de $R$ tal que $I \subseteq K$ y $\pi: R \to R/I$ la
+    proyección canónica. Entonces por el teorema anterior:
+    \[
+    \begin{tikzcd}
+        R \arrow[r, two heads, "\pi"] \arrow[d, "\lambda"'] & R/I \arrow[ld, dashed, "\exists! \psi"]\\
+        \End(M)
+    \end{tikzcd}
+    \]
+
+    Así, para cada $I \subseteq \mathrm{an}_i(M)$ le damos a $M$ una
+    estructura de $R/I$-módulo
+
+    \begin{align*}
+        \psi: R/I \times M &\to \End(M)\\
+        (a + I, x) &\mapsto x
+    \end{align*}
+\end{remark}
+
+\begin{remark}
+    Si $I$ es un ideal de $R$ contenido en el anulador $K$ de $_RM$,
+    entonces el siguiente teorema establece que la retícula de
+    $R/I$-submódulos de $M$ coincide con la retícula de $R$-submódulos.
+\end{remark}
+
+\begin{theorem}
+    Sean $M$ un $R$-módulo izquierdo, $I$ un ideal de $R$ contenido
+    en $K = \mathrm{an}_i(M)$ y $N$ un subgrupo de $M$. Entonces
+    \begin{enumerate}
+        \item $N$ es un $R$-submódulo de $M \iff N$ es $R/I$-submódulo de
+        ${}_{R/I}M$
+        
+        \item $M$ es fiel como $R/I$-módulo $\iff$ $I = \mathrm{an}_i(M)$
+    \end{enumerate}
+\end{theorem}
+
+\begin{example}
+    Sea $M$ un $\mathbb{Z}$-módulo no cero y finito. Entonces:
+    \begin{enumerate}
+        \item $\mathrm{an}_i(M) \neq \picopar{0}$ es un ideal propio de $\mathbb{Z}$.
+        
+        \item  $M$ es un $\mathbb{Z}_{\mathrm{an}_i(M)}$-módulo.
+    \end{enumerate}
+\end{example}
+
+\begin{example}
+    \begin{itemize}
+        \item Consideremos $M = \mathbb{Z}_2 \times \mathbb{Z}_3$ 
+        $\mathbb{Z}$-módulo. Entonces \[\mathrm{an}_i(M) = \mathbb{Z}_2 \times \mathbb{Z}_3 = \mathbb{Z}_6\]
+
+        Por lo tanto, $\mathbb{Z}_2 \times \mathbb{Z}_3$ es un $\mathbb{Z}_6$-módulo.
+
+        \item Consideremos $M = \mathbb{Z}_2 \times \mathbb{Z}_2$ como
+        $\mathbb{Z}$-módulo. Entonces $\mathrm{an}_i(M) = \mathbb{Z}_2$.
+        Por lo tanto, $M$ es un $\mathbb{Z}_2$-módulo.
+    \end{itemize}
+\end{example}
+
+\subsection{Propiedades de $\Hom$}
+\begin{theorem}
+    Sean $M, N, K \in \cat{RMod}, n \in \mathbb{N}$ y $R$ anillo. Entonces:
+    \begin{itemize}
+        \item $\Hom_R(M \oplus N, K) \cong \Hom(M, K) \oplus \Hom(N, K)$.
+        \item $\Hom_R(R,R) \cong R$
+        \item $\Hom(R, M) \cong M$
+        \item $\Hom(R^n, R) \cong R^{n}$
+        \item $\Hom_R(\coprod M_i, N) \cong \prod \Hom_R(M_i, N)$
+        \item $\Hom_R(\prod M_i, N) \cong \prod \Hom(M_i, N)$
+    \end{itemize}
+\end{theorem}
+
+\subsection{Módulos libres}
+
+\begin{definition}
+    Si $X \subseteq {}_RM$ diremos que:
+    \begin{enumerate}
+        \item $X$ genera a $_RM$ si y solo si $_R\picopar{X} = RM$ y lo denotamos también por 
+        \[X \xhookrightarrow[\mathrm{gen}]{} {}_RM\]
+
+        \item $X$ es linealmente independiente si y solo si \[r_1 x_1 + \dots + r_n x_n = 0_M\] con $r_i \in R$, $x_i \in X$
+        para $i \in \{1, \dots, n\}$ implica que $r_i = 0$ para toda $i$. Lo denotamos también por
+        \[X \xhookrightarrow[l.i.]{} {}_RM\]
+        
+        \item $X$ es una base de $_RM$ si y solo si $X$ es linealmente independiente y $X$ genera a $_RM$.
+        
+        \item $_RM$ es un módulo libre si y solo si tiene una base.
+    \end{enumerate}
+\end{definition}
+
+\begin{example}
+    \begin{itemize}
+        \item El $R$-módulo cero es libre.
+        \item $_\mathbb{Z}\mathbb{Z}$ es un módulo libre con base $\{1\}$ o $\{-1\}$.
+        \item El $R$-módulo $_RR$ es libre con base $\{u\}$ la unidad en $R$.
+        \item $\mathbb{R}^{n}$ es libre.
+        \item Si $M$ y $N$ son $R$-módulos libres, entonces $M \times N$ es un módulo libre.
+    \end{itemize}
+\end{example}
+
+\begin{example}
+    Un $R$-módulo que no es libre es $_{\mathbb{Z}_6}\mathbb{Z}_6$, pues 
+    $_{\mathbb{Z}_6}\picopar{\{\bar{2}\}} = \{\bar{0}, \bar{2}, \bar{4}\}$ y sus subconjuntos no son linealmente independientes.
+    Por lo tanto $_{\mathbb{Z}_6}\picopar{\bar{2}}$ no es libre.
+\end{example}
+
+\begin{lemma}
+    Dado $_RM$, \[\{X \in \mathcal{P}(M) \ \vert\ X \xhookrightarrow[\mathrm{gen}]{} {}_RM\}\] es una familia de caracter finito.
+\end{lemma}
+
+\begin{theorem}
+    Todo $_RM$ tiene conjuntos linealmente independientes máximos. Esto es, existe $Y \subseteq {}_RM$ tal que
+    $Y$ es linealmente independiente y si $Y \subsetneqq Z$ entonces $Z$ no es linealmente independiente.
+\end{theorem}
+
+\begin{theorem}
+    Si $R$ es un anillo con división, entonces todo $_RM$ tiene una base.
+\end{theorem}
+
+\begin{lemma}
+    Si $I$ es un conjunto y $R$ es un anillo, entonces $R^{(I)}$ es un $R$-submódulo de $R^{I}$ libre.
+\end{lemma}
+
+\begin{lemma}
+    Si $X$ es un conjunto, $R^(X)$ es libre con base $\{\delta_x\}_{x \in X}$, donde $\delta_x: X \to \mathbb{R}$
+    es tal que
+    \[
+    \delta_x (y) = \begin{cases}
+        1 & x = y\\
+        0 & x \neq y
+    \end{cases}    
+    \]
+\end{lemma}
+
+\begin{definition}
+    Una pareja $(_RF, X \xrightarrow{\varphi} F)$ tiene la propiedad universal de los módulos libres (PUML) si para todo
+    $_RM$ y toda función $g: X \to _RM$ existe un único $R$-morfismo $\psi: F \to M$ tal que el siguiente diagrama conmuta:
+
+    \[
+        \begin{tikzcd}
+            X \rar{\varphi} \arrow[dr, "\forall g"'] & {}_RF \dar[dashrightarrow]{\exists!\psi}\\
+            & F
+        \end{tikzcd}    
+    \]
+\end{definition}
+
+\begin{lemma}
+    $(R^{(X)}, \{\delta_x\}_{x \in X} \xhookrightarrow{i} R^{(X)})$ tiene la PUML.
+\end{lemma}
+
+\begin{lemma}
+    Si $(_RF, X \xrightarrow{f} F)$ tiene la PUML, entonces
+    \begin{enumerate}
+        \item $f(X) = \{f(x) \ \vert\ x \in X\} \xhookrightarrow[\mathrm{gen}]{}{}_RF$
+        \item $f(X) \xhookrightarrow[l.i.]{} {}_RF$
+        \item $f$ es inyectiva.
+    \end{enumerate}
+\end{lemma}
+
+\begin{theorem}
+    Si $B \xhookrightarrow[\mathrm{base}]{} {}_RF$ y $X \xtwoheadrightarrow{f} B \xhookrightarrow{i}{}_RF$ entonces
+    $(F, X \xrightarrow{i f} F)$ tiene la PUML.
+\end{theorem}
+
+\begin{example}
+    Consideremos $R$ no trivial.
+    \begin{itemize}
+        \item $_R0$ es libre con base $\varnothing$.
+
+        En efecto, como el siguiente diagrama conmuta pues $\bar{0}\varphi = \varphi$, entonces 
+        $(\{0_R\}, \varnothing \xtwoheadrightarrow{\varphi} \{0\})$ tiene la PUML.
+
+        \[
+        \begin{tikzcd}
+            \varnothing \arrow[r, two heads, "\varphi"] \arrow[dr, "\varphi"'] & {}_R0 \arrow[d, dashed, "\exists \bar{0}"] \\
+            & {}_RM
+        \end{tikzcd}    
+        \]
+
+        \item $_RR$ es libre con base $\{1\}$.
+        
+        En efecto, el siguiente diagrama conmuta donde \[\theta(r) = \theta(r \cdot 1) = r \cdot \theta(1) = r\cdot f(1)\]
+        \[
+        \begin{tikzcd}
+            \{1_R\} \arrow[r, two heads, "i"] \arrow[dr, "f"'] & R \arrow[d, dashed, "\exists {}_R\theta"] \\
+            & {}_RM
+        \end{tikzcd}    
+        \]
+
+        entonces $(R, \{1\} \xtwoheadrightarrow{i} R)$ tiene la PUML.
+    \end{itemize}
+\end{example}
+
+\begin{example}
+    Un módulo libre para el cual un subconjunto linealmente independiente no se puede extender a una base:
+
+    Considerar $R = \mathbb{Z} = M$. Entonces $_RM$ tiene por bases a $\{1\}$ o a $\{-1\}$.
+    Notese que $\{2\}$ es linealmente independiente pero no genera a $_RM$. Más aún, de suponer que existe una base
+    que contiene a $\{2\}$ se llega a una contradicción.
+
+    Por lo tanto, $\{2\}$ no se puede extender a una base para $M$.
+\end{example}
+
+\begin{example}
+    Un módulo libre $M$ para el cual existe un subconjunto $X$ que genera a $M$ pero $X$ no contiene una base de $M$.
+
+    Considerar $R = \mathbb{Z} = M$. Sea $X = \{m,n\}$ con $m,n \in M\smallsetminus\{1\}$ tales que $\gcd(m,n) = 1$.
+    Entonces $X$ genera a $M$. En particular si $m = 2, n = 3$, entonces $X$ genera a $M$ pero ni $\{2\}$ o $\{3\}$
+    generan a $M$.
+\end{example}
+
+\begin{example}
+    Un módulo libre que tiene bases de distintas cardinalidades.
+
+    Considerese $A = \mathbb{H}$. Sea $V$ el espacio vectorial de los polinomios con indeterminada $X$ sobre $A$.
+    Sea $R = \End_\mathbb{H}(V)$ el anillo $\mathscr{L}(V)$. Consideremos $_RR$ módulo regular. Tenemos que
+    $_RR$ es cíclico con base $\{\Id\}$. Se puede ver ue para cada número entero positivo existe una $R$-base
+    $B_n = \{f_1, \dots, f_n\}$ de $_RR$ que tiene $n$ elementos.
+
+    Sea $B = \{x^n \vert n \in \mathbb{N}\}$ la $\mathbb{H}$-base canónica de $V = \mathbb{H}[X]$.
+
+    \[
+    \begin{matrix*}
+            & f_1 & f_2 & f_3 & \dots & f_n \\
+        x^0 & x^0 &  0  &  0  &       &  0  \\
+        x^1 &  0  & x^0 &  0  &       &  0  \\
+        x^2 &  0  &  0  & x^0 &       &  0  \\
+        \vdots &  \vdots  &  \vdots  & \vdots &       &  \vdots  \\
+        x^{n-1} &  0  &  0  & 0 &       &  x^{n-1}  \\
+        x^n & x^1 &  0  &  0  &       &  0  \\
+        x^{n+1} &  0  & x^1 &  0  &       &  0  \\
+        \vdots &  \vdots  &  \vdots  & \vdots &       &  \vdots  \\
+        x^{2n-1} &  0  &  0  & 0 &       &  x^{1}  \\
+        \vdots &  \vdots  &  \vdots  & \vdots &       &  \vdots  \\
+        x^{kn} & x^k &  0  &  0  &       &  0  \\
+        x^{kn+1} &  0  & x^k &  0  &       &  0  \\
+        \vdots &  \vdots  &  \vdots  & \vdots &       &  \vdots  \\
+        x^{(k+1)n-1} &  0  &  0  & 0 &       &  x^{k}  \\
+        \vdots &  \vdots  &  \vdots  & \vdots &       &  \vdots  \\
+    \end{matrix*}    
+    \]
+
+    Son linealmente independientes.
+\end{example}
+
+\begin{remark}
+    El cociente de módulos libres no es necesariamente un módulo libre. En efecto, considerese $\mathbb{Z}$, el cual es libre, pero $\mathbb{Z}/n\mathbb{Z}$ no es libre para $n = 6$.
+\end{remark}
+
+\begin{remark}
+    El submódulo de un módulo libre no necesariamente es libre.
+    En efecto, considerese $M$ un módulo libre y $x \in \mathrm{Tor}(M)$ un elemento de torsión. Entonces el generado $\picopar{x}$ no es libre.
+\end{remark}
+
+\begin{proposition}
+    Sea $M$ un $R$-módulo. Son equivalentes:
+    \begin{enumerate}
+        \item $M$ es libre con base $\{x_i\}_{i \in I}$.
+        \item Para cada $i \in I$, sea $\varphi_i: R \to M$ tal que $\varphi_i(a) = ax_i$. 
+        Entonces $\varphi = \coprod\limits_{i \in I}\varphi_i:R^{(I)} \to M$ es un isomorfismo. En otras palabras,
+        $R^{(I)} \cong \bigoplus\limits_{i \in I} M_i$
+        \item Para todo $R$-módulo $N$ y para todo subconjunto $\{y_i\}_{i \in I} \subseteq N$ existe un único morfismo $f:M \to N$ tal que $f(x_i) = y_i$ para toda $i \in I$.
+    \end{enumerate}
+\end{proposition}
+
+\begin{corollary}
+    Sean $M,N$ $R$-módulos. Si $\{x_i\}_{i \in I}$ es base, entonces $f:M \to N$ tal que $f(x_i) = y_i\ \forall i \in I$ es un isomorfismo.
+\end{corollary}
+
+\begin{remark}
+    Si $\{M_i\}_{i \in I}$ es una familia de $R$-módulos tal que $M_i$ es libre para toda $i \in I$ con base $\{x_{ij}\}_{j \in J}$, entonces $\coprod\limits_{i \in I}M_i$ es libre con base $\bigcup\limits_{i \in I, j \in J} x_{ij}$
+\end{remark}
+
+\begin{proposition}
+    Sea $M$ un $R$-módulo. Entonces existe un $R$-módulo libre $L$ y un epimorfismo $f:L \twoheadrightarrow M$. Más aún, \[L/\ker(f) \cong M\]
+\end{proposition}
+
+\subsection{Retículas}
+
+\begin{definition}
+    Un conjunto parcialmente ordenado (COPO) es una pareja $(X, \leq)$ donde $X$ es un conjunto y $\leq$ es un orden parcial
+    en $X$.
+\end{definition}
+
+\begin{definition}
+    Si $(X, \leq)$ es un COPO y $A \subseteq X$, entonces decimos que $b \in X$ es una cota superior para $A$ si para
+    toda $a \in A$ se tiene que $a \leq b$.
+
+    Al conjunto de las cotas superiores de $A$ lo denotamos por $A^{\uparrow}$.
+\end{definition}
+
+\begin{definition}
+    Si $(X, \leq)$ es un COPO y $A \subseteq X$, entonces decimos que $b \in X$ es una cota inferior para $A$ si para
+    toda $a \in A$ se tiene que $b \leq a$.
+
+    Al conjunto de las cotas inferiores de $A$ lo denotamos por $A^{\downarrow}$.
+\end{definition}
+
+\begin{definition}
+    Si $(X, \leq)$ es un COPO y $A \subseteq X$, entonces decimos que $s \in X$ es el mayor elemento de $A$ si
+    $s \in A$ y $s \in A^{\uparrow}$. Denotamos al elemento mayor por $\mathrm{may}(A)$.
+\end{definition}
+
+\begin{definition}
+    Si $(X, \leq)$ es un COPO y $A \subseteq X$, entonces decimos que $p \in X$ es el menor elemento de $A$ si
+    $p \in A$ y $p \in A^{\downarrow}$. Denotamos al elemento mayor por $\mathrm{men}(A)$.
+\end{definition}
+
+\begin{lemma}
+    Supóngase que $(X, \leq)$ es un COPO y $A \subseteq X$. 
+    \begin{itemize}
+        \item Si existe $\mathrm{may}(A)$, entonces éste es único.
+        \item Si existe $\men(A)$, entonces éste es único.
+    \end{itemize}
+\end{lemma}
+
+\begin{remark}
+    Si $(X, \leq)$ es un COPO y $A \subseteq X$, entonces $(A, \leq\RestrictTo{A})$ es un COPO, donde
+    $\leq\RestrictTo{A} = \leq \cap A\times A$.
+\end{remark}
+
+\begin{definition}
+    Sea $(X, \leq)$ un COPO y $A \subseteq X$. Decimos que $\mu$ es un máximo en $A$ si $\mu \in A$ y para cualesquiera $n \in A$
+    se tiene que si $\mu \leq n$ entonces $\mu = n$.
+\end{definition}
+
+\begin{example}
+    En el siguiente diagrama de Hasse, $1$ y $2$ son máximos pero no mayores.
+
+    \[
+    \begin{tikzpicture}
+        \matrix (A) [matrix of nodes, row sep=1.2cm]
+        {
+            1 & & 2 \\
+            & 0 \\
+        };
+        \draw (A-1-1)--(A-2-2);
+        \draw (A-1-3)--(A-2-2);
+    \end{tikzpicture}    
+    \]
+\end{example}
+
+\begin{definition}
+    Sea $(X, \leq)$ un COPO y $A \subseteq X$. Decimos que $s$ es un supremo para $A$ si $s = \men(A^\uparrow)$.
+\end{definition}
+
+\begin{definition}
+    Sea $(X, \leq)$ un COPO y $A \subseteq X$. Decimos que $u$ es un ínfimo para $A$ si $s = \may(A^\downarrow)$.
+\end{definition}
+
+\begin{definition}
+    Una retícula $(L, \leq, \wedge, \vee)$ es una tétrada tal que 
+    \begin{itemize}
+        \item $(L, \leq)$ es un COPO y
+        \item  para cualesquiera $a,b \in L$, 
+        \[
+            a \vee b := \men(\{a,b\}^\uparrow) \in L    
+        \]
+        \[
+            a \wedge b := \may(\{a,b\}^\downarrow) \in L    
+        \]
+    \end{itemize}
+\end{definition}
+
+\begin{definition}
+    Sea $L$ una retícula y $L_0 \subseteq L$. Decimos que
+    $L_0$ es una subretícula de $L$ si para cualquier $x,y \in L_0$ se
+    tiene que $x \wedge y \in L_0$ y $x \vee y \in L_0$.
+\end{definition}
+
+\begin{example}
+    Considerese la siguiente retícula $D(30)$ (los divisores de 30)
+    \[
+    \begin{tikzpicture}
+        \matrix (A) [matrix of nodes, row sep=1cm]
+        {
+            & 30 & \\
+            6 & 10 & 15 \\
+            2 & 3 & 5 \\
+            & 1 &\\
+        };
+        \draw (A-1-2)--(A-2-1);
+        \draw (A-1-2)--(A-2-2);
+        \draw (A-1-2)--(A-2-3);
+        \draw (A-2-2)--(A-3-1);
+        \draw (A-2-2)--(A-3-3);
+        \draw (A-2-1)--(A-3-1);
+        \draw (A-2-1)--(A-3-2);
+        \draw (A-2-3)--(A-3-2);
+        \draw (A-2-3)--(A-3-3);
+        \draw (A-3-1)--(A-4-2);
+        \draw (A-3-2)--(A-4-2);
+        \draw (A-3-3)--(A-4-2);
+    \end{tikzpicture}    
+    \]
+
+    Entonces
+    \[
+    \begin{tikzpicture}
+        \matrix (A) [matrix of nodes, row sep=1cm]
+        {
+            & 30 & \\
+            6 &  & 15 \\
+             & 3 &  \\
+        };
+        \draw (A-1-2)--(A-2-1);
+        \draw (A-1-2)--(A-2-3);
+        \draw (A-2-1)--(A-3-2);
+        \draw (A-2-3)--(A-3-2);
+    \end{tikzpicture}
+    \] es una subretícula de $D(30)$, y 
+    \[
+    \begin{tikzpicture}
+        \matrix (A) [matrix of nodes, row sep=1cm]
+        {
+            & 30 & \\
+            6 &  & 15 \\
+             & 1 &  \\
+        };
+        \draw (A-1-2)--(A-2-1);
+        \draw (A-1-2)--(A-2-3);
+        \draw (A-2-1)--(A-3-2);
+        \draw (A-2-3)--(A-3-2);
+    \end{tikzpicture}
+    \] no es una subretícula de $D(30)$
+\end{example}
+
+\begin{definition}
+    Una retícula $L$ es completa si para todo subconjunto $A$ de $L$, $A$ tiene supremo e ínfimo.
+\end{definition}
+
+\begin{example}
+    Las siguientes retículas son completas.
+    \begin{itemize}
+        \item $(\mathbb, \div,  \gcd, \mcm)$ es una retícula completa.
+        \item Si $X$ es totalmente ordenado, entonces es una retícula
+        completa donde el supremo es el máximo, y el ínfimo es el mínimo.
+        \item Si $V$ es un $K$-espacio vectorial, el conjunto de los
+        subespacios vectoriales con la inclusión es una retícula completa,
+        donde el supremo es la suma directa, y el ínfimo la intersección.
+    \end{itemize}
+    
+\end{example}
+
+\begin{lemma}
+    Si $L$ es una retícula completa, entonces $L$ tiene un elemento mayor y un elemento menor.
+\end{lemma}
+
+\begin{theorem}
+    $L$ es una retícula completa si y solo si $\vee: L \times L \to L$ y
+    $\wedge: L \times L \to L$ satisfacen:
+    \begin{itemize}
+        \item conmutatividad
+        \item asociatividad
+        \item absorción
+        \[x \vee (x \wedge y) = x\]\[x \wedge (x \vee y) = x\]
+        \item idempotencia
+    \end{itemize}
+\end{theorem}
+
+\begin{remark}
+    En una retícula, cada subconjunto finito tiene un supremo y un ínfimo.
+\end{remark}
+
+\begin{definition}
+    Una retícula es acotada si tiene un elemento menor y un elemento mayor. Se suele denotar por $0$ al elemento
+    menor y por $1$ al elemento mayor.
+\end{definition}
+
+\begin{remark}
+    Una retícula completa es acotada.
+\end{remark}
+
+\begin{example}
+    \begin{itemize}
+        \item Si $X$ es un conjunto, entonces $(\mathscr{P}(X), \subseteq, \cap, \cup, \varnothing, X)$ es una retícula
+        completa.
+        
+        \item Sea $_RM$. Denotemos por $_R[{}_R0, {}_RM] = \{N \subseteq M \ \vert\ N \leqslant_R M\}$.
+
+        Entonces $_R[{}_R0, {}_RM]$ es una retícula donde el ínfimo está dado por la intersección, y el supremo por el 
+        módulo generado por la unión.
+    \end{itemize}
+\end{example}
+
+\begin{lemma}
+    Si $\{L_i\}_{i \in I} \subseteq {}_R[0, M]$, entonces 
+    \[
+        \bigvee\limits_{i \in I} L_i = \{x_{i_1} + \dots + x_{i_n}\ \vert\ n \in \mathbb{N}, x_{i_j} \in L_{i_j}, i_j \in I\}
+    \]
+\end{lemma}
+
+\begin{notation}
+    \[
+        \bigvee\limits_{i \in I} L_i := \sum\limits_{i \in I} L_i
+    \]
+\end{notation}
+
+\begin{lemma}
+    $({}_R[{}_R0, {}_RM], \leq_R, \cap, \Sigma, {}_R0, {}_RM)$ es una retícula completa.
+\end{lemma}
+
+\begin{definition}
+    En una retícula acotada $L$, $b \in L$ es complemento para $a \in L$ si $a \vee b = 1$ y $a \wedge b = 0$.
+\end{definition}
+
+\begin{example}
+    En $(\mathscr{P}(X), \subseteq, \cap, \cup, \varnothing, X)$ el complemento es único.
+\end{example}
+
+\begin{example}
+    Considerese el siguiente orden parcial inducido por el diagrama de Hasse:
+
+    \[
+    \begin{tikzpicture}
+        \matrix (A) [matrix of nodes, row sep=1.2cm]
+        {
+            & 1 &\\
+            a & b & c\\
+            & 0 &\\
+        };
+        \draw (A-1-2)--(A-2-1);
+        \draw (A-1-2)--(A-2-2);
+        \draw (A-1-2)--(A-2-3);
+        \draw (A-2-1)--(A-3-2);
+        \draw (A-2-2)--(A-3-2);
+        \draw (A-2-3)--(A-3-2);
+    \end{tikzpicture}    
+    \]
+
+    En tanto que $a \wedge b = 0$ y $a \vee b = 1$, entonces $a$ es complemento de $b$. Más aún, $a$ es complemento de $c$
+    y también $b$ es complemento de $c$.
+\end{example}
+
+\begin{definition}
+    Una retícula $L$ es distributiva si para cualesquiera $a,b,c \in L$ ocurre que
+    \[
+        a \wedge (b \vee c) = (a \wedge b) \vee (a \wedge c)    
+    \]
+\end{definition}
+
+\begin{example}
+    Si $V$ es un $K$-espacio vectorial de dimensión mayor que $1$ con
+    la retícula de subespacios vectoriales, se tiene que esta retícula es
+    no distributiva. Puede considerar $K = \mathbb{Z}_2$ y $V = \mathbb{Z}_{2}^{2}$.
+
+    \[
+    \begin{tikzpicture}
+        \matrix (A) [matrix of nodes, row sep=1.2cm]
+        {
+            & $\mathbb{Z}_2 \times \mathbb{Z}_2$ &\\
+            $\{(1,0), (0,0)\}$ & $\{(0,1), (0,0)\}$ & $\{(0,0), (1,1)\}$\\
+            & $\{(0,0)\}$ &\\
+        };
+        \draw (A-1-2)--(A-2-1);
+        \draw (A-1-2)--(A-2-2);
+        \draw (A-1-2)--(A-2-3);
+        \draw (A-2-1)--(A-3-2);
+        \draw (A-2-2)--(A-3-2);
+        \draw (A-2-3)--(A-3-2);
+    \end{tikzpicture}    
+    \]
+\end{example}
+
+\begin{lemma}
+    En una retícula distributiva acotada $L$, si $a \in L$ tiene complemento, este es único.
+\end{lemma}
+
+\begin{example}
+    En $({}_R[\{\vec{0}\}, \mathbb{R}^2], \leq, \cap, \Sigma, \{\vec{0}\}, \mathbb{R}^2)$ considerese
+    \[W_1 = \{(a,0) \vert a \in \mathbb{R}\}\]\[W_2 = \{(0,a) \vert a \in \mathbb{R}\}\]
+    \[W_3 = \{(a,1) \vert a \in \mathbb{R}\}\] Como $W_1$ tiene por complementos a $W_3$ y a $W_2$, entonces
+    esta retícula no puede ser distributiva.
+\end{example}
+
+\begin{proposition}
+    Sea $L$ una retícula distributiva y sean $x,y,z \in L$ tales que
+    $x \vee y = x \vee z$ y $x \wedge y = x \wedge z$. Entonces $y = z$.
+\end{proposition}
+
+\begin{definition}
+    Una retícula $L$ es modular si para cualesquiera $a,b,c \in L$ con $b \leq a$ se tiene que 
+    \[a \wedge (b \vee c) = b \vee (a \wedge c)\]
+\end{definition}
+
+\begin{theorem}
+    Si $_RM$, entonces $({}_R[0,M], \leq, \cap, \Sigma)$ es modular.
+\end{theorem}
+
+\begin{definition}
+    \begin{itemize}
+        \item Un morfismo de COPOs es una función \[(A, \leq_A) \xrightarrow{f} (B, \leq_B)\] tal que 
+        \[a_1 \leq_A a_2 \implies f(a_1) \leq f(a_2)\]
+
+        \item Un isomorfismo de COPOs es un morfismo de COPOs cuya inversa es también un morfismo de COPOs.
+    \end{itemize}
+    
+\end{definition}
+
+\begin{remark}
+    Un isomorfismo de COPOs es un morfismo de COPOs biyectivo.
+\end{remark}
+
+\begin{theorem}
+    Son equivalentes:
+    \begin{enumerate}
+        \item $(A, \leq_A) \xrightarrow{f} (B, \leq_B)$ es un isomorfismo de COPOs.
+        \item $f$ es un morfismo de COPOs biyectivo.
+    \end{enumerate}
+\end{theorem}
+
+\begin{definition}
+    Sean $L, M$ retículas.
+    \begin{itemize}
+        \item $f: L \to M$ es un morfismo de retículas si
+        \begin{itemize}
+            \item  $f(a_1 \wedge_L a_2) = f(a_1) \wedge_M f(a_2)$
+            \item  $f(a_1 \vee_L a_2) = f(a_1) \vee_M f(a_2)$
+        \end{itemize}
+
+        \item $f: L \to M$ es un isomorfismo de retículas si tiene inversa y dicha inversa es también
+        un morfismo de retículas.
+    \end{itemize}
+\end{definition}
+
+\begin{lemma}
+    Un morfismo de retículas es un morfismo de COPOs.
+\end{lemma}
+
+\begin{lemma}
+    Sean $L, M$ retículas. Son equivalentes:
+    \begin{enumerate}
+        \item $f: L \to M$ es un isomorfismo de retículas.
+        \item $f: L \to M$ es un morfismo de retículas biyectivo.
+    \end{enumerate}
+\end{lemma}
+
+\begin{definition}
+    Sean $L,M$ retículas completas. $f: L \to M$ es un morfismo de retículas completas si
+    \begin{itemize}
+        \item $f$ es un morfismo de retículas.
+        \item $f(0_L) = 0_M$ y $f(1_L) = 1_M$.
+    \end{itemize}
+
+    Decimos que $f$ es un isomorfismo de retículas completas si además de ser un morfismo de retículas completas
+    satisface que tiene inversa y su inversa es también un morfismo de retículas completas.
+\end{definition}
+
+\begin{theorem}
+    Sean $L, M$ retículas completas. Son equivalentes:
+    \begin{enumerate}
+        \item $f: L \to M$ es un isomorfismo de retículas completas.
+        \item $f: L \to M$ es un isomorfismo de COPOs.
+    \end{enumerate}
+\end{theorem}
+
+\begin{theorem}
+    Sea $_RM \xrightarrow{f} {}_RN$. Se satisface lo siguiente:
+    \begin{enumerate}
+        \item $A \leq_R M \implies f(A) \leq {}_RN$
+        \item $B \leq_R N \implies f^{-1}(B) \leq {}_RM$
+        \item $f(M) \leq {}_RN$
+        \item $\ker(f) = f^{-1}(\{0_N\}) \leq {}_RM$
+    \end{enumerate}
+\end{theorem}
+
+\begin{lemma}
+    Sea $_RM \xrightarrow{f} {}_RN$ $R$-morfismo. Se satisface lo siguiente:
+    \begin{enumerate}
+        \item $A \leq {}_RM \implies f^{-1}(f(A)) = A + \ker(f)$
+        \item $B \leq {}_RN \implies f(f^{-1}(B)) = B \cap f(M)$
+    \end{enumerate}
+\end{lemma}
+
+\section{Teoremas de isomorfismo para módulos}
+
+\begin{theorem}[Primer teorema de isomorfismo]
+    Si $M \xrightarrow{f} N$ es un $R$-morfismo, entonces
+    \begin{align*}
+        M/\ker(f) &\xrightarrow{\bar{f}} f(M)\\
+        \bar{m} =: m + \ker(f) &\mapsto f(m)
+    \end{align*}
+
+    es un isomorfismo.
+\end{theorem}
+
+\begin{theorem}[Segundo teorema de isomorfismo]
+    Si $_RA,{}_RB \in {}_R[{}_R0, M]$, entonces 
+    \[\frac{A+B}{A} \simeq \frac{B}{A \cap B}\]
+\end{theorem}
+
+\begin{theorem}[Tercer teorema de isomorfismo]
+    Si $_RA \leq {}_RB \leq {}_RM$, entonces
+    \begin{align*}
+        M/A &\xtwoheadrightarrow{\varphi} M/B\\
+        m + A &\mapsto m + B
+    \end{align*}
+
+    es un morfismo suprayectivo y \[\frac{M/A}{B/A} \simeq M/B\]
+\end{theorem}
+
+\begin{theorem}[Teorema de la correspondencia]
+    Si $M \xtwoheadrightarrow{f} N$ es un $R$-morifmso suprayectivo,
+    entonces
+    \begin{align*}
+        [\ker(f), M] &\xrightarrow{\overrightarrow{f}} {}_R[{}_R0, N]\\
+        A \mapsto f(A)
+    \end{align*}
+
+    es un isomorfismo de retículas completas, cuyo inverso es
+    \begin{align*}
+        {}_R[{}_R0, N] &\xrightarrow{\overleftarrow{f}} [\ker(f), M]\\
+        B &\mapsto f^{-1}(B)
+    \end{align*}
+\end{theorem}
+
+\begin{remark}
+    Si $A \leq_R M$ y $M \xtwoheadrightarrow{\pi} M/A$, entonces
+    \[
+        [A,M] \simeq [A/A, M/A] 
+    \]
+\end{remark}
+
+\begin{remark}
+    Si $\{L_i\}_{i \in I}$ es una familia de submódulos de $M$ que
+    contienen a $A$, entonces
+    \[
+        (\bigcap\limits_{i \in I} L_i)/A = \overrightarrow{\pi}(\bigcap\limits_{i \in I} L_i) = \bigcap\limits_{i \in I}\overrightarrow{\pi}(L_i) = \bigcap\limits_{i \in I}(\frac{L_i}{A})    
+    \]
+
+    \[
+        (\sum\limits_{i \in I} L_i) / A = 
+        \overrightarrow{\pi}(\sum\limits_{i \in I} L_i) = 
+        \sum\limits_{i \in I}(\pi(L_i)) = 
+        \sum\limits_{i \in I} \frac{L_i}{A}
+    \]
+\end{remark}
+
+\begin{remark}
+    Si $M \xtwoheadrightarrow{f} N$ entonces $[{}_R0, M] \xtwoheadrightarrow{\overrightarrow{f}} [{}_R0, N]$.
+\end{remark}
+
+\section{Módulos simples y semisimples}
+
+\begin{notation}
+    Introducimos la siguiente notación:
+    \begin{itemize}
+        \item $_R[{}_R0, M) = \{N \ \vert\ N \lneq M\}$
+        \item $_R({}_R0, M] = \{N \ \vert\ {}_R0 \lneq N \leq M\}$
+    \end{itemize}
+\end{notation}
+
+\subsection{Módulos simples}
+
+\begin{definition}
+    $_RS$ es simple si y solo si $S$ es mínimo en $_RS$.
+\end{definition}
+
+\begin{theorem}
+    Son equivalentes:
+    \begin{enumerate}
+        \item $_RS$ es simple.
+        \item $_R0$ es máximo en $_RS$.
+        \item $_RS \neq {}_R0$ y $ \card{[0, S]} = 2$
+        \item $_RS \neq {}_R0$ y $\forall x \in S \smallsetminus\{0\}: Rx = S$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{remark}
+    Son equivalentes:
+    \begin{enumerate}
+        \item $N$ es submódulo máximo de $M$
+        \item $M/N$ es simple.
+    \end{enumerate}
+\end{remark}
+
+\begin{proposition}
+    Sean $R$ un anilo, $.I$ un ideal izquierdo de $R$.
+    Si $.I \lneq .R$, entonces existe $.J \leq R$ máximo tal que $I \leq J$,
+    es decir $.J \lneq R \iff I \not\in J$
+\end{proposition}
+
+\begin{theorem}
+    Todo módulo $_RM \neq {}_R0$ finitamente generado tiene
+    submódulos máximos.
+\end{theorem}
+
+\begin{lemma}
+    Si $R$ es un anillo no trivial, son equivalentes:
+    \begin{enumerate}
+        \item $R$ es anillo con división.
+        \item $_RR$ es simple.
+    \end{enumerate}
+\end{lemma}
+
+\begin{lemma}
+    Si $R$ es no trivial, entonces existen $R$-módulos simples:
+    Si $_RI \leq R$ es submódulo máximo, entonces $R/I$ es simple.
+\end{lemma}
+
+\begin{theorem}
+    Si $R$ es un anillo no trivial, son equivalentes:
+    \begin{enumerate}
+        \item $R$ es un anillo con división.
+        \item Todo $_RM$ es libre.
+    \end{enumerate}
+\end{theorem}
+
+\begin{notation}
+    Si $L$ es una retícula y $a \leq b$ en $L$, entonces $[a,b] := b/a$.
+\end{notation}
+
+\begin{theorem}
+    Si $L$ es una retícula modular, entonces
+    \[
+        \frac{a \vee b}{b} \simeq \frac{a}{a \wedge b}    
+    \]
+\end{theorem}
+
+\begin{definition}
+    $_\mathbb{Z}D$ es divisible si y solo si $zD = D$ para toda $z \in \mathbb{Z}\smallsetminus\{0\}$.
+\end{definition}
+
+\begin{example}
+    Como $z \mathbb{Q} = \mathbb{Q}$, entonces $\mathbb{Q}$ es divisible.
+\end{example}
+
+\begin{theorem}
+    Para $_\mathbb{Z}D \neq {}_\mathbb{Z}0$ son equivalentes:
+    \begin{enumerate}
+        \item $zD$ es divisible.
+        \item $\forall n \in \mathbb{Z}^{+}: nD = D$
+        \item $\forall p \in \mathbb{Z}^{+}$ primo: $pD = D$.
+        \item $_\mathbb{Z}D$ no tiene submódulos máximos.
+    \end{enumerate}
+\end{theorem}
+
+\begin{notation}
+    En $_R[{}_R0, M]$, si $B$ es un complemento de $A$, escribimos
+    $M = A \oplus B$.
+\end{notation}
+
+\begin{example}
+    En $_\mathbb{Z}[0, \mathbb{Z}]$, los únicos elementos que tienen complementos son
+    $_\mathbb{Z}0$ y $_\mathbb{Z}\mathbb{Z}$
+\end{example}
+
+\subsection{Módulos semisimples}
+
+\begin{definition}
+    Decimos que $_RM$ es semisimple si todos los submódulos de $M$ tienen
+    complemento.
+\end{definition}
+
+\begin{example}
+    $_DV$ un $D$-espacio vectorial es semisimple si $D$ es un anillo con división.
+\end{example}
+
+\subsubsection{Módulos inescindibles}
+
+\begin{definition}
+    Decimos que $_RM$ es inescindible si sus únicos submódulos con 
+    complemento son exactamente $_R0$ y $M$.
+\end{definition}
+
+\begin{lemma}
+    $_RM$ es inescindible si y solo si 
+    \begin{itemize}
+        \item $M \neq {}_R0$ y
+        \item $M = A \oplus B \implies A = 0$ o $A = M$.
+    \end{itemize}
+\end{lemma}
+
+\begin{example}
+    \begin{enumerate}
+        \item Un simple es un inescindible.
+        \item $_\mathbb{Z}\mathbb{Z}$ es inescindible.
+    \end{enumerate}
+\end{example}
+
+\subsubsection{Seudocomplementos y submódulos esenciales}
+
+\begin{definition}
+    Si $L$ es una retícula con $0$, decimos que $b \in L$ es un seudocomplemento de $a \in L$ si $b$ es máximo en $\{c \in L \ \vert\ a \wedge c = 0\}$
+\end{definition}
+
+\begin{example}
+    En $_\mathbb{Z}\mathbb{Z}$ un seudocomplemento de $2\mathbb{Z}$ es $_\mathbb{Z}0$.
+\end{example}
+
+\begin{example}
+    Si $_DV$ es un espacio vectorial sobre un anillo con división $D$, y
+    $W \leq {}_DV$ es un subespacio, entonces un complemento para $W$
+    es un seudocomplemento de $W$.
+\end{example}
+
+\begin{lemma}
+    Si $_RM = A \oplus B$, entonces $B$ es un seudocomplemento de $A$.
+\end{lemma}
+
+\begin{theorem}
+    Si $_RA \leq _RM$, entonces exise $_RB \leq {}_RM$ seudocomplemento de $_RA$.
+\end{theorem}
+
+\begin{definition}
+    $_RA \leq {}_RM$ es esencial si $_R0$ es un seudocomplemento de $_RA$.
+    Denotamos este hecho por $A \leq_{es} M$ ($A$ es esencial en $M$)
+\end{definition}
+
+\begin{lemma}
+    Si $_RA \leq _RM$, son equivalentes:
+    \begin{enumerate}
+        \item $A$ es esencial en $M$.
+        \item Si $_R0 \neq B \leq {}_RM$, entonces $A \cap B \neq {}_R0$.
+        \item $_RA\cap{}_RB = {}_R0 \implies B = {}_R0$.
+        \item $\forall x \in M \smallsetminus \{0\}\ \exists r \in R: rx \in A \smallsetminus \{0\}$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{example}
+    $_\mathbb{Z}\mathbb{Z} \leq_{es} {}_\mathbb{Z}\mathbb{Q}$.
+\end{example}
+
+\begin{lemma}
+    $_RM$ es semisimple si $\forall {}_RA \leq M\ \exists{}_RB \leq M: M = A \oplus B$.
+\end{lemma}
+
+\begin{lemma}
+    Un submódulo de un semisimple es semisimple.
+\end{lemma}
+
+\begin{lemma}
+    Un cociente de un semisimple es semisimple.
+\end{lemma}
+
+\subsubsection{Familias independientes de submódulos}
+
+\begin{lemma}
+    Un módulo $_RM \neq {}_0R$ semisimple  tiene un submódulo simple.
+\end{lemma}
+
+\begin{definition}
+    Una familia $\{N_i\}_{i \in I}$ de submódulos de $_RM$ es
+    independiente si y solo si para toda $j \in I$ se tiene que
+    \[
+        N_j \cap (\sum\limits_{i \in I \setminus\{j\}}N_i) = {}_R0     
+    \]
+\end{definition}
+
+\begin{example}
+    Si $N \leq {}_RM$, entonces $\{N\}$ es independiente, pues
+    $N \cap \sum \varnothing = N \cap 0 = 0$.
+\end{example}
+
+\begin{remark}
+    $\{.A, .B\}$ es independiente si y solo si $A \cap B = 0$.
+\end{remark}
+
+\begin{notation}
+    Si $\{N_i\}_{i \in I}$ es independiente, escribiremos $\sum\limits_{i \in I} N_i = \bigoplus\limits_{i \in I} N_i$.
+\end{notation}
+
+\begin{lemma}
+    La familia \[\mathscr{F} = \{\{N_i\}_{i \in I}\ \vert\ \{N_i\}_{i\in I}\ \text{es independiente}\}\] es de caracter finito.
+\end{lemma}
+
+\begin{corollary}
+    Todo módulo $_RM$ tiene familias independientes máximas de submódulos.
+\end{corollary}
+
+\begin{remark}
+    Análogamente a la demostración del lema anterior, cada familia
+    independiente de submódulos de $M$ está contenida en una familia independiente máxima de submódulos de $M$.
+\end{remark}
+
+\subsubsection{Caracterización de los módulos semisimples}
+
+\begin{definition}
+    El zoclo (izquierdo) de $_RM$ se define como
+    \[
+        \zoc(M) = \sum\{.S \leq M\ \vert \ S\ \text{es simple}\}
+    \]
+\end{definition}
+
+\begin{example}
+    $\zoc({}_\mathbb{Z}\mathbb{Z}) = .0$
+\end{example}
+
+\begin{example}
+    Si $_DV$ es un espacio vectorial sobre $D$ un anillo con división,
+    entonces 
+    \[
+        V = \sum\limits_{x\in\beta}Dx
+        \leq \zoc(V) \leq V    
+    \]
+    con $\beta \subseteq {}_DV$ una base
+\end{example}
+
+\begin{theorem}
+    Si $_RM$, son equivalentes:
+    \begin{enumerate}
+        \item $_RM$ es semisimple.
+        \item $M = \zoc(M)$
+        \item $M = \bigoplus\limits_{i \in I}\{S_i\}$ para $\{S_i\}_{i \in I}$ familia independiente de submódulos simples de $_RM$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{lemma}
+    Si $_RB$ es un seudocomplemento de $_RA$ en $M$, entonces \[A \oplus B \leq_{es} M\]
+\end{lemma}
+
+\begin{lemma}
+    Si $S \leq M$ es simple y $_RN \leq_{es} M$, entonces $S \leq N$.
+\end{lemma}
+
+\begin{proposition}
+    $(\Hom(A,B), \circ)$ es un grupo y además $\circ$ distribuye sobre $+$.
+\end{proposition}
+
+\begin{remark}
+    Dados $v:N \to N_0, u:M_0 \to M$ en $\Hom_R(M,N)$ estos inducen morfismos
+
+    \begin{align*}
+        v^*:\Hom(M,N) &\to \Hom(M,N) \\
+        f &\mapsto (M\xrightarrow{f} N \xrightarrow{v} N_0)
+    \end{align*}
+    \begin{align*}
+        u^*:\Hom(M,N) &\to \Hom(M,N) \\
+        f &\mapsto (M_0\xrightarrow{u} M \xrightarrow{f} N)
+    \end{align*}
+\end{remark}
+
+\section{Sucesiones exactas}
+
+\subsection{Primeras definiciones}
+
+\begin{remark}
+    Si $f \in \Hom(M,N)$, entonces $\ker(f) = f^{-1}\{0\}$ es un submódulo de $M$.
+\end{remark}
+
+\begin{remark}
+    El núcleo o kernel de un morfismo se caracteriza por la siguiente propiedad universal:
+    
+    Sea $f \in \Hom(M,N)$. Dado $g \in \Hom(M',M)$ $R$-morfismo tal que $fg = \bar{0}$ existe un úncio morfismo $\varphi:M' \to \ker(f)$ tal que el siguiente diagrama conmuta:
+    
+    \begin{center}
+        \begin{tikzcd}
+            M' \arrow[r, "g"'] \arrow[rr, "\bar{0}", bend left] \arrow[rd, "\exists!\varphi"', dashed] & M \arrow[r, "f"']                         & N \\
+                                                                                                       & \mathrm{Ker}(f) \arrow[u, "\iota"', hook] &  
+            \end{tikzcd}
+    \end{center}
+\end{remark}
+
+\begin{remark}
+    Si $fg = \bar{0}$ entonces es porque $g$ tiene por imagen a $\ker(f)$.
+\end{remark}
+
+\begin{definition}
+    Sea $\{f_i:M_i \to M_{i+1}\}_{i \in I}$ una sucesión de $R$-morfismos. Diremos que la sucesión es exacta si $\im(f_i) = \ker(f_{i+1})$ en
+
+    \begin{center}
+        \[\begin{tikzcd}
+            \dots & {M_i} & {M_{i+1}} & {M_{i+2}} & \dots
+            \arrow["{f_i}", from=1-2, to=1-3]
+            \arrow["{f_{i+1}}", from=1-3, to=1-4]
+            \arrow["{f_{i-1}}", from=1-1, to=1-2]
+            \arrow["{f_{i+2}}", from=1-4, to=1-5]
+        \end{tikzcd}\]
+    \end{center}
+
+\end{definition}
+
+\begin{proposition}
+    Sean $f,g$ $R$-morfismos. Entonces:
+
+    \begin{itemize}
+        \item Si la siguiente sucesión es exacta
+        \[\begin{tikzcd}
+            0 & A & B
+            \arrow["{\bar{0}}", from=1-1, to=1-2]
+            \arrow["f", from=1-2, to=1-3]
+        \end{tikzcd}\]
+        entonces $f$ es monomorfismo.
+
+        \item Si la siguiente sucesión es exacta
+        \[\begin{tikzcd}
+            B & C & 0
+            \arrow["g", from=1-1, to=1-2]
+            \arrow["{\bar{0}}", from=1-2, to=1-3]
+        \end{tikzcd}\]
+        entonces $g$ es epimorfismo.
+        \item Si la siguiente sucesión es exacta
+        \[\begin{tikzcd}
+            0 & A & B & 0
+            \arrow["{\bar{0}}", from=1-1, to=1-2]
+            \arrow["f", from=1-2, to=1-3]
+            \arrow["{\bar{0}}", from=1-3, to=1-4]
+        \end{tikzcd}\]
+        entonces $f$ es isomorfismo.
+        \item Si la siguiente sucesión es exacta
+        \[\begin{tikzcd}
+            0 & A & B & C & 0
+            \arrow["{\bar{0}}", from=1-1, to=1-2]
+            \arrow["f", from=1-2, to=1-3]
+            \arrow["{\bar{0}}", from=1-4, to=1-5]
+            \arrow["g", from=1-3, to=1-4]
+        \end{tikzcd}\]
+        entonces $f$ es monomorfismo y $g$ es epimorfismo. Además, $gf = \bar{0}$
+    \end{itemize}
+\end{proposition}
+
+\subsection{Esciciones y sumas directas}
+
+\begin{definition}
+    Decimos que una sucesión exacta $0 \to A \xrightarrow{f} B$ se escinde si existe $g:B \to A$ $R$-morfismo tal que $gf = \Id_A$.
+
+    \[\begin{tikzcd}
+        0 & A & B \\
+        & A
+        \arrow[from=1-1, to=1-2]
+        \arrow["f", from=1-2, to=1-3]
+        \arrow["{\exists g}", dashed, from=1-3, to=2-2]
+        \arrow["{1_A}", from=2-2, to=1-2]
+    \end{tikzcd}\]
+
+    Análogamente, una sucesión exacta $B \xrightarrow{g} C \to 0$ se escinde si $\exists h:C \to B$ tal que $fg = \Id_C$.
+
+    \[\begin{tikzcd}
+        B & C & 0 \\
+        B
+        \arrow["g", from=1-1, to=1-2]
+        \arrow["{\exists h}", dashed, from=1-2, to=2-1]
+        \arrow["{1_B}", from=2-1, to=1-1]
+        \arrow[from=1-2, to=1-3]
+    \end{tikzcd}\]
+
+    De esta forma, decimos que la sucesión exacta $$0 \longrightarrow A \xlongrightarrow{f} B \xlongrightarrow{g} C \longrightarrow 0$$
+    \begin{itemize}
+        \item Se escinde por la derecha si $g$ se escinde
+        \[\begin{tikzcd}
+            0 & A & B & C & 0 \\
+            && B
+            \arrow["g", from=1-3, to=1-4]
+            \arrow["{\exists h}", dashed, from=1-4, to=2-3]
+            \arrow["{1_B}", from=2-3, to=1-3]
+            \arrow[from=1-4, to=1-5]
+            \arrow["f", from=1-2, to=1-3]
+            \arrow[from=1-1, to=1-2]
+        \end{tikzcd}\]
+
+        \item Se escinde por la izquierda si $f$ se escinde.
+        \[\begin{tikzcd}
+            0 & A & B & C & 0 \\
+            & A
+            \arrow["g", from=1-3, to=1-4]
+            \arrow[from=1-4, to=1-5]
+            \arrow["f", from=1-2, to=1-3]
+            \arrow[from=1-1, to=1-2]
+            \arrow["{1_A}", from=2-2, to=1-2]
+            \arrow["{\exists k}", dashed, from=1-3, to=2-2]
+        \end{tikzcd}\]
+    \end{itemize}
+
+    \begin{theorem}
+        Considerese la siguiente sucesión exacta
+        $$0 \longrightarrow A \xlongrightarrow{f} B \xlongrightarrow{g} C \longrightarrow 0$$
+
+        Son equivalentes:
+        \begin{enumerate}
+            \item Se escinde por la izquierda.
+            \item Si $C' \leqslant B$ entonces $B = f(A) \oplus C'$, donde $g|_C: C' \to C$ es un isomorfismo.
+            \item Se escinde por la derecha.
+            \item La sucesión exacta se escinde.
+        \end{enumerate}
+    \end{theorem}
+\end{definition}
+
+\begin{proposition}
+    $M = A \oplus B$ para alguna $B$ si y solo si la sucesión exacta \[\begin{tikzcd}
+        0 & A & M
+        \arrow["\iota", from=1-2, to=1-3]
+        \arrow[from=1-1, to=1-2]
+    \end{tikzcd}\] se escinde.
+\end{proposition}
+
+\begin{theorem}
+    Si $A$ es un sumando directo de $B$ y $B$ es un sumando directo de $M$, entonces $A$ es un sumando directo de $M$.
+\end{theorem}
+
+\begin{lemma}
+    Si $A$ es un sumando directo de $M$ y $A \hookrightarrow B \hookrightarrow M$ entonces $A$ es un sumando directo de $B$.
+\end{lemma}
+
+\subsection{Sucesiones exactas y módulos semisimples}
+
+\begin{definition}
+    $_RM$ es semisimple si $A \leqslant M$ implica que $A$ es un sumando directo de $M$.
+\end{definition}
+
+\begin{theorem}
+    Los submódulos y cocientes de módulos semisimples son módulos semisimples.
+\end{theorem}
+
+\subsection{Núcleos y conúcleos}
+
+\subsubsection{Núcleos como morfismos}
+
+\begin{definition}
+    Decimos que $A \xrightarrow{f} B$ es un núcleo o kernel de $g: B \to C$ $R$-morfismo si:
+    \begin{enumerate}
+        \item $gf = \bar{0}$ el morfismo cero.
+        \item Si $h:D \to B$ es tal que $gh = \bar{0}$, entonces existe un único morfismo $\varphi:D \to A$ tal que hace conmutar el siguiente diagrama:
+        \[\begin{tikzcd}
+            A & B & C \\
+            & D
+            \arrow["f", from=1-1, to=1-2]
+            \arrow["g", from=1-2, to=1-3]
+            \arrow["h"', from=2-2, to=1-2]
+            \arrow["{\exists!\varphi}", dashed, from=2-2, to=1-1]
+        \end{tikzcd}\]
+    \end{enumerate}
+\end{definition}
+
+\begin{proposition}
+    Si $B \xrightarrow{g} C$ es un $R$-morfismo, entonces
+    $\ker(g) \xhookrightarrow{\iota} B$ es un núcleo para $g$.
+\end{proposition}
+
+\begin{proposition}
+    Si $f$ es un núcleo, entonces es un monomorfismo.
+\end{proposition}
+
+\begin{proposition}
+    Dos monomorfismos con mismo codominio son isomorfos si existe un isomorfismo entre los dominios que hace conmutar el siguiente diagrama:
+
+    \[\begin{tikzcd}
+        X & B \\
+        A
+        \arrow["\cong", tail, two heads, from=2-1, to=1-1]
+        \arrow[hook, from=1-1, to=1-2]
+        \arrow[hook, from=2-1, to=1-2]
+    \end{tikzcd}\]
+\end{proposition}
+
+\begin{theorem}
+    El kernel de un morfismo es único salvo isomorfismo, esto es, si $K\xhookrightarrow{\alpha} A$ y $K' \xhookrightarrow{\beta} A$ son kernel para un morfismo $f:A \to B$, entonces $\alpha \cong \beta$.
+
+    \[\begin{tikzcd}
+        K & A & B \\
+        {K'}
+        \arrow["f", from=1-2, to=1-3]
+        \arrow["\alpha", from=1-1, to=1-2]
+        \arrow["\beta"', from=2-1, to=1-2]
+        \arrow["\exists\cong", dashed, from=2-1, to=1-1]
+    \end{tikzcd}\]
+\end{theorem}
+
+\subsubsection{Conúcleos como morfismos}
+
+\begin{definition}
+    $B \xrightarrow{g} C$ morfismo es un conúcleo (cokernel) de $A \xrightarrow{f} R$ si:
+    \begin{itemize}
+        \item $gf = \bar{0}$
+        \item Si $h:B \to D$ es otro morfismo tal que $hf = \bar{0}$, entonces existe un único morfismo $C \xrightarrow{\varphi} D$
+        tal que el siguiente diagrama conmuta:
+
+        \[\begin{tikzcd}[column sep=small]
+            A & B & C \\
+            & D
+            \arrow["f", from=1-1, to=1-2]
+            \arrow["g", from=1-2, to=1-3]
+            \arrow["h", from=1-2, to=2-2]
+            \arrow["{\exists!\varphi}", dashed, from=1-3, to=2-2]
+        \end{tikzcd}\]
+    \end{itemize}
+\end{definition}
+
+\begin{proposition}
+    Si $A \xrightarrow{f} B$ es un morfismo, entonces $B \xrightarrow{f} B/f(A)$ es conúcleo (cokernel) para $f$.
+\end{proposition}
+
+\begin{remark}
+    Si $g$ es un cokernel (conúcleo) de $f$, entonces $g$ es epimorfismo.
+\end{remark}
+
+\begin{lemma}
+    Si $g_1, g_2$ son cokerneles de $f$ entonces son isomorfos, esto es, el siguiente diagrama conmuta:
+
+    \[\begin{tikzcd}
+        A & B & X \\
+        && {X'}
+        \arrow["f", from=1-1, to=1-2]
+        \arrow["{g_1}", from=1-2, to=1-3]
+        \arrow["{g_2}"', from=1-2, to=2-3]
+        \arrow["\cong", dashed, from=1-3, to=2-3]
+    \end{tikzcd}\]
+\end{lemma}
+
+\begin{theorem}
+    Son equivalentes:
+    \begin{enumerate}
+        \item $0 \longrightarrow A \xlongrightarrow{f} B \xlongrightarrow{g} C \longrightarrow 0$ es exacta.
+        \item $f$ es un núcleo de $g$, $g$ es conúcleo de $f$ y $\ker(g) \subseteq f(A)$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{theorem}(Lema de los 5 corto)
+    Si el siguiente diagrama es conmutativo y con renglones exactos,
+    \[\begin{tikzcd}
+        0 & A & B & C & 0 \\
+        0 & {A'} & {B'} & {C'} & 0
+        \arrow[from=1-1, to=1-2]
+        \arrow[from=2-1, to=2-2]
+        \arrow["f", from=1-2, to=1-3]
+        \arrow[from=2-2, to=2-3]
+        \arrow["g", from=1-3, to=1-4]
+        \arrow[from=2-3, to=2-4]
+        \arrow[from=1-4, to=1-5]
+        \arrow[from=2-4, to=2-5]
+        \arrow["\alpha"', from=1-2, to=2-2]
+        \arrow["\beta"', from=1-3, to=2-3]
+        \arrow["\gamma"', from=1-4, to=2-4]
+    \end{tikzcd}\]
+
+    entonces
+    \begin{enumerate}
+        \item Si $\alpha, \gamma$ son monomorfismos, entonces $\beta$ es monomorfismo.
+        \item Si $\alpha, \gamma$ son epimorfismos, entonces $\beta$ es epimorfismo.
+        \item Si $\alpha, \gamma$ son isomorfismos, entonces $\beta$ es isomorfismo.
+    \end{enumerate}
+\end{theorem}
+
+\begin{theorem}(Lema de los 5)
+    Si el siguiente diagrama es conmutativo con renglones exactos
+    \[\begin{tikzcd}
+        A & B & C & D & E \\
+        {A'} & {B'} & {C'} & {D'} & {E'}
+        \arrow[from=1-1, to=1-2]
+        \arrow[from=2-1, to=2-2]
+        \arrow[from=1-2, to=1-3]
+        \arrow[from=2-2, to=2-3]
+        \arrow[from=1-3, to=1-4]
+        \arrow[from=2-3, to=2-4]
+        \arrow["\alpha"', from=1-1, to=2-1]
+        \arrow["\beta"', from=1-2, to=2-2]
+        \arrow["\gamma"', from=1-3, to=2-3]
+        \arrow[from=1-4, to=1-5]
+        \arrow[from=2-4, to=2-5]
+        \arrow["\delta"', from=1-4, to=2-4]
+        \arrow["\varepsilon"', from=1-5, to=2-5]
+    \end{tikzcd}\]
+
+    entonces:
+
+    \begin{enumerate}
+        \item Si $\beta,\delta$ son monos y $\alpha$ es epi, entonces $\gamma$ es mono.
+        \item Si $\beta, \delta$ son epis y $\varepsilon$ es mono, entonces $\gamma$ es epi.
+        \item Si $\beta, \delta$ son isos, $\varepsilon$ es mono y $\alpha$ es epi, entonces $\gamma$ es iso.
+    \end{enumerate}
+\end{theorem}
+
+\begin{remark}
+    El lema de los 5 implica el lema de los 5 corto.
+\end{remark}
+
+\begin{theorem}(Lema de la serpiente)
+    Considerese el siguiente diagrama conmutativo donde cada renglón es exacto.
+    \[\begin{tikzcd}
+        & A & B & C & 0 \\
+        0 & {A'} & {B'} & {C'}
+        \arrow["f", from=1-2, to=1-3]
+        \arrow["g", from=1-3, to=1-4]
+        \arrow[from=1-4, to=1-5]
+        \arrow[from=2-1, to=2-2]
+        \arrow["{f'}"', from=2-2, to=2-3]
+        \arrow["{g'}"', from=2-3, to=2-4]
+        \arrow["\alpha", from=1-2, to=2-2]
+        \arrow["\beta", from=1-3, to=2-3]
+        \arrow["\gamma", from=1-4, to=2-4]
+    \end{tikzcd}\]
+    Entonces se puede extender dicho diagrama al siguiente diagramma
+    \[\begin{tikzcd}
+        & 0 & 0 & 0 \\
+        & {N_\alpha} & {N_\beta} & {N_\gamma} \\
+        & A & B & C & 0 \\
+        0 & {A'} & {B'} & {C'} \\
+        & {C_\alpha} & {C_\beta} & {C_\gamma} \\
+        & 0 & 0 & 0
+        \arrow["{f''}"', dashed, from=5-2, to=5-3]
+        \arrow["{g''}"', dashed, from=5-3, to=5-4]
+        \arrow["{f_1}", dashed, from=2-2, to=2-3]
+        \arrow["{g_1}", dashed, from=2-3, to=2-4]
+        \arrow["f", from=3-2, to=3-3]
+        \arrow["g", from=3-3, to=3-4]
+        \arrow[from=3-4, to=3-5]
+        \arrow[from=4-1, to=4-2]
+        \arrow["{f'}"', from=4-2, to=4-3]
+        \arrow["{g'}"', from=4-3, to=4-4]
+        \arrow["\alpha", from=3-2, to=4-2]
+        \arrow["\beta", from=3-3, to=4-3]
+        \arrow["\gamma", from=3-4, to=4-4]
+        \arrow["{\mathrm{ker}(\alpha)}"', tail, from=2-2, to=3-2]
+        \arrow["{\mathrm{coker}(\alpha)}"', two heads, from=4-2, to=5-2]
+        \arrow[from=5-2, to=6-2]
+        \arrow[from=1-3, to=2-3]
+        \arrow["{\mathrm{ker}(\beta)}"{description}, tail, from=2-3, to=3-3]
+        \arrow["{\mathrm{coker}(\beta)}"{description}, two heads, from=4-3, to=5-3]
+        \arrow[from=5-3, to=6-3]
+        \arrow[from=1-4, to=2-4]
+        \arrow["{\mathrm{ker}(\gamma)}", tail, from=2-4, to=3-4]
+        \arrow["{\mathrm{coker}(\gamma)}", two heads, from=4-4, to=5-4]
+        \arrow[from=5-4, to=6-4]
+        \arrow[from=1-2, to=2-2]
+    \end{tikzcd}\]
+
+    el cual es conmutativo con renglones y columnas exactas donde además la sucesión
+    \[\begin{tikzcd}
+        {N_\alpha} & {N_\beta} & {N_\gamma} & {C_\alpha} & {C_\beta} & {C_\gamma}
+        \arrow["{f''}", dashed, from=1-4, to=1-5]
+        \arrow["{g''}", dashed, from=1-5, to=1-6]
+        \arrow["{f_1}", dashed, from=1-1, to=1-2]
+        \arrow["{g_1}", dashed, from=1-2, to=1-3]
+        \arrow["\delta", from=1-3, to=1-4]
+    \end{tikzcd}\]
+    es exacta.
+\end{theorem}
+
+\begin{definition}
+    Si $\{A_i\}_{i \in I}$ es una familia de objetos, $\{\alpha_i: M \to A_i\}_{i \in I}$ una familia de morfismos y consideramos el producto $\prod A_i$, existen morfismos canónicos $\{\pi_i: \prod A_i \to A_i\}_{i \in I}$ llamados proyecciones.
+    La propiedad universal del producto nos dice que entonces debe de existir un único morfismo $\alpha: \prod A_i \to M$ tal que $\pi_i \alpha = \alpha_i$ para toda $i \in I$.
+
+    \[\begin{tikzcd}
+        {\prod\limits_{i \in I} A_i} & {A_i} \\
+        M
+        \arrow["{\alpha_i}"', from=2-1, to=1-2]
+        \arrow["{\pi_i}", from=1-1, to=1-2]
+        \arrow["{\exists!\alpha}", dashed, from=2-1, to=1-1]
+    \end{tikzcd}\]
+
+    Intuitivamente, lo que nos dice la propiedad universal del producto es que, si sabemos cómo mandar un objeto de $M$ a $A_i$ para cualquier $i \in I$, entonces deberíamos ser capaces de saber cómo mandar un objeto de $M$ a un objeto que recoje y mantiene las propiedades individuales de todos los $A_i$, $\prod A_i$ mediante estos morfismos $\alpha_i$.
+\end{definition}
+
+\begin{proposition}
+    La clase de los $R$-módulos y sus morfismos satisface la propiedad universal del producto.
+\end{proposition}
+
+\begin{proposition}
+    Si $\{\varphi_i:A_i \to B_i\}_{i \in I}$ es una familia de morfismos de $R$-módulos, entonces esta induce un morfismo \[\prod A_i \to \prod B_j\] tal que el siguiente diagrama conmuta:
+
+    \[\begin{tikzcd}
+        {\prod\limits_{i \in I}A_i} & {\prod\limits_{i \in I}B_i} \\
+        {A_i} & {B_i}
+        \arrow[dashed, from=1-1, to=1-2]
+        \arrow["{\pi_{A_i}}"', from=1-1, to=2-1]
+        \arrow["{\varphi_i}"', from=2-1, to=2-2]
+        \arrow["{\pi_{B_i}}", from=1-2, to=2-2]
+    \end{tikzcd}\]    
+\end{proposition}
+
+\begin{definition}
+    Si $\{A_i\}_{i \in I}$ es una familia de objetos, $\{\alpha_i: A_i \to M\}_{i \in I}$ una familia de morfismos y consideramos el coproducto $\coprod A_i$, existen morfismos canónicos $\{\iota_i: A_i \to \coprod A_i\}_{i \in I}$ llamados inclusiones.
+    La propiedad universal del coproducto nos dice que entonces debe de existir un único morfismo $\alpha: \coprod A_i \to M$ tal que $\alpha\iota_i = \alpha_i$ para toda $i \in I$.
+
+    \[\begin{tikzcd}
+        {\coprod\limits_{i \in I} A_i} & {A_i} \\
+        M
+        \arrow["{\alpha_i}", from=1-2, to=2-1]
+        \arrow["{\iota_i}"', from=1-2, to=1-1]
+        \arrow["{\exists!\alpha}"', dashed, from=1-1, to=2-1]
+    \end{tikzcd}\]
+\end{definition}
+
+\begin{proposition}
+    Si $x = (x_i)_{i \in I} \in \coprod A_i$, entonces \[x = \sum\limits_{i \in I}\iota_i (x_i)\]
+
+    Más aún, si $x$ se puede escribir como
+    \[x = \sum\limits_{i \in I}\iota_i(y_i), y_i \in A_i\]
+    y $y_i$ para casi toda $i$ salvo un número finito de índices, entonces $x_i = y_i$ para toda $i$.
+\end{proposition}
+
+\begin{proposition}
+    Si $I$ es finito y $\{A_i\}_{i \in I}$ es una familia de $R$-módulos, entonces $\coprod A_i = \prod A_i$.
+\end{proposition}
+
+\begin{definition}
+    Una clase $\mathcal{C}$ de $R$-módulos es cerrada bajo extensiones si para toda sucesión exacta 
+    \[0 \longrightarrow A \xlongrightarrow{f} B \xlongrightarrow{g} C \longrightarrow 0\] con $A, C \in \mathcal{C}$ se tiene
+    que $B \in \mathcal{C}$.
+\end{definition}
+
+\begin{definition}
+    Por clase nos referimos a una colección de objetos que satisfacen una propiedad.
+\end{definition}
+
+\begin{proposition}
+    La case de los $R$-módulos izquierdos finitamente generados es cerrada bajo extensiones.
+\end{proposition}
+
+\begin{definition}
+    Si $S^{-1}A$ es un anillo de fracciones, entonces el morfismo
+    \begin{align*}
+        A &\xhookrightarrow{\gamma} S^{-1}A\\
+        a \mapsto \frac{a}{1}
+    \end{align*}
+    se denomina el morfismo de localización.
+\end{definition}
+
+\begin{theorem}
+    Sea $\gamma: A \to S^{-1}A$ el morfismo de localización. Si $f:A \to B$ es un morfismo de anillos invertible
+    en $B$ para toda $s \in S$, entonces existe un único morfismo $\varphi:S^{-1}A \to B$ tal que el siguiente
+    diagrama conmuta:
+
+    \[\begin{tikzcd}
+        A & {S^{-1}A} \\
+        & B
+        \arrow["\varphi", dashed, from=1-2, to=2-2]
+        \arrow["\gamma", from=1-1, to=1-2]
+        \arrow["f"', from=1-1, to=2-2]
+    \end{tikzcd}\]
+\end{theorem}
+
+\begin{theorem}
+    Sea $A$ un dominio entero. Si $S = A \smallsetminus \{0\}$ es un conjunto multiplicativo entonces el
+    anillo de fracciones $S^{-1}A$ es un campo llamado campo de fracciones y el morfismo de localización es inyectivo.
+\end{theorem}
+
+\begin{definition}
+    Una clase $\mathcal{C}$ de $R$-módulos es abstracta si es cerrada bajo tomar copias de sus elementos, esto es,
+    $M \in \mathcal{C}$ y $N \cong M$ implica que $N \in \mathcal{C}$.
+\end{definition}
+
+\begin{proposition}
+    La clase de módulos semisimples es abstracta.
+\end{proposition}
+
+\begin{proposition}
+    Si $M, A$ son $R$-módulos, entonces $\Hom_R(M,A)$ es un grupo abeliano. Más aún, si $f,g \in \Hom(M,A)$, entonces 
+    $f+g$ es un $R$-morfismo.
+\end{proposition}
+
+\begin{lemma}
+    La asignación $\Hom(M,\_)$ manda sucesiones exactas cortas de $R$-módulos a sucesiones exactas de grupos abelianos de la
+    siguiente forma:
+
+    \[\begin{tikzcd}
+        & 0 & A & B & C & 0 \\
+        \\
+        0 & {\mathrm{Hom}(M,A)} && {\mathrm{Hom}(M,B)} && {\mathrm{Hom}(M,C)}
+        \arrow[from=3-1, to=3-2]
+        \arrow["{f\circ(\_)}", from=3-2, to=3-4]
+        \arrow["{g\circ(\_)}", from=3-4, to=3-6]
+        \arrow[from=1-2, to=1-3]
+        \arrow["f", from=1-3, to=1-4]
+        \arrow["g", from=1-4, to=1-5]
+        \arrow[from=1-5, to=1-6]
+        \arrow["{\mathrm{Hom}(M,\_)}"', maps to, from=1-4, to=3-4]
+    \end{tikzcd}\]
+\end{lemma}
+
+\subsection{Módulos proyectivos}
+
+\begin{definition}
+    Decimos que $P$ es un módulo proyectivo si todo diagrama
+    \[\begin{tikzcd}
+        & P \\
+        B & C & 0
+        \arrow["\varphi", from=1-2, to=2-2]
+        \arrow[two heads, from=2-1, to=2-2]
+        \arrow[from=2-2, to=2-3]
+    \end{tikzcd}\]
+    con $B \twoheadrightarrow C \to 0$ sucesión exacta se puede extender a un diagrama
+    \[\begin{tikzcd}
+        & P \\
+        B & C & 0
+        \arrow["\varphi", from=1-2, to=2-2]
+        \arrow[two heads, from=2-1, to=2-2]
+        \arrow[from=2-2, to=2-3]
+        \arrow["{\exists\bar{\varphi}}"', dashed, from=1-2, to=2-1]
+    \end{tikzcd}\]
+\end{definition}
+
+\begin{proposition}
+    La clase $\mathnormal{Proy}$ de los $R$-módulos proyectivos es abstracta.
+\end{proposition}
+
+\begin{theorem}
+    Sea $P$ un $R$-módulo. Son equivalentes:
+    \begin{enumerate}
+        \item $P$ es proyectivo.
+        \item Toda sucesión exacta \[0 \to A \to B \to P \to 0\] se escinde.
+        \item $P$ es isomorfo a un sumando directo de un módulo.
+        \item $\Hom(P,\_):\cat{RMod} \to \cat{\mathbb{Z}Mod}$ manda sucesiones exactas cortas
+        a sucesiones exactas cortas. 
+    \end{enumerate}
+\end{theorem}
+
+\begin{theorem}
+    $\bigoplus\limits_{i \in I}\{P_i\}$ es proyectivo si y solo si $P_i$ es proyectivo para toda $i \in I$.
+\end{theorem}
+
+\subsection{Módulos inyectivos}
+
+\begin{definition}
+    $_RQ$ es inyectivo si para toda $f:A \to B$ mono y $\alpha:A \to Q$ se tiene que
+    \[\begin{tikzcd}
+        0 & A & B \\
+        & Q
+        \arrow["\alpha"', from=1-2, to=2-2]
+        \arrow[from=1-1, to=1-2]
+        \arrow["f", tail, from=1-2, to=1-3]
+        \arrow["\exists\beta", dashed, from=1-3, to=2-2]
+    \end{tikzcd}\]
+\end{definition}
+
+\begin{proposition}
+    Si $_RM$, la asignación $\cat{RMod} \to \cat{\mathbb{Z}Mod}$ 
+    \[\begin{tikzcd}
+        A && {\mathrm{Hom}(A,M)} \\
+        B && {\mathrm{Hom}(B,M)}
+        \arrow["{\_\circ f}", from=2-3, to=1-3]
+        \arrow["f"', from=1-1, to=2-1]
+        \arrow["{\mathrm{Hom}(\_,M)}", from=1-1, to=1-3]
+        \arrow["{\mathrm{Hom}(\_,M)}"', from=2-1, to=2-3]
+    \end{tikzcd}\]
+    manda sucesiones exactas 
+    \[\begin{tikzcd}
+        0 & A & B & C & 0
+        \arrow[from=1-1, to=1-2]
+        \arrow["f", hook, from=1-2, to=1-3]
+        \arrow["g", two heads, from=1-3, to=1-4]
+        \arrow[from=1-4, to=1-5]
+    \end{tikzcd}\]
+    en sucesiones exactas de la siguiente forma
+    \[\begin{tikzcd}[column sep=small]
+        0 & {\mathrm{Hom}(C, M)} && {\mathrm{Hom}(B, M)} && {\mathrm{Hom}(A, M)} & 0
+        \arrow[from=1-1, to=1-2]
+        \arrow["{\_\circ g}", from=1-2, to=1-4]
+        \arrow["{\_\circ f}", from=1-4, to=1-6]
+        \arrow[from=1-6, to=1-7]
+    \end{tikzcd}\]
+\end{proposition}
+
+\begin{theorem}
+    Son equivalentes:
+    \begin{enumerate}
+        \item $_RE$ es inyectivo.
+        \item La asignación \[\begin{tikzcd}[column sep=small]
+            {\mathrm{Hom}(\_,E):} & R & {\mathbb{Z}\mathbf{Mod}} \\
+            & B & {\mathrm{Hom}(B,E)}
+            \arrow[""{name=0, anchor=center, inner sep=0}, "{\_\circ f}"', from=2-3, to=1-3]
+            \arrow[""{name=1, anchor=center, inner sep=0}, "f", from=1-2, to=2-2]
+            \arrow[maps to, from=1-2, to=1-3]
+            \arrow[maps to, from=2-2, to=2-3]
+            \arrow[shorten <=9pt, shorten >=9pt, Rightarrow, maps to, from=1, to=0]
+        \end{tikzcd}\]
+        manda sucesiones exactas en sucesiones exactas.
+    \end{enumerate}
+\end{theorem}
+
+\begin{theorem}
+    Dada $\{_RE_i\}_{i \in I}$ familia de $R$-módulos, entonces $\prod E_i$ es inyectiva si y solo si $_RE$ es inyectiva
+    para toda $i \in I$.
+\end{theorem}
+
+\begin{theorem}
+    Si $_\mathbb{Z}D$ es un $\mathbb{Z}$-módulo, son equivalentes:
+    \begin{enumerate}
+        \item $D$ es divisible.
+        \item $\forall n \in \mathbb{Z}^{+}$ el siguiente diagrama conmuta:
+        \[\begin{tikzcd}[column sep=small]
+            {n\mathbb{Z}} & {\mathbb{Z}} \\
+            D
+            \arrow["\alpha"', from=1-1, to=2-1]
+            \arrow["\iota", hook, from=1-1, to=1-2]
+            \arrow["\exists\beta", dashed, from=1-2, to=2-1]
+        \end{tikzcd}\]
+        \item $D$ es inyectivo.
+    \end{enumerate}
+\end{theorem}
+
+\begin{remark}
+    Si $M$ es un $R$-módulo finitamente generado, en general no es cierto que los submódulos de $M$ son finitamente
+    generados.
+\end{remark}
+
+\begin{proposition}
+    Sea $R$ un anillo y considerese la siguiente sucesión exacta:
+    \[\begin{tikzcd}[column sep=small]
+        0 & {M_1} & {M_2} & {M_3} & 0
+        \arrow[from=1-1, to=1-2]
+        \arrow["f", tail, from=1-2, to=1-3]
+        \arrow["g", two heads, from=1-3, to=1-4]
+        \arrow[from=1-4, to=1-5]
+    \end{tikzcd}\]
+
+    Si $M_2$ es finitamente generado, entonces $M_3$ es finitamente generado.
+\end{proposition}
+
+\begin{proposition}
+    Si $f:M \to N$ es un morfismo de $R$-módulos tal que $\ker(f)$ e $\im(f)$ son finitamente generados,
+    entonces $M$ es finitamente generado.
+\end{proposition}
+
+\begin{definition}
+    Sea $R$ un anillo y $M \in \cat{RMod}$. Se dice que es $M$ es Noetheriano si todo submódulo de $M$ es finitamente
+    generado.
+\end{definition}
+
+\begin{proposition}
+    Sea $R$ un anillo y $M \in \cat{RMod}$. Son equivalentes:
+    \begin{enumerate}
+        \item $M$ es Noetheriano
+        \item Todo conjunto no vacío de submódulos de $M$ tiene elemento máximo.
+        \item Toda sucesión no vacía creciente de submódulos se estaciona; esto es: 
+        \[\exists N \in \mathbb{N}: \forall n \geq N (M_N = M_n)\]
+    \end{enumerate}
+\end{proposition}
+
+\begin{proposition}
+    Si $M \in \cat{RMod}$ es tal que tiene una cantidad finita de submódulos, entonces $M$ es Noetheriano.
+\end{proposition}
+
+\begin{remark}
+    Si $\mathbb{K}$ es un campo y $V$ es un $\mathbb{K}$-espacio vectorial, entonces $V$ es Noetheriano si y solo
+    si $V$ es de dimensión finita.
+\end{remark}
+
+\begin{proposition}
+    Ser Noetheriano es estable bajo submódulos.
+\end{proposition}
+
+\begin{remark}
+    Ser Noetheriano es estable bajo cocientes como consecuencia del teorema de la correspondencia
+    y la proposición anterior.
+\end{remark}
+
+\begin{definition}
+    $M$ es $A$-inyectivo ($A$ hace inyectivo a $M$) si el siguiente diagrama conmuta:
+    \[\begin{tikzcd}[column sep=small]
+        C & A \\
+        M
+        \arrow["{\exists \beta}", dashed, from=1-2, to=2-1]
+        \arrow[tail, from=1-1, to=1-2]
+        \arrow["a"', from=1-1, to=2-1]
+    \end{tikzcd}\]
+\end{definition}
+
+\begin{proposition}
+    $M$ es inyectivo si es $A$-inyectivo para toda $_RA$.
+\end{proposition}
+
+\begin{definition}
+    La clase de inyectividad de $_RM$ son los $_RS$ módulos tales que hacen inyectivos a $M$.
+    Denotamos este hecho por:
+    \[\mathrm{iny}^{-1}(M) = \{_RA\ \vert\ M\ \text{es}\ A\text{-inyectivo}\}\]
+\end{definition}
+
+\begin{proposition}
+    Si $M$ es un $R$-módulo, cualquier módulo semisimple está en $\mathrm{iny}^{-1}(M)$.
+\end{proposition}
+
+\begin{corollary}
+    $_RM$ es inyectivo si y solo si $\mathrm{iny}^{-1}(M) = \cat{RMod}$.
+\end{corollary}
+
+\begin{theorem}
+    La clase de inyectividad es una clase cerrada bajo:
+    \begin{itemize}
+        \item tomar submódulos
+        \item tomar cocientes
+        \item tomar sumas directas
+    \end{itemize}
+
+    A este tipo de clases se les conocen como clases de Wisbauer.
+\end{theorem}
+
+\begin{theorem}
+    Son equivalentes:
+    \begin{enumerate}
+        \item $_RM$ es inyectivo.
+        \item $R \in \mathrm{iny}^{-1}(M)$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{lemma}
+    Si $M \in \cat{RMod}\smallsetminus\{_R0\}$ es un grupo abeliano, entonces existe un morfismo 
+    \[f:M \to \mathbb{Q}/\mathbb{Z}\]
+    distinto del morfismo cero.
+\end{lemma}
+
+\begin{theorem}
+    Todo grupo abeliano $_\mathbb{Z}M$ es sumergible en un grupo divisible.
+\end{theorem}
+
+\begin{definition}
+    Si $R$ es un anillo, $_\mathbb{Z}R_R$, \[\Hom_\mathbb{Z}(R_R, \mathbb{Q}/\mathbb{Z}) = _R\hat{R}\]
+    es el caracter de $R$. Si $r \in R$, 
+    \begin{align*}
+        _\mathbb{Z}f:R &\to \mathbb{Q}/\mathbb{Z}\\
+        (rf)(s) &\mapsto f(sr)
+    \end{align*}
+\end{definition}
+
+\begin{lemma}
+    $_R\hat{R}$ es inyectivo.
+\end{lemma}
+
+\begin{lemma}
+    Si $Rx \neq = {}_0R$ es un módulo cíclico, entonces eixste un morfismo
+    \[Rx \xrightarrow[]{\varphi_X} {}_R\hat{R}\] tal que $\varphi_X(x) \neq 0$.
+\end{lemma}
+
+\begin{theorem}
+    Todo $_RM$ se sumerge en un módulo inyectivo.
+\end{theorem}
+
+\subsection{Morfismos esenciales}
+
+\begin{definition}
+    Un monomorfismo $_RM \xrightarrow[]{f} {}_RE$ es esencial si $\Im(f) \leqslant_{\text{es}} {}_RE$.
+\end{definition}
+
+\begin{lemma}
+    Si $f: M \to E$ es un monomorfismo, entonces son equivalentes:
+    \begin{enumerate}
+        \item $f$ es mono esencial.
+        \item $gf$ mono implica que $g$ es mono.
+    \end{enumerate}
+\end{lemma}
+
+\begin{definition}
+    Una cápsula inyectiva de $_RM$ es un monomorfismo esencial $M \xrightarrow{f} {}_RE$ donde $E$ es inyectivo.
+\end{definition}
+
+\begin{proposition}
+    $_\mathbb{Z}\mathbb{Z} \xhookrightarrow{\iota}\mathbb{Q}$ es una cápsula inyectiva.
+\end{proposition}
+
+\begin{lemma}
+    Un un submódulo $M$ esencialmente cerrado en $E$ un módulo inyectivo es un sumando directo.
+    Más aún, $M$ es inyectivo.
+\end{lemma}
+
+\begin{corollary}
+    Un submódulo esencialmente cerrado de un módulo inyectivo es inyectivo.
+\end{corollary}
+
+\begin{theorem}
+    Si $_RM$ es un módulo, el conjunto de los submódulos
+    esencialmente cerrados en $M$ es igual al conjunto de los
+    submódulos seudocomplementos en $M$.
+\end{theorem}
+
+\begin{definition}
+    Si $A \leqslant_R M$, $B$ es una cerradura esencial de $A$ si 
+    \begin{itemize}
+        \item $A \leqslant B \leqslant M$,
+        \item $A \leqslant_{es} B$,
+        \item $B$ es esencialmente cerrado en $M$.
+    \end{itemize}
+\end{definition}
+
+\begin{proposition} Si $L, N, M \in \cat{RMod}$ son tales que
+    $L \leq_{es} N \leq_{es} M$, entonces $L \leq_{es} M$.
+\end{proposition}
+
+\begin{theorem}
+    Sea $M \in \cat{RMod}$. Todo submódulo $A \leq M$ tiene una cerradura esencial en $M$.
+\end{theorem}
+
+\begin{definition}
+    Un monomorfismo $A \xrightarrow{f} B$ es esencial si su imagen es esencial en $B$.
+\end{definition}
+
+\begin{lemma}
+    Son equivalentes si $f:A \to B$ es un monomorfismo:
+    \begin{enumerate}
+        \item $f$ es monomorfismo esencial.
+        \item $gf$ monomorfismo implica que $g$ es monomorfismo para toda $g:B \to C$ morfismo en $\cat{RMod}$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{example}
+    El monomorfismo $\mathbb{Z} \xhookrightarrow{\iota} \mathbb{Q}$ es un monomorfismo esencial pues $0 \neq \frac{a}{b} \implies 0 \neq b (\frac{a}{b}) \in \mathbb{Z}$
+\end{example}
+
+\begin{lemma}
+    Si $_RB$ es un seudocomplemento de $A$ en $M$, entonces
+    \[\frac{A \oplus B}{B} \leq_{es} \frac{M}{B}\] 
+\end{lemma}
+
+\begin{theorem}
+    Si $_RE$ es un módulo inyectivo y $A \leq {}_RE$, son equivalentes:
+    \begin{enumerate}
+        \item $A$ es un sumando directo de $E$.
+        \item $A$ es esencialmente cerrado en $_RE$.
+    \end{enumerate}
+\end{theorem}
+
+\subsection{Cápsulas inyectivas y anillos hereditarios}
+
+\begin{theorem}
+    Si $_RE$ es inyectivo, $A \leq_{e.c.} E \iff A$ es un sumando directo de $_RE$.
+\end{theorem}
+
+\begin{definition}
+    Un monomorfismo esencial $M \xrightarrow[es]{f}{}_RE$ con $_RE$ inyectivo es una cápsula inyectiva de $M$.
+\end{definition}
+
+\begin{theorem}
+    Todo módulo $_RM$ tiene una cápsula inyectiva.
+\end{theorem}
+
+\begin{example}
+    $_\mathbb{Z}\mathbb{Z} \xhookrightarrow{\iota} \mathbb{Q}$ es una cápsula inyectiva para $_\mathbb{Z}\mathbb{Z}$.
+\end{example}
+
+\begin{theorem}
+    La cápsula inyectiva de un módulo es única salvo isomorfismo.
+\end{theorem}
+
+\begin{definition}
+    Un anillo $R$ es hereditario izquierdo si todos sus ideales izquierdos son proyectivos.
+\end{definition}
+
+\begin{example}
+    $\mathbb{Z}$ es hereditatio izquierdo, pues los ideales de $\mathbb{Z}$ son $_R0$ y $n\mathbb{Z}$ con $n \in \mathbb{N}\smallsetminus\{0\}$ y $_\mathbb{Z}0, n\mathbb{Z}$ son proyectivos.
+\end{example}
+
+\begin{theorem}
+    Son equivalentes:
+    \begin{enumerate}
+        \item $R$ es hereditario izquierdo.
+        \item Submódulo de proyectivo es proyectivo.
+        \item Cocientes de inyectivos son inyectivos.
+    \end{enumerate}
+\end{theorem}
+\end{document}
